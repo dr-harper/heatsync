@@ -1,0 +1,123 @@
+{
+ "about": "The HeatSync board's case, as data in, CAD out: tools/case_features.py reads the board into build/case/features.json, tools/case.py builds the base and the lid from that and this file (case/*.step, *.stl), tools/case_check.py checks them against the populated board's STEP, tools/case_render.py draws them. ./case.sh runs the lot. Millimetres. Plan coordinates are the board's, as layout.json's: from its top-left corner, x right, y down; the field terminal and the Grove port on the bottom edge, the USB-C on the left, the module's antenna over the top edge. Heights (z) are from the board's back face, its front face at z = board thickness. Ported from emonhp-esp32's hardware/design/case.json (OpenEnergyMonitor, CC-BY-SA-4.0): its joint, openings, screw, keyholes and check; one screw here, not four, and no display, DIN clip or label.",
+ "material": {
+  "process": "FDM (PLA or PETG), or JLC3DP MJF PA12",
+  "about": "Made to print at home without supports: the base on its back, the lid on its face. Walls 2 mm, nothing under min_wall. It also suits JLC3DP's MJF (walls over 1.2 mm, +/-0.3 mm)."
+ },
+ "wall": 2.0,
+ "wall_about": "The floor and the lid's top.",
+ "side_wall": 2.6,
+ "side_wall_about": "The side walls: thicker than wall so that each half of the rebated joint (the lid's skirt, the base's lip) is at least min_wall.",
+ "min_wall": 1.2,
+ "min_wall_about": "No printed section thinner than this: tools/case.py refuses parameters that would make one.",
+ "board_gap": 0.5,
+ "board_gap_about": "The envelope of the board and its parts (the antenna stands 6 mm past the top edge) to the walls' inner faces, all round.",
+ "corner_radius": 3.0,
+ "edge_fillet": 1.0,
+ "edge_fillet_about": "The lid's top edge and the base's back edge.",
+ "standoff": 4.5,
+ "standoff_about": "The floor's inner face to the board's back face. The terminal's and the USB-C's through-hole pins stand proud of the back; the keyhole pads rise into this space, clear of them.",
+ "joint": {
+  "rebate_depth": 1.5,
+  "rebate_width": 1.35,
+  "gap": 0.15,
+  "about": "A rebated joint in the plane of the board's front face: the lid's outer skirt (rebate_width of the side wall, less gap: 1.2 mm) runs rebate_depth down over the base's wall, which is cut back to meet it."
+ },
+ "min_clearance": 0.5,
+ "min_clearance_about": "The least gap allowed between the case and any part of the populated board, except where contact is intended: the bosses round the hole, the base's ledge under the board's edge and the posts that hold it down. tools/case_check.py fails under it.",
+ "plug_clearance": 0.3,
+ "plug_clearance_about": "The least gap between an opening and a mating plug's body as it goes in and out (swept plug_travel outwards from home).",
+ "plug_travel": 20.0,
+ "lid_clearance": 0.6,
+ "lid_clearance_about": "The tallest part on the board to the lid's inner face, at least.",
+ "heights": [
+  {
+   "select": {"footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12"},
+   "height": 3.26,
+   "about": "HRO TYPE-C-31-M-12, 3.26 mm shell. Rendered with a GCT stand-in model."
+  },
+  {
+   "select": {"footprint": "XY350V-3.5-4P"},
+   "height": 10.0,
+   "about": "XY350V-3.5-4P screw terminal (LCSC C557656): taken as 10.0 mm, unconfirmed against Xinya's drawing. Its render stand-in, Phoenix PT 1,5/4-3,5-H, measures 9.2; the case takes the larger, so the lid has room if the real part is a little taller."
+  },
+  {
+   "select": {"footprint": "HY2.0-4P-WT_SMD_Horizontal"},
+   "height": 5.0,
+   "about": "HY2.0-4P-WT side-entry Grove socket (LCSC C722729): taken as 5.0 mm, unconfirmed. Its render stand-in, JST PH S4B-PH-K (the same 2 mm housing), measures 4.85."
+  }
+ ],
+ "heights_about": "Datasheet heights above the board's front face. Where KiCad has no model they are the part's body in the check (its fab box, this tall); case.py takes the larger of these and the board STEP's measurement.",
+ "match": {
+  "terminal": {"footprint": "XY350V-3.5-4P"},
+  "grove": {"footprint": "HY2.0-4P-WT_SMD_Horizontal"},
+  "usb": {"footprint": "USB_C_Receptacle_*"},
+  "status_led": {"footprint": "WS2812C-2020"},
+  "button": {"footprint": "SW_SPST_TS-1088*"},
+  "hole": {"footprint": "MountingHole_2.7mm_M2.5"},
+  "about": "How tools/case_features.py finds each part the case answers to: shell patterns on the footprint's name (or value, ref), exactly one part each. No coordinates here: they are the board's."
+ },
+ "openings": {
+  "terminal": {
+   "clearance": 0.5,
+   "top_extra": 0.5,
+   "screw_slot": 3.4,
+   "screw_slot_about": "The field terminal takes bare wires through the bottom wall (its opening is its body's front with clearance round it, up to top_extra over it) and its screws through a slot in the lid over its pins (screw_slot wide), so it's wired with the lid on.",
+   "screwdriver": 2.5,
+   "screwdriver_clearance": 0.3
+  },
+  "grove": {
+   "clearance": 0.5,
+   "plug": [10.0, 5.0],
+   "plug_centre_above_board": 2.6,
+   "about": "The Grove socket's opening is its body's front with clearance round it. plug is a Grove (HY2.0) cable plug's section, width x height, unconfirmed; the check sweeps it plug_travel out of the opening."
+  },
+  "usb": {
+   "width": 13.0,
+   "height": 7.4,
+   "radius": 1.5,
+   "centre_above_board": 1.63,
+   "plug": [12.35, 6.5],
+   "plug_radius": 1.5,
+   "about": "Round a USB-C cable's overmould (plug: USB-IF's largest, 12.35 x 6.5 mm), centred on the receptacle, whose shell is 3.26 mm tall on the board's front face. In the left wall."
+  },
+  "button": {
+   "diameter": 1.6,
+   "about": "A pin hole through the lid straight over the BOOT/user button (TS-1088, pressed from the top), for a paper clip."
+  },
+  "led": {
+   "diameter": 2.0,
+   "about": "A hole in the lid over the status LED; it takes a 2 mm press-fit light pipe (Bivar PLPC2 series) whose length case.py prints."
+  },
+  "about": "Openings in the walls. Neighbours in a wall closer than a pillar (min_wall + 0.5) merge into one."
+ },
+ "screw": {
+  "part": "M2.5 x 14 countersunk self-tapping screw for plastics (ISO 14586 head, or a PT/Delta-PT type): 8.1 mm through the base and the board, 5.9 mm into the lid's boss",
+  "clearance_hole": 2.9,
+  "head_diameter": 5.0,
+  "pilot": {
+   "hole": 2.2,
+   "depth": 7.0,
+   "about": "The screw cuts its own thread in the lid's boss. A heat-set insert won't fit: the hole is 3 mm from the field terminal, so the lid's boss can be at most 4.96 mm across and an M2.5 insert's 3.6 mm hole would leave 0.65 mm of wall. A self-tapped thread wears after many turns, and this case is rarely opened."
+  },
+  "base_boss_diameter": 6.0,
+  "lid_boss_diameter": 4.9,
+  "about": "One screw, from the back: through a countersink in the base's back (its head flush, so the back sits flat on a wall), the base's boss, the board's hole (H1, read from the board) and into the lid's boss. It closes the case and clamps the board between the bosses."
+ },
+ "supports": {
+  "ledge": 0.8,
+  "posts": [[4.0, 8.8, 2.0], [5.0, 34.8, 2.0], [33.4, 26.6, 1.0]],
+  "post_gap": 0.0,
+  "about": "The board's far side from the screw is held too: it rests on a ledge (ledge wide, from the walls' inner faces in) round the base's cavity at the board's back face, and each post [x, y, diameter] comes down from the lid onto the board's front face (post_gap above it) in a spot clear of parts, with a pad under it in the base where the ledge doesn't reach. tools/case_check.py holds every post to min_clearance from the parts round it."
+ },
+ "keyholes": {
+  "points": [[7.0, 3.0], [27.0, 3.0]],
+  "head": 7.5,
+  "shank": 4.0,
+  "slot": 6.0,
+  "skin": 1.8,
+  "pocket": 2.4,
+  "pad": 11.0,
+  "about": "Two keyholes for wall screws (3.5 mm pan heads up to 7 mm), at points (board x, y of each head hole): the case goes over the heads and drops onto the shanks, so each slot runs slot mm up from its head hole. skin is the back's thickness under a head, pocket the room for the head behind it, inside a round pad pad mm across, under the board's top edge where its back is clear. Two screws level, 20 mm apart."
+ }
+}

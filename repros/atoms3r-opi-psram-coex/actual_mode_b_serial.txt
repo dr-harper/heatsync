@@ -1,0 +1,62 @@
+
+=== capture started 2026-06-10 01:27:36 ===
+[   1.03s] 
+[   1.03s] === MWE: AtomS3R OPI PSRAM + WiFi + BLE coex ===
+[   1.03s] [chip] model=ESP32-S3 rev=2 flash=8192KB
+[   1.03s] [heap] post-boot
+[   1.03s]   internal SRAM total : 330636
+[   1.03s]   internal SRAM free  : 291884
+[   1.03s]   SPIRAM total        : 8388608
+[   1.03s]   SPIRAM free         : 8386096
+[   1.03s]   largest contig DRAM : 8257524
+[   1.03s] [wifi] starting STA...
+[   8.44s] ...............................
+[   8.44s] [wifi] OK ip=192.168.1.226 rssi=-37
+[   8.45s] [heap] post-wifi
+[   8.45s]   internal SRAM total : 330636
+[   8.45s]   internal SRAM free  : 241684
+[   8.45s]   SPIRAM total        : 8388608
+[   8.45s]   SPIRAM free         : 8381460
+[   8.45s]   largest contig DRAM : 8257524
+[   8.45s] [ble] NimBLEDevice::init... (mode A crashes here)
+[   8.45s] [ble] NimBLEDevice::init returned
+[   8.45s] [heap] post-ble-init
+[   8.45s]   internal SRAM total : 330636
+[   8.45s]   internal SRAM free  : 191748
+[   8.45s]   SPIRAM total        : 8388608
+[   8.45s]   SPIRAM free         : 8381460
+[   8.45s]   largest contig DRAM : 8257524
+[   9.45s] [ble] starting scanner (passive, continuous)...
+[   9.45s] [ble] scanner started
+[   9.45s] [heap] post-ble-scan
+[   9.45s]   internal SRAM total : 330636
+[   9.45s]   internal SRAM free  : 191616
+[   9.45s]   SPIRAM total        : 8388608
+[   9.45s]   SPIRAM free         : 8381460
+[   9.45s]   largest contig DRAM : 8257524
+[   9.45s] === setup() complete — if you see this, you're not in mode A ===
+[   9.45s] [8s] alive heap_free=191616 largest=8257524 spiram_free=8381460
+[   9.45s] [9s] alive heap_free=191300 largest=8257524 spiram_free=8381460
+[  10.45s] [10s] alive heap_free=191208 largest=8257524 spiram_free=8381460
+[  11.45s] [11s] alive heap_free=191120 largest=8257524 spiram_free=8381460
+[  12.45s] [12s] alive heap_free=191032 largest=8257524 spiram_free=8381460
+[  13.45s] [13s] alive heap_free=191032 largest=8257524 spiram_free=8381460
+[  14.45s] [14s] alive heap_free=191032 largest=8257524 spiram_free=8381460
+[  15.45s] [15s] alive heap_free=190936 largest=8257524 spiram_free=8381460
+[  16.45s] [16s] alive heap_free=190716 largest=8257524 spiram_free=8381460
+[  17.45s] [17s] alive heap_free=190716 largest=8257524 spiram_free=8381460
+[  18.46s] [18s] alive heap_free=190716 largest=8257524 spiram_free=8381460
+[  19.46s] [19s] alive heap_free=190716 largest=8257524 spiram_free=8381460
+[  20.46s] [20s] alive heap_free=190716 largest=8257524 spiram_free=8381460
+
+# NOTE: above captured 2026-06-10, AtomS3R + stock arduino-esp32 3.3.9,
+# PSRAM=opi flag, no custom libs. Confirms Mode B characteristics:
+# - SPIRAM total = 8,388,608 bytes (8 MB), fully available
+# - WiFi associates cleanly (no PSRAM-allocation contention)
+# - NimBLEDevice::init() returns without TLSF assertion
+# - Loop runs indefinitely, heap_free stable at ~190K
+#
+# What's NOT yet captured: the throughput-regression claim from
+# ADR-008 phase 3b. Needs a side-by-side HTTPS download timing
+# vs the same hardware built with PSRAM disabled. Without that,
+# Mode B looks like a clean win, not a bug.

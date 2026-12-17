@@ -1,0 +1,299 @@
+name: Release firmware
+
+# Triggered by pushing a tag `vX.Y.Z`. Compiles the firmware with that
+# version baked in, attaches the binary to a GitHub Release, and writes
+# the matching manifest into site/public/firmware/ so the docs deploy
+# picks it up. The on-device updater polls that manifest URL to discover
+# new versions.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to release (e.g. v0.5.0). Must already exist.'
+        required: true
+        type: string
+
+permissions:
+  contents: write    # need to create releases + push manifest commit
+  actions:  write    # need to trigger deploy-site.yml at the end (gh workflow run)
+
+jobs:
+  build:
+    name: Build + release ${{ github.ref_name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # arduino-cli compiles a directory of "sketches" by looking for
+    # <dir>/<dir>.ino. Our sketch file is samsung_controller.ino, so the
+    # checkout path needs to match. GitHub's default is the repo name
+    # (heatsync), which doesn't.
+    defaults:
+      run:
+        working-directory: samsung_controller
+
+    steps:
+      - name: Checkout (with full history for git describe)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          path: samsung_controller
+
+      - name: Resolve version string
+        id: ver
+        run: |
+          if [ -n "${{ inputs.tag }}" ]; then ref="${{ inputs.tag }}"; else ref="${GITHUB_REF_NAME}"; fi
+          # Strip leading 'v', validate SemVer shape.
+          ver="${ref#v}"
+          if ! echo "$ver" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "::error::Tag '$ref' is not a valid SemVer (expected vX.Y.Z)"
+            exit 1
+          fi
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          echo "tag=v$ver"    >> "$GITHUB_OUTPUT"
+          echo "Resolved version: $ver"
+
+      - name: Guardrail — tagged commit must be on main
+        # Past incident (v0.8.7, May 2026): tag was created on a side
+        # commit that wasn't an ancestor of main. The release workflow
+        # built firmware from the off-main tree, the manifest commit
+        # got rebased into a different SHA than the tag, and both
+        # `git describe` and the manifest were left in a confused
+        # state. Catching this here fails fast with a clear message
+        # instead of producing a half-broken release. Procedure is
+        # documented in CLAUDE.md → ## Releases.
+        run: |
+          git fetch origin main
+          tagged_commit=$(git rev-list -n 1 "refs/tags/${{ steps.ver.outputs.tag }}")
+          if ! git merge-base --is-ancestor "$tagged_commit" origin/main; then
+            echo "::error::Tag ${{ steps.ver.outputs.tag }} points at $tagged_commit, which is NOT an ancestor of origin/main."
+            echo "::error::Releases must be cut from commits that exist on main. To fix:"
+            echo "::error::  1. Push your release commit to main first"
+            echo "::error::  2. Move the tag to the on-main commit: git tag -f ${{ steps.ver.outputs.tag }} <main-sha>"
+            echo "::error::  3. Re-push with --force: git push origin ${{ steps.ver.outputs.tag }} --force"
+            exit 1
+          fi
+          echo "OK: tag commit $tagged_commit is on origin/main."
+
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Cache Arduino core + libraries
+        uses: actions/cache@v4
+        with:
+          path: ~/.arduino15
+          key: arduino-${{ runner.os }}-esp32-v3.0.7-${{ hashFiles('config.h', 'build.sh') }}
+
+      - name: Install ESP32 core + libraries
+        run: |
+          arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core install esp32:esp32@3.0.7 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          # NimBLE-Arduino is pinned to 2.5.0 — the version this firmware
+          # has been built + tested against locally. Floating to "latest"
+          # risks ABI mismatches with the precompiled NimBLE bits in
+          # arduino-esp32. Bump deliberately when validating a newer release.
+          arduino-cli lib install "Adafruit NeoPixel" "PubSubClient" "NimBLE-Arduino"@2.5.0
+
+      - name: Generate version.h
+        run: ./scripts/gen-version.sh
+
+      - name: Generate gzipped web assets
+        # scripts/gzip-assets.py reads PROGMEM blobs from ui_styles.cpp /
+        # ui_demo.cpp / web_server.cpp / captive_portal.cpp, gzips them,
+        # and writes src/build/web_assets_gz.{h,cpp}. arduino-cli picks
+        # those up via the regular src/ tree compile. build.sh does this
+        # automatically; CI calls arduino-cli directly so it must invoke
+        # the generator explicitly. Missing this is what broke v0.7.0's
+        # first release attempt — captive_portal.cpp #include'd a header
+        # that hadn't been generated yet.
+        run: python3 scripts/gzip-assets.py
+
+      - name: Compile firmware
+        run: |
+          # build.sh build uses arduino-cli's default cache (~/.cache/...)
+          # which isn't easy to find afterwards. For CI we re-issue the
+          # compile with --output-dir pinning so the .bin lands in a
+          # predictable place we can copy out.
+          ./scripts/gen-version.sh   # already run above, idempotent
+          mkdir -p build
+          arduino-cli compile \
+            --fqbn esp32:esp32:m5stack_atoms3 \
+            --board-options "PartitionScheme=min_spiffs" \
+            --output-dir build \
+            --warnings default \
+            .
+          cp build/samsung_controller.ino.bin firmware.bin
+          ls -la firmware.bin
+
+      - name: Compute SHA-256 + size
+        id: hash
+        run: |
+          sha=$(sha256sum firmware.bin | awk '{print $1}')
+          size=$(stat -c%s firmware.bin)
+          echo "sha256=$sha"   >> "$GITHUB_OUTPUT"
+          echo "size=$size"    >> "$GITHUB_OUTPUT"
+          echo "Binary: $size bytes, sha256=$sha"
+
+      - name: Guardrail — firmware.bin must fit the OTA install threshold
+        # The min_spiffs partition gives 1,966,080 bytes per app slot,
+        # BUT Update.begin() in the ESP32 Updater needs an extra
+        # ~1 erase-sector of headroom inside the partition. Empirically
+        # on this 4 MB hardware, builds above partition − 1 sector
+        # (1,961,984 bytes) fail Update.begin SILENTLY:
+        # errorString=="No Error", install never starts, watchdog
+        # reboots the device, bootloader rolls back. Caught us with
+        # v0.8.9 (288 bytes over) and again with v0.8.17 (2,672 bytes
+        # over) — the previous guardrail only checked partition size
+        # and missed both. Hard-failing at the install threshold here
+        # is cheaper than rolling out an unflashable tag.
+        run: |
+          size=${{ steps.hash.outputs.size }}
+          partition=1966080
+          install_limit=$((partition - 4096))   # 1,961,984
+          if [ "$size" -gt "$install_limit" ]; then
+            echo "::error::firmware.bin is $size bytes — exceeds the OTA install threshold ($install_limit) by $((size - install_limit)) bytes."
+            echo "::error::Update.begin() will silently reject this binary; devices will crash-loop on install."
+            echo "::error::Trim before tagging (gzip more pages, drop unused symbols) or move to a larger-flash board (AtomS3 = 8 MB)."
+            exit 1
+          fi
+          # Warn loudly inside the last KB of install headroom — that's
+          # one or two minor features away from blocking the next release.
+          warn_limit=$((install_limit - 1024))
+          if [ "$size" -gt "$warn_limit" ]; then
+            echo "::warning::firmware.bin is $size bytes — less than 1 KB of install headroom remaining. Plan to trim before adding any feature."
+          fi
+          echo "OK: $size / $install_limit bytes (install threshold), partition $partition."
+
+      - name: Extract release notes from CHANGELOG.md
+        id: notes
+        run: |
+          ver="${{ steps.ver.outputs.version }}"
+          # Pull the section under "## [<ver>] —" up to the next "## ["
+          awk -v ver="$ver" '
+            $0 ~ "^## \\["ver"\\]"      { p=1; next }
+            p && /^## \[/               { p=0 }
+            p                           { print }
+          ' CHANGELOG.md > release_notes.md
+          if [ ! -s release_notes.md ]; then
+            echo "Release ${{ steps.ver.outputs.tag }}" > release_notes.md
+          fi
+          {
+            echo 'notes<<RELEASE_NOTES_EOF'
+            cat release_notes.md
+            echo 'RELEASE_NOTES_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Extract highlights for in-app rendering
+        # Pulls the `### Highlights` subsection out of this version's
+        # CHANGELOG entry — those short bullets are what the device
+        # shows on its /update page + dashboard banner. The full
+        # notes (above) still go to GitHub Releases + notes_url.
+        #
+        # Output format: plain text, one bullet per line, leading `- `
+        # stripped. Empty file → no notes in manifest (device falls
+        # back to the docs-changelog notes_url).
+        id: highlights
+        run: |
+          ver="${{ steps.ver.outputs.version }}"
+          awk -v ver="$ver" '
+            $0 ~ "^## \\["ver"\\]"              { p=1; next }
+            p && /^## \[/                       { exit }
+            p && /^### [Hh]ighlights/           { h=1; next }
+            p && h && /^### /                   { h=0 }
+            p && h && /^- /                     { sub(/^- +/, ""); print }
+          ' CHANGELOG.md > highlights.txt
+          echo "--- highlights.txt ---"
+          cat highlights.txt || true
+
+      - name: Mirror firmware.bin + write manifest to the docs site
+        # Repo is private, so the standard releases/download URL returns
+        # 404 to unauthenticated requests like the on-device HTTPS GET.
+        # We mirror the binary into site/public/firmware/ so it goes
+        # live via GitHub Pages alongside the manifest — Pages serves
+        # anything regardless of repo visibility.
+        # Trade-off: ~1.9 MB per release in repo history. Acceptable
+        # for now; can git-filter-repo old versions later if needed.
+        #
+        # Manifest's `notes` field carries the same highlight bullets
+        # — newline-joined, JSON-escaped via jq — so the device can
+        # render them inline without needing the docs site to be up.
+        run: |
+          mkdir -p site/public/firmware
+          cp firmware.bin site/public/firmware/firmware.bin
+          released=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          notes_json=$(jq -Rs '.' < highlights.txt)
+          jq -n \
+            --arg channel "stable" \
+            --arg version "${{ steps.ver.outputs.version }}" \
+            --arg released "$released" \
+            --arg hardware "atom_s3" \
+            --arg url "https://dr-harper.github.io/heatsync/firmware/firmware.bin" \
+            --arg sha256 "${{ steps.hash.outputs.sha256 }}" \
+            --argjson size ${{ steps.hash.outputs.size }} \
+            --arg min_prev "0.0.0" \
+            --arg notes_url "https://dr-harper.github.io/heatsync/reference/changelog/#$(echo ${{ steps.ver.outputs.version }} | tr -d .)" \
+            --argjson notes "$notes_json" \
+            '{
+              channel: $channel,
+              version: $version,
+              released: $released,
+              hardware: $hardware,
+              url: $url,
+              sha256: $sha256,
+              size: $size,
+              min_previous_version: $min_prev,
+              notes_url: $notes_url,
+              notes: $notes
+            }' > site/public/firmware/manifest.json
+          cat site/public/firmware/manifest.json
+
+      - name: Commit manifest + firmware mirror to main
+        # Race-safe: rebase + retry if main moved during the build.
+        # We were checked out at the tag (detached HEAD) so a bare
+        # rebase against origin/main lets us replay our manifest +
+        # firmware commit on top of whatever landed since.
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/public/firmware/manifest.json site/public/firmware/firmware.bin
+          if git diff --staged --quiet; then
+            echo "Manifest unchanged, skipping commit."
+            exit 0
+          fi
+          git commit -m "🚀 release: ${{ steps.ver.outputs.tag }} — manifest + firmware mirror"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { echo "rebase conflict on attempt $attempt"; git rebase --abort; sleep 5; continue; }
+            if git push origin HEAD:main; then
+              echo "Pushed manifest on attempt $attempt."
+              exit 0
+            fi
+            echo "Push race on attempt $attempt — retrying."
+            sleep 5
+          done
+          echo "::error::Failed to push manifest after 5 attempts."
+          exit 1
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: ${{ steps.ver.outputs.tag }}
+          # Composite actions don't always honour `working-directory:`,
+          # so we use paths relative to GITHUB_WORKSPACE explicitly.
+          body_path: samsung_controller/release_notes.md
+          files: samsung_controller/firmware.bin
+          fail_on_unmatched_files: true
+          generate_release_notes: false
+
+      - name: Trigger docs deploy for the manifest update
+        # Pushes made by GITHUB_TOKEN don't fire downstream `push:`
+        # workflows (built-in loop protection). The manifest commit we
+        # just made on main needs deploy-site.yml to run to publish the
+        # JSON. Trigger it explicitly via workflow_dispatch.
+        if: success()
+        run: gh workflow run deploy-site.yml --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

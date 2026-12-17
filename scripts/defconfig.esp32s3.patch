@@ -1,0 +1,107 @@
+
+# --- HeatSync local patch: OPI PSRAM full PR #350 cache geometry ---
+# AtomS3R (ESP32-S3-PICO-1-N8R8) uses Octal PSRAM which DDR-bursts in
+# 64-byte chunks per the S3 TRM. The IDF default (32-byte data cache
+# lines, 32 KB data cache, 16 KB instruction cache) corrupts heap
+# metadata on the first PSRAM access. PR #350 (Feb 2026) fixed this
+# by bumping THREE settings together: data-line size to 64, plus
+# instruction cache to 32 KB and data cache to 64 KB. PR #374 (May
+# 2026) reverted all three because the ~50 KB SRAM cost of the
+# cache-size bumps hurt no-PSRAM Matter users on the S3.
+#
+# 2026-06-10 update: a previous version of this patch re-applied
+# ONLY the LINE_64B half on the hypothesis that cache CAPACITY was
+# irrelevant to OPI correctness. Direct test on the device proved
+# that wrong — boots reach "ready", then the first inbound HTTP
+# request crashes the chip with an IWDT in heap_caps_calloc →
+# multi_heap_internal_lock spinlock timeout. Cache-line alignment
+# alone isn't enough; the larger cache windows ARE load-bearing for
+# avoiding heap-spinlock contention under WiFi/lwIP ISR pressure.
+# Re-applying the full PR #350 geometry, which matches the
+# 2026-06-04 phase 3b soak (30/30 HTTP probes over 90 s clean).
+#
+# Combined with SPIRAM_TRY_ALLOCATE_WIFI_LWIP=n (already on lib-builder
+# master since 2026-06-02), WiFi/BT-coex stays out of PSRAM heap, so
+# the coex-corruption path that breaks SPIRAM_TRY=y never triggers.
+# Our app code can still explicitly heap_caps_malloc(MALLOC_CAP_SPIRAM)
+# for things we want in PSRAM (M5GFX framebuffer, sniffer history,
+# event log) — freeing internal SRAM at a one-time ~50 KB cost.
+#
+# See ADR-008 phase 3b status blocks for the empirical bisect.
+CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y
+
+# --- HeatSync local patch 2026-06-12: UART ISR must be in IRAM ---
+# Web search + IDF docs say the corruption signature we hit (uart
+# rx_mux semaphore handle clobbered to 0x40 0x41 0x41 0x41 → either
+# LoadStoreAlignment in xQueueSemaphoreTake, TWDT, or IWDT spinlock
+# timeout, at ~30-50s after BLE starts) is consistent with the UART
+# RX ISR running while flash cache is disabled. The BT controller
+# (and NVS commits) periodically disable flash cache to read flash.
+# A non-IRAM ISR either can't fire (FIFO overrun) or runs while
+# accessing stale/uncached pages.
+#
+# The standard ESP-IDF fix is CONFIG_UART_ISR_IN_IRAM=y, which moves
+# the entire UART driver ISR + its data accessors into IRAM so the
+# handler keeps running cleanly during cache-disable windows. Costs
+# a few KB of IRAM. Sources: IDFGH-7600 (uart_hal_write_txfifo IWDT
+# after BLE write), IDFGH-6390 (queue/semaphore PSRAM placement), and
+# the ESP-IDF Fatal Errors guide on cache-disabled ISRs.
+CONFIG_UART_ISR_IN_IRAM=y
+
+# --- HeatSync local patch 2026-06-12 part 2: bump ALWAYSINTERNAL ---
+# CONFIG_SPIRAM_USE_CAPS_ALLOC=y was too aggressive — it removed
+# PSRAM as a fallback for normal malloc/new, which made std::map
+# emplace from the bus sniffer fail under load and triggered
+# operator new → __cxa_allocate_exception → terminate (Crash D).
+# Switch back to USE_MALLOC=y with a much larger
+# SPIRAM_MALLOC_ALWAYSINTERNAL threshold so small allocations
+# (WiFi RX bufs ~2KB, VFS select fds_triple ~1.5KB, queue/semaphore
+# state) stay in internal SRAM and never trigger the OPI PSRAM
+# heap TLSF assert (Crash A). Big allocations (display framebuffer,
+# sniffer ring growth, any explicit MALLOC_CAP_SPIRAM) still hit
+# PSRAM, preserving the 8 MB of usable storage.
+CONFIG_SPIRAM_USE_MALLOC=y
+# 2026-06-14 → 2026-06-16 journey: 16384 → 1024 (free internal SRAM) →
+# 4096 (revert, made bursts worse) → 1024 (stable but slow UI).
+#
+# 2026-06-16 final: use BOTH knobs together to get fast UI AND keep PSRAM:
+#   ALWAYSINTERNAL=16384 — small allocs (pbufs, std::string, JSON,
+#     MQTT payloads) PREFER internal → fast HTTP. Falls back to PSRAM
+#     only if internal is exhausted, so no hard cap on heap size.
+#   RESERVE_INTERNAL=32768 — 32 KB of internal SRAM reserved for
+#     explicit MALLOC_CAP_INTERNAL / DMA / cache-disabled requests
+#     (WiFi RX, stack creation, ISR data). Normal malloc() cannot
+#     touch this pool. This is what prevents the v15-era "WiFi
+#     driver Mem alloc fail for SA Query" — when general heap fills,
+#     WiFi still has its reserved 32 KB.
+# Combined effect: typical HTTP allocs go to fast internal first; if
+# they exhaust the general pool they spill to PSRAM (slower but never
+# fails); WiFi/DMA always has its reserve. Best of all worlds.
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=16384
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=32768
+
+# --- HeatSync local patch 2026-06-12 part 3: trim WiFi memory footprint ---
+# Disable AMPDU (aggregation) — saves significant per-buffer state.
+# Keep buffer counts at defaults (reducing them under heavy load made
+# Crash A reappear sooner via packet retries / queueing).
+#
+# 2026-06-14: REVERTED — strong empirical evidence this was the real
+# cause of the "every-15-min WiFi reboot" symptom. User reported the
+# device ran stable for ~1 week pre-2026-06-12 (when AMPDU disable
+# landed). Post-disable, observed on a Vodafone Pro mesh:
+# • BEACON_TIMEOUT every 30-60 s on the closest AP
+# • Mesh aggressively steering us to far pods at -82 to -85 dBm
+# • SA_QUERY_TIMEOUT cascades at low SNR
+# • Heap dipping to 144 B under retransmit storms
+# AMPDU is core 802.11n; APs treat non-aggregating clients as
+# legacy and prioritise AMPDU-capable peers for airtime. The
+# "memory footprint" concern came from Crash A which was actually
+# rooted in PSRAM allocator contention, not AMPDU state — that's
+# now fixed properly via the wifi_malloc-forced-internal patch in
+# scripts/build-custom-libs.sh + this file's
+# SPIRAM_MALLOC_ALWAYSINTERNAL bump. AMPDU can come back on
+# safely.
+# CONFIG_ESP_WIFI_AMPDU_RX_ENABLED=n
+# CONFIG_ESP_WIFI_AMPDU_TX_ENABLED=n

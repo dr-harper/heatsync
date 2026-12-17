@@ -1,0 +1,145 @@
+---
+// Client-side typeahead filter for the NASA register catalogue.
+// Hides table rows whose text doesn't contain the query; also hides
+// the section heading + entire table when no rows match, so the page
+// collapses to "just what you typed" instead of leaving empty
+// scaffolding.
+//
+// Uses astro:page-load (fires on initial mount AND on every view-
+// transition navigation back to this page) so the listener survives
+// ClientRouter swaps.
+//
+// Filter target: every <table> in <main>, scoped to the page's
+// markdown-rendered tables. Heading-hide walks one element back.
+---
+<div class="reg-search">
+ <input id="registerSearch" type="search" placeholder="Filter — name, msg number, type (e.g. &quot;flow&quot;, &quot;0x4001&quot;, &quot;svar&quot;)" autocomplete="off" />
+ <span id="registerSearchCount" aria-live="polite"></span>
+</div>
+
+<style>
+ .reg-search {
+   display: flex;
+   align-items: center;
+   gap: 0.7rem;
+   position: sticky;
+   top: var(--sl-nav-height);
+   z-index: 5;
+   background: var(--sl-color-bg);
+   padding: 0.55rem 0;
+   margin-block: 0.5rem 1.2rem;
+   border-bottom: 1px solid var(--sl-color-gray-5);
+ }
+ #registerSearch {
+   flex: 1;
+   font: inherit;
+   padding: 0.55rem 0.85rem;
+   border-radius: 8px;
+   border: 1px solid var(--sl-color-gray-5);
+   background: var(--sl-color-bg-nav);
+   color: var(--sl-color-white);
+   outline: none;
+   font-size: 0.92rem;
+ }
+ #registerSearch:focus {
+   border-color: var(--sl-color-accent);
+   box-shadow: 0 0 0 3px var(--sl-color-accent-low);
+ }
+ #registerSearchCount {
+   color: var(--sl-color-gray-3);
+   font-size: 0.82rem;
+   font-variant-numeric: tabular-nums;
+   white-space: nowrap;
+ }
+ /* Hidden rows fade out so a held-down delete restoring rows feels
+    like real-time filtering, not a redraw. */
+ main table tbody tr {
+   transition: opacity 0.12s;
+ }
+ main table tbody tr[hidden] {
+   display: none !important;
+ }
+</style>
+
+<script>
+ // Wire on every page-load — Astro's ClientRouter swaps DOMs without
+ // firing DOMContentLoaded, so we listen to astro:page-load instead.
+ const wire = () => {
+   const input = document.getElementById('registerSearch') as HTMLInputElement | null;
+   const count = document.getElementById('registerSearchCount');
+   if (!input || !count) return;
+
+   // Capture all rows once on mount; iterating cached arrays is faster
+   // than re-querying on every keystroke. 425+ rows means even one
+   // querySelector per row would be noticeable on slower phones.
+   const main = input.closest('main') || document;
+   type Row = {
+     tr: HTMLElement;
+     section: HTMLElement | null;
+     text: string;
+   };
+   const rows: Row[] = [];
+   const sections = new Map<HTMLElement, HTMLElement[]>();
+
+   main.querySelectorAll('table').forEach((table) => {
+     const t = table as HTMLElement;
+     const section = (t.previousElementSibling instanceof HTMLHeadingElement)
+       ? (t.previousElementSibling as HTMLElement)
+       : null;
+     const rowList: HTMLElement[] = [];
+     t.querySelectorAll('tbody tr').forEach((tr) => {
+       const row = tr as HTMLElement;
+       rows.push({ tr: row, section, text: row.textContent?.toLowerCase() ?? '' });
+       rowList.push(row);
+     });
+     if (section) sections.set(section, rowList);
+   });
+
+   const total = rows.length;
+
+   const apply = (q: string) => {
+     const query = q.trim().toLowerCase();
+     if (!query) {
+       rows.forEach((r) => r.tr.hidden = false);
+       // Restore sections + tables.
+       main.querySelectorAll('table').forEach((t) => (t as HTMLElement).hidden = false);
+       sections.forEach((_, sec) => (sec.hidden = false));
+       count.textContent = '';
+       return;
+     }
+     let visible = 0;
+     // Per-table visible counts so we can hide empty tables + their
+     // section headings without a second pass.
+     const tableSeen = new Map<HTMLTableElement, number>();
+     rows.forEach((r) => {
+       const match = r.text.includes(query);
+       r.tr.hidden = !match;
+       if (match) {
+         visible++;
+         const t = r.tr.closest('table') as HTMLTableElement | null;
+         if (t) tableSeen.set(t, (tableSeen.get(t) ?? 0) + 1);
+       }
+     });
+     // Hide tables (and their preceding section heading) with zero matches.
+     main.querySelectorAll('table').forEach((t) => {
+       const table = t as HTMLTableElement;
+       const has = (tableSeen.get(table) ?? 0) > 0;
+       table.hidden = !has;
+       const prev = table.previousElementSibling;
+       if (prev instanceof HTMLHeadingElement) prev.hidden = !has;
+     });
+     count.textContent = `${visible} of ${total} registers`;
+   };
+
+   input.addEventListener('input', () => apply(input.value));
+   // Run once in case the URL has a ?q=... prefill (deep-link share).
+   const params = new URLSearchParams(location.search);
+   const initialQ = params.get('q') ?? '';
+   if (initialQ) {
+     input.value = initialQ;
+     apply(initialQ);
+   }
+ };
+
+ document.addEventListener('astro:page-load', wire);
+</script>

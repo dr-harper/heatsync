@@ -1,0 +1,226 @@
+---
+// Custom Header for HeatSync — extends Starlight's default header with
+// an inline primary-nav row between the brand and the search box.
+//
+// On desktop (≥ 50em) the inline links sit in the top bar — standard
+// SaaS marketing-site pattern (Linear, Tailscale, Resend, Vercel). On
+// narrow viewports they hide; Starlight's existing sidebar burger
+// already exposes the full hierarchical nav on mobile, so duplicating
+// the links here would just clutter.
+//
+// Wired in via `components: { Header: './src/components/Header.astro' }`
+// in astro.config.mjs.
+
+import config from 'virtual:starlight/user-config';
+
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import Search         from 'virtual:starlight/components/Search';
+import SiteTitle      from 'virtual:starlight/components/SiteTitle';
+import SocialIcons    from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect    from 'virtual:starlight/components/ThemeSelect';
+
+const shouldRenderSearch =
+  config.pagefind ||
+  config.components.Search !== '@astrojs/starlight/components/Search.astro';
+
+// Primary nav items. Order is intent-of-visit: a new user wants Get
+// started; a returning user wants Dashboard / Reference; everyone
+// occasionally wants Changelog or the live Demo. Six is the cap before
+// the row crowds at ~ 50em viewport.
+const NAV = [
+  { label: 'Get started',    href: '/hardware/',                  match: ['/hardware', '/install'] },
+  { label: 'Dashboard',      href: '/dashboard/',                 match: ['/dashboard'] },
+  { label: 'Home Assistant', href: '/home-assistant/',            match: ['/home-assistant', '/ha-cookbook'] },
+  { label: 'Reference',      href: '/reference/architecture/',    match: ['/reference'] },
+  { label: 'Changelog',      href: '/reference/changelog/',       match: ['/reference/changelog'] },
+  { label: 'Live demo ↗',    href: '/demo/',                       match: [] },
+];
+
+const here = Astro.url.pathname.replace(/\/+$/, '');
+function isActive(item: typeof NAV[number]): boolean {
+  return item.match.some((m) => here === m || here.startsWith(m + '/'));
+}
+---
+
+<div class="header">
+  <div class="title-wrapper sl-flex">
+    <SiteTitle />
+  </div>
+
+  <nav class="hs-header-nav" aria-label="Primary">
+    {NAV.map((item) => (
+      <a href={item.href}
+         class:list={['hs-header-link', { active: isActive(item) }]}
+         {...(item.label.includes('↗') ? { target: '_blank', rel: 'noopener' } : {})}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <div class="sl-flex print:hidden header-search">
+    {shouldRenderSearch && <Search />}
+  </div>
+
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <div class="sl-flex social-icons">
+      <SocialIcons />
+    </div>
+    <ThemeSelect />
+    <LanguageSelect />
+  </div>
+
+  {/* Mobile burger — replicates the inline nav inside a dropdown for
+      narrow viewports. Native <details>/<summary> for zero-JS toggle. */}
+  <details class="hs-mobile-nav">
+    <summary aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"
+              fill="none" stroke-linecap="round" />
+      </svg>
+    </summary>
+    <nav class="hs-mobile-nav-panel" aria-label="Primary (mobile)">
+      {NAV.map((item) => (
+        <a href={item.href}
+           class:list={['hs-mobile-nav-link', { active: isActive(item) }]}
+           {...(item.label.includes('↗') ? { target: '_blank', rel: 'noopener' } : {})}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </details>
+</div>
+
+<style>
+  /* Match Starlight's default layout — three-column grid widening to
+     four to accommodate the new nav slot. */
+  .header {
+    display: flex;
+    gap: var(--sl-nav-gap);
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+  }
+
+  .title-wrapper {
+    overflow: clip;
+    padding: 0.25rem;
+    margin: -0.25rem;
+    min-width: 0;
+  }
+
+  .right-group,
+  .social-icons {
+    gap: 1rem;
+    align-items: center;
+  }
+  .social-icons::after {
+    content: '';
+    height: 2rem;
+    border-inline-end: 1px solid var(--sl-color-gray-5);
+  }
+
+  /* Primary-nav row — desktop only. Below the breakpoint the inline
+     links collapse; Starlight's sidebar burger already exposes the full
+     hierarchical nav on narrow viewports. */
+  .hs-header-nav {
+    display: none;
+    gap: 0.15rem;
+    align-items: center;
+  }
+  .hs-header-link {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.4rem 0.7rem;
+    border-radius: 6px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: color 0.15s, background 0.15s;
+  }
+  .hs-header-link:hover {
+    color: var(--sl-color-white);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .hs-header-link.active {
+    color: var(--sl-color-white);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Mobile burger — visible only below the breakpoint where the
+     inline links collapse. Native <details>/<summary> for a no-JS
+     toggle. */
+  .hs-mobile-nav {
+    margin-inline-start: auto;
+  }
+  .hs-mobile-nav > summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 6px;
+    color: var(--sl-color-gray-2);
+    background: transparent;
+    transition: background 0.15s, color 0.15s;
+  }
+  .hs-mobile-nav > summary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--sl-color-white);
+  }
+  .hs-mobile-nav > summary::-webkit-details-marker { display: none; }
+  .hs-mobile-nav[open] > summary {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--sl-color-white);
+  }
+  .hs-mobile-nav-panel {
+    position: absolute;
+    top: calc(var(--sl-nav-height) - 0.25rem);
+    inset-inline: 1rem;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.5rem;
+    border-radius: 10px;
+    background: var(--sl-color-bg-nav);
+    border: 1px solid var(--sl-color-gray-5);
+    box-shadow: 0 18px 50px -16px rgba(0, 0, 0, 0.6);
+  }
+  .hs-mobile-nav-link {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 0.65rem 0.85rem;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+  }
+  .hs-mobile-nav-link:hover {
+    color: var(--sl-color-white);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .hs-mobile-nav-link.active {
+    color: var(--sl-color-white);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  @media (min-width: 50rem) {
+    .header {
+      /* Four-column grid: brand · nav · search · right-group. */
+      display: grid;
+      grid-template-columns: auto auto 1fr auto;
+      align-items: center;
+    }
+    .hs-header-nav {
+      display: flex;
+    }
+    .header-search {
+      justify-self: end;
+    }
+    /* Burger hides on desktop — the inline links take its place. */
+    .hs-mobile-nav { display: none; }
+  }
+</style>

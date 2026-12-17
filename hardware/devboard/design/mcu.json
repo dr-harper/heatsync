@@ -1,0 +1,613 @@
+{
+ "title": "MCU",
+ "licence": "Copyright 2026 Michael Harper. MIT licence, see LICENSE.",
+ "parts": [
+  {
+   "ref": "U1",
+   "lib": "RF_Module",
+   "symbol": "ESP32-S3-WROOM-1",
+   "value": "ESP32-S3-WROOM-1-N16R8",
+   "footprint": "RF_Module:ESP32-S3-WROOM-1",
+   "mpn": "ESP32-S3-WROOM-1-N16R8",
+   "description": "Dual-core Xtensa LX7, WiFi+BLE, 16 MB flash, 8 MB octal PSRAM \u2014 same silicon family as heatsync's AtomS3R target (ADR-008), with headroom over the shipped Atom S3 Lite's PSRAM-less chip.",
+   "x": 120,
+   "y": 100,
+   "lcsc": "C2913202"
+  },
+  {
+   "ref": "C1",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "22u",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "description": "3V3 bulk, Espressif's own hardware design guideline: 10uF or more at the module's 3V3 pin",
+   "x": 90,
+   "y": 78,
+   "lcsc": "C45783"
+  },
+  {
+   "ref": "C2",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "description": "3V3 decoupling, at the pin",
+   "x": 90,
+   "y": 92,
+   "lcsc": "C1525"
+  },
+  {
+   "ref": "R1",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "10K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "EN pull-up, Espressif's RC reset reference",
+   "x": 100,
+   "y": 60,
+   "lcsc": "C25744"
+  },
+  {
+   "ref": "C3",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "description": "EN delay cap, Espressif's RC reset reference",
+   "x": 100,
+   "y": 76,
+   "lcsc": "C52923"
+  },
+  {
+   "ref": "R2",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "10K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "GPIO0/BOOT external pull-up (belt-and-braces alongside the pad's own weak internal pull-up)",
+   "x": 140,
+   "y": 60,
+   "lcsc": "C25744"
+  },
+  {
+   "ref": "SW1",
+   "lib": "Switch",
+   "symbol": "SW_Push",
+   "value": "BOOT",
+   "footprint": "Button_Switch_SMD:SW_SPST_TS-1088-xR020",
+   "description": "BOOT (GPIO0): held low at power-on for the ROM's download mode",
+   "x": 150,
+   "y": 80,
+   "lcsc": "C720477"
+  },
+  {
+   "ref": "R3",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "33R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "Series resistor on the LED data line, damps ringing on the edge",
+   "x": 158,
+   "y": 100,
+   "lcsc": "C25105"
+  },
+  {
+   "ref": "D1",
+   "lib": "LED",
+   "symbol": "WS2812B-2020",
+   "value": "WS2812C-2020",
+   "footprint": "HeatSync:WS2812C-2020",
+   "description": "Addressable RGB status LED on GPIO4: a WS2812C-2020, the LED the Atom carries and the firmware already drives. Drawn with the WS2812B-2020 symbol, whose pinout (1 DOUT, 2 GND, 3 DIN, 4 VDD) it shares. Fed from 3V3, below its 3.7V datasheet minimum but how the Atom S3 boards run theirs; it keeps the 3.3V data line within the LED's logic threshold, which a 5V supply would not.",
+   "x": 170,
+   "y": 100,
+   "lcsc": "C55109522",
+   "mpn": "WS2812C-2020-V6"
+  },
+  {
+   "ref": "J1",
+   "lib": "Connector",
+   "symbol": "USB_C_Receptacle_USB2.0_16P",
+   "value": "USB-C",
+   "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "mpn": "TYPE-C-31-M-12",
+   "description": "Native USB serial/JTAG for flashing and the log. Not the board's power source \u2014 see the power sheet for the heat pump's own V1/V2 rail.",
+   "x": 40,
+   "y": 100,
+   "lcsc": "C165948"
+  },
+  {
+   "ref": "U2",
+   "lib": "Power_Protection",
+   "symbol": "USBLC6-2P6",
+   "value": "USBLC6-2P6",
+   "footprint": "Package_TO_SOT_SMD:SOT-666",
+   "mpn": "USBLC6-2P6",
+   "description": "USB ESD protection",
+   "x": 80,
+   "y": 110,
+   "lcsc": "C2827693"
+  },
+  {
+   "ref": "R4",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "5K1",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "CC1 sink pull-down (USB-C spec)",
+   "x": 55,
+   "y": 130,
+   "lcsc": "C25905"
+  },
+  {
+   "ref": "R5",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "5K1",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "CC2 sink pull-down (USB-C spec)",
+   "x": 65,
+   "y": 130,
+   "lcsc": "C25905"
+  },
+  {
+   "ref": "#FLG2",
+   "lib": "power",
+   "symbol": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "description": "Marks GND as driven \u2014 a GND power-input pin can't drive itself",
+   "x": 95,
+   "y": 135
+  },
+  {
+   "ref": "C4",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "description": "LED supply decoupling, at its VDD pin",
+   "x": 182,
+   "y": 100,
+   "lcsc": "C1525"
+  },
+  {
+   "ref": "J3",
+   "lib": "Connector_Generic",
+   "symbol": "Conn_01x04",
+   "value": "HY2.0-4P-WT",
+   "footprint": "HeatSync:HY2.0-4P-WT_SMD_Horizontal",
+   "description": "Grove / M5 Port.A expansion (HY2.0-4P, 2mm pitch, side entry): GND, 5V, then GPIO13 and GPIO14 in M5's pin order, so M5 units plug straight in. These two GPIOs sit on the module's bottom edge right above the port. The M5 Isolated RS485 Unit (U094) here is the F3/F4 tap the firmware already drives: set RS485_F3F4_TX_PIN 13 and RS485_F3F4_RX_PIN 14 (cable pin 4, the unit's TX).",
+   "x": 60,
+   "y": 150,
+   "lcsc": "C722729",
+   "mpn": "HY2.0-4P-WT"
+  },
+  {
+   "ref": "H1",
+   "lib": "Mechanical",
+   "symbol": "MountingHole",
+   "value": "M2.5",
+   "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+   "board_only": true,
+   "description": "Mounting hole for the 3D-printed case: 2.7mm, takes an M2.5 screw or self-tapper. Bare hole, no copper.",
+   "x": 30,
+   "y": 170
+  }
+ ],
+ "nets": {
+  "GND": [
+   [
+    "U1",
+    "1"
+   ],
+   [
+    "U1",
+    "40"
+   ],
+   [
+    "U1",
+    "41"
+   ],
+   [
+    "C1",
+    "2"
+   ],
+   [
+    "C2",
+    "2"
+   ],
+   [
+    "C3",
+    "2"
+   ],
+   [
+    "SW1",
+    "2"
+   ],
+   [
+    "U2",
+    "2"
+   ],
+   [
+    "R4",
+    "2"
+   ],
+   [
+    "R5",
+    "2"
+   ],
+   [
+    "J1",
+    "A1"
+   ],
+   [
+    "J1",
+    "A12"
+   ],
+   [
+    "J1",
+    "B1"
+   ],
+   [
+    "J1",
+    "B12"
+   ],
+   [
+    "J1",
+    "SH"
+   ],
+   [
+    "#FLG2",
+    "1"
+   ],
+   [
+    "D1",
+    "2"
+   ],
+   [
+    "C4",
+    "2"
+   ],
+   [
+    "J3",
+    "1"
+   ]
+  ],
+  "+3V3": [
+   [
+    "U1",
+    "2"
+   ],
+   [
+    "C1",
+    "1"
+   ],
+   [
+    "C2",
+    "1"
+   ],
+   [
+    "R1",
+    "1"
+   ],
+   [
+    "R2",
+    "1"
+   ],
+   [
+    "D1",
+    "4"
+   ],
+   [
+    "C4",
+    "1"
+   ]
+  ],
+  "EN": [
+   [
+    "U1",
+    "3"
+   ],
+   [
+    "R1",
+    "2"
+   ],
+   [
+    "C3",
+    "1"
+   ]
+  ],
+  "IO0_BOOT": [
+   [
+    "U1",
+    "27"
+   ],
+   [
+    "R2",
+    "2"
+   ],
+   [
+    "SW1",
+    "1"
+   ]
+  ],
+  "LED_CTRL": [
+   [
+    "U1",
+    "4"
+   ],
+   [
+    "R3",
+    "1"
+   ]
+  ],
+  "USB_DM": [
+   [
+    "U1",
+    "13"
+   ],
+   [
+    "U2",
+    "1"
+   ],
+   [
+    "U2",
+    "6"
+   ],
+   [
+    "J1",
+    "A7"
+   ],
+   [
+    "J1",
+    "B7"
+   ]
+  ],
+  "USB_DP": [
+   [
+    "U1",
+    "14"
+   ],
+   [
+    "U2",
+    "3"
+   ],
+   [
+    "U2",
+    "4"
+   ],
+   [
+    "J1",
+    "A6"
+   ],
+   [
+    "J1",
+    "B6"
+   ]
+  ],
+  "VBUS": [
+   [
+    "U2",
+    "5"
+   ],
+   [
+    "J1",
+    "A4"
+   ],
+   [
+    "J1",
+    "A9"
+   ],
+   [
+    "J1",
+    "B4"
+   ],
+   [
+    "J1",
+    "B9"
+   ]
+  ],
+  "USB_CC1": [
+   [
+    "J1",
+    "A5"
+   ],
+   [
+    "R4",
+    "1"
+   ]
+  ],
+  "USB_CC2": [
+   [
+    "J1",
+    "B5"
+   ],
+   [
+    "R5",
+    "1"
+   ]
+  ],
+  "RS485_TX": [
+   [
+    "U1",
+    "6"
+   ]
+  ],
+  "RS485_RX": [
+   [
+    "U1",
+    "5"
+   ]
+  ],
+  "RS485_DE": [
+   [
+    "U1",
+    "7"
+   ]
+  ],
+  "LED_DIN": [
+   [
+    "R3",
+    "2"
+   ],
+   [
+    "D1",
+    "3"
+   ]
+  ],
+  "+5V": [
+   [
+    "J3",
+    "2"
+   ]
+  ],
+  "GROVE_G1": [
+   [
+    "U1",
+    "21"
+   ],
+   [
+    "J3",
+    "3"
+   ]
+  ],
+  "GROVE_G2": [
+   [
+    "U1",
+    "22"
+   ],
+   [
+    "J3",
+    "4"
+   ]
+  ]
+ },
+ "external_nets": [
+  "RS485_TX",
+  "RS485_RX",
+  "RS485_DE",
+  "+5V",
+  "+3V3"
+ ],
+ "no_connects": [
+  [
+   "U1",
+   "8"
+  ],
+  [
+   "U1",
+   "9"
+  ],
+  [
+   "U1",
+   "10"
+  ],
+  [
+   "U1",
+   "11"
+  ],
+  [
+   "U1",
+   "12"
+  ],
+  [
+   "U1",
+   "15"
+  ],
+  [
+   "U1",
+   "16"
+  ],
+  [
+   "U1",
+   "17"
+  ],
+  [
+   "U1",
+   "18"
+  ],
+  [
+   "U1",
+   "19"
+  ],
+  [
+   "U1",
+   "20"
+  ],
+  [
+   "U1",
+   "23"
+  ],
+  [
+   "U1",
+   "24"
+  ],
+  [
+   "U1",
+   "25"
+  ],
+  [
+   "U1",
+   "26"
+  ],
+  [
+   "U1",
+   "28"
+  ],
+  [
+   "U1",
+   "29"
+  ],
+  [
+   "U1",
+   "30"
+  ],
+  [
+   "U1",
+   "31"
+  ],
+  [
+   "U1",
+   "32"
+  ],
+  [
+   "U1",
+   "33"
+  ],
+  [
+   "U1",
+   "34"
+  ],
+  [
+   "U1",
+   "35"
+  ],
+  [
+   "U1",
+   "36"
+  ],
+  [
+   "U1",
+   "37"
+  ],
+  [
+   "J1",
+   "A8"
+  ],
+  [
+   "J1",
+   "B8"
+  ],
+  [
+   "D1",
+   "1"
+  ],
+  [
+   "U1",
+   "38"
+  ],
+  [
+   "U1",
+   "39"
+  ]
+ ]
+}

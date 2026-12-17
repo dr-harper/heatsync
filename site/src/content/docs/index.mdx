@@ -1,0 +1,354 @@
+---
+title: HeatSync
+description: Open-source ESP32 controller and gateway for Samsung NASA heat pumps. Reads the F1/F2 bus, exposes state and controls over MQTT and a local web interface.
+template: splash
+# Starlight's built-in hero block is intentionally omitted — the
+# custom .hs-hero section below is the landing's hero. Adding both
+# would render two side-by-side blocks.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import PhoneFrame from '../../components/PhoneFrame.astro';
+import dashboardShot from '../../assets/screenshots/dashboard.png';
+import diagnosticsShot from '../../assets/screenshots/diagnostics.png';
+import insightsShot from '../../assets/screenshots/insights.png';
+import faultsShot from '../../assets/screenshots/faults.png';
+import hotWaterShot from '../../assets/screenshots/hot-water.png';
+
+<section class="hs-hero">
+  <div class="hs-hero-text">
+    <h1 class="hs-hero-title">
+      ESP32 Smart Controller for Samsung Heat Pumps.
+    </h1>
+    <p class="hs-hero-sub">
+      A £25 ESP32 board taps the indoor unit's NASA bus and serves the
+      data three ways: a phone-friendly web app, ~50 entities in
+      Home Assistant (via MQTT or the HACS integration), and a
+      bearer-token HTTP API. Smart hot water automatically picks the
+      cheapest, cleanest, or warmest hour to heat the tank. Plus a
+      heat-loss analyser and a plain-English faults catalogue.
+      MIT-licensed, no cloud.
+    </p>
+    <p class="hs-hero-note">
+      v0.8 and iterating. Tested on Samsung EHS Mono; more models as
+      people install it.
+    </p>
+    <div class="hs-hero-cta">
+      <a class="hs-btn hs-btn-primary" href="/demo/">Try the live demo →</a>
+      <a class="hs-btn hs-btn-ghost" href="/hardware/">Get started</a>
+      <a class="hs-btn hs-btn-ghost" href="https://github.com/dr-harper/heatsync">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="hs-hero-shot">
+    <PhoneFrame>
+      <Image src={dashboardShot} alt="HeatSync dashboard on a phone — room dial, hot water and heating cards, today's cost, weekly chart, weather, UK grid carbon" loading="eager" />
+    </PhoneFrame>
+  </div>
+</section>
+
+<section class="hs-stats">
+  <div class="hs-stat"><span class="hs-stat-n">~50</span><span class="hs-stat-l">Home Assistant entities</span></div>
+  <div class="hs-stat"><span class="hs-stat-n">425</span><span class="hs-stat-l">NASA registers catalogued</span></div>
+  <div class="hs-stat"><span class="hs-stat-n">MIT</span><span class="hs-stat-l">open source, audit every line</span></div>
+  <div class="hs-stat"><span class="hs-stat-n">100%</span><span class="hs-stat-l">local, no vendor cloud</span></div>
+</section>
+
+<section class="hs-interfaces">
+  <p class="hs-eyebrow" style="text-align:center">Three interfaces, one device</p>
+  <h2 class="hs-interfaces-title">Use it however you want.</h2>
+  <div class="hs-interfaces-grid">
+    <div class="hs-interface">
+      <svg class="hs-interface-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="5" y="2" width="14" height="20" rx="2.5"/>
+        <line x1="12" y1="18" x2="12.01" y2="18"/>
+      </svg>
+      <h3>Web app on the device</h3>
+      <p>
+        Phone-friendly UI served by the ESP32 itself. Open the device's
+        IP in any browser — room temp, schedule heatmap, faults
+        catalogue, live COP. No app to install, no account to make.
+      </p>
+    </div>
+    <div class="hs-interface">
+      <svg class="hs-interface-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12l9-9 9 9"/>
+        <path d="M5 10v10a1 1 0 0 0 1 1h4v-7h4v7h4a1 1 0 0 0 1-1V10"/>
+      </svg>
+      <h3>Home Assistant</h3>
+      <p>
+        ~50 entities surface in HA — climate, DHW, energy + cost,
+        carbon intensity, COP, fault sensors. Either via MQTT
+        auto-discovery (broker required, sub-second push) or the
+        HACS custom integration (no broker, polled). Both ship the
+        same entity set; pick one.
+      </p>
+    </div>
+    <div class="hs-interface">
+      <svg class="hs-interface-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="8 6 2 12 8 18"/>
+        <polyline points="16 6 22 12 16 18"/>
+      </svg>
+      <h3>HTTP API</h3>
+      <p>
+        Bearer-token authenticated JSON. Same state and controls as
+        the web app — wire it into Grafana, a custom dashboard, or
+        a Python script that nudges flow temp based on the
+        electricity-grid signal you trust.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="hs-install">
+  <p class="hs-eyebrow" style="text-align:center">Three-step setup</p>
+  <h2 class="hs-install-title">Quick to onboard.</h2>
+  <div class="hs-install-steps">
+    <div class="hs-install-step">
+      <span class="hs-install-step-n">1</span>
+      <h3>Plug it in</h3>
+      <p>Four wires onto your indoor unit's terminal block — F1/F2 for the NASA bus signal, V1/V2 for the 12 V power rail — alongside the wired remote. No mains adaptor, no soldering, no opening the outdoor unit, no breaking the existing controller.</p>
+    </div>
+    <div class="hs-install-step">
+      <span class="hs-install-step-n">2</span>
+      <h3>Pick your Wi-Fi</h3>
+      <p>The device hosts a captive portal on first boot. Phone joins it like any guest network, picks your home Wi-Fi, sets a password. Less faff than a Sonos.</p>
+    </div>
+    <div class="hs-install-step">
+      <span class="hs-install-step-n">3</span>
+      <h3>Open the dashboard</h3>
+      <p>Browse to <code>heatsync.local</code> from any phone in the house — every sensor's already there. Run Home Assistant? MQTT auto-discovery + the HACS integration each surface ~50 entities (climate, DHW, energy meters, fault sensor) without further setup.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hs-feature">
+  <div class="hs-feature-text">
+    <p class="hs-eyebrow">Dashboard</p>
+    <h2>The home screen for everyday use.</h2>
+    <p>
+      Room and outdoor temperature, hot water and heating cards with
+      direct controls, a 24-hour weather forecast, live UK grid
+      carbon intensity, today's cost (split by tariff), and the
+      week's energy chart. Thumb-first on mobile, side-by-side on
+      desktop. No app to install — just open the device's IP on the
+      Wi-Fi it's on.
+    </p>
+    <a class="hs-link" href="/dashboard/">Read the dashboard tour →</a>
+  </div>
+  <div class="hs-feature-shot">
+    <PhoneFrame>
+      <Image src={dashboardShot} alt="Dashboard close-up" />
+    </PhoneFrame>
+  </div>
+</section>
+
+<section class="hs-feature hs-feature-reverse">
+  <div class="hs-feature-shot">
+    <PhoneFrame>
+      <Image src={diagnosticsShot} alt="Engineer view — every NASA register the indoor and outdoor units broadcast, grouped by subsystem" />
+    </PhoneFrame>
+  </div>
+  <div class="hs-feature-text">
+    <p class="hs-eyebrow">Engineer view</p>
+    <h2>Every register on one page.</h2>
+    <p>
+      When something looks off, scroll past the home screen. The
+      Engineer view groups every NASA register the indoor and
+      outdoor units broadcast — flow temp, return, eva in/out, pump
+      PWM, compressor frequency, EEV positions, refrigerant high
+      and low saturation, humidity, plus the raw quiet-mode
+      registers and the canonical "is quiet currently active"
+      resolution. About a hundred live readings, refreshing every
+      two seconds, no terminal needed. Useful for sanity-checking
+      commissioning, troubleshooting unusual installs, or just
+      satisfying the curiosity itch about what your heat pump is
+      actually doing.
+    </p>
+    <a class="hs-link" href="/demo/diagnostics/?demo=1">Open the live demo →</a>
+  </div>
+</section>
+
+<section class="hs-feature hs-feature-reverse">
+  <div class="hs-feature-shot">
+    <PhoneFrame>
+      <Image src={insightsShot} alt="Insights — heat-loss U, time-constant τ, and thermal capacitance C estimated from live operating data, with confidence indicators" />
+    </PhoneFrame>
+  </div>
+  <div class="hs-feature-text">
+    <p class="hs-eyebrow">Insights</p>
+    <h2>Learn how your home loses heat.</h2>
+    <p>
+      HeatSync fits a 1R1C lumped thermal model to live bus data. After
+      a few days of steady-state samples it reports your building's
+      heat-loss coefficient (W/K), time constant (h) and thermal
+      capacitance (MJ/K) — with confidence indicators that grow
+      tighter as more data accumulates. Pre-heat smarter; tune flow
+      temperatures with evidence, not vibes.
+    </p>
+    <a class="hs-link" href="/reference/heat-loss/">How the analyser works →</a>
+  </div>
+</section>
+
+<section class="hs-feature">
+  <div class="hs-feature-text">
+    <p class="hs-eyebrow">Smart hot water</p>
+    <h2>Four ways to time the tank.</h2>
+    <p>
+      Pick a mode and forget about it. <strong>Tariff</strong> heats
+      on off-peak hours (Octopus Cosy's three windows supported out
+      of the box; one click to auto-detect from your Octopus account).
+      <strong>Carbon</strong> finds the daily greenest 3-hour window
+      from the National Grid forecast. <strong>Efficiency</strong>
+      picks the warmest hour of the day for best heat-pump COP — a
+      20–30 % efficiency uplift on shoulder-season afternoons.
+      <strong>Combo</strong> intersects the two: warmest hour that's
+      also off-peak. Cylinder volume + reheat time are learned
+      automatically from observed cycles.
+    </p>
+    <a class="hs-link" href="/dhw-schedule/">Smart hot water guide →</a>
+  </div>
+  <div class="hs-feature-shot">
+    <PhoneFrame>
+      <Image src={hotWaterShot} alt="Hot water tank card — Schedule mode picker (Tariff / Carbon / Efficiency / Combo), active-mode banner showing the chosen heating window, full/mid/hard targets" />
+    </PhoneFrame>
+  </div>
+</section>
+
+<section class="hs-feature hs-feature-reverse">
+  <div class="hs-feature-shot">
+    <PhoneFrame>
+      <Image src={faultsShot} alt="Faults page — Samsung error codes mapped to plain-English explanations and suggested remediations" />
+    </PhoneFrame>
+  </div>
+  <div class="hs-feature-text">
+    <p class="hs-eyebrow">Faults</p>
+    <h2>Error codes in plain English.</h2>
+    <p>
+      When the heat pump throws an <code>E458</code> on the wired
+      remote, HeatSync tells you it's a fan-motor protection trip and
+      what to check. ~35 common F-series codes catalogued from Samsung
+      service manuals + community work, each with a severity tag and
+      suggested next step. Searchable; the matching entry surfaces
+      automatically when a fault is live.
+    </p>
+    <a class="hs-link" href="/dashboard/#faults">Where faults surface in the UI →</a>
+  </div>
+</section>
+
+<section class="hs-feature">
+  <div class="hs-feature-text">
+    <p class="hs-eyebrow">Hardware</p>
+    <h2>Fits in a 24 mm cube.</h2>
+    <p>
+      The reference build is an <strong>M5Stack Atom S3 Lite</strong>
+      (ESP32-S3, 8 MB flash) with an <strong>Atomic RS485 Base</strong>
+      underneath. Four wires onto the indoor terminal block —
+      F1/F2 signal, V1/V2 power — no separate supply, no soldering.
+      Tested on Samsung EHS Mono ranges; deeper protocol notes live
+      in the Hardware page.
+    </p>
+    <a class="hs-link" href="/hardware/">Parts + wiring →</a>
+  </div>
+  <div class="hs-feature-text" style="border-left:1px solid var(--sl-color-gray-5); padding-left:1.5rem">
+    <p class="hs-eyebrow">Integrations</p>
+    <h2>Plugs into whatever you already use.</h2>
+    <p>
+      The device's web UI is fully featured on its own — no extra
+      server needed. Already on Home Assistant? ~50 entities arrive
+      via MQTT auto-discovery or the HACS integration. Building
+      something custom? A bearer-token HTTP API mirrors everything
+      for scripts, Grafana, or whichever stack you prefer.
+    </p>
+    <a class="hs-link" href="/home-assistant/">Home Assistant guide →</a>
+  </div>
+</section>
+
+<section class="hs-faq">
+  <p class="hs-eyebrow" style="text-align:center">Concerns, addressed</p>
+  <h2 class="hs-faq-title">Is this safe to put on my £8k heat pump?</h2>
+  <div class="hs-faq-grid">
+    <details class="hs-faq-item">
+      <summary>What if HeatSync crashes or I unplug it?</summary>
+      <p>Nothing changes for the heat pump. The wired remote keeps working as it always did. HeatSync listens to a non-invasive RS-485 tap and only writes when you choose to — the safety circuits, sensors and outdoor unit are untouched.</p>
+    </details>
+    <details class="hs-faq-item">
+      <summary>Can I run it read-only at first?</summary>
+      <p>Yes — that's the default behaviour, and the recommended way to start. Open <code>/config/general</code> and the "Bus writes" toggle decides whether HeatSync ever transmits. Off: it observes; you see every sensor, no risk of the device sending anything onto the bus.</p>
+    </details>
+    <details class="hs-faq-item">
+      <summary>Will this void my warranty?</summary>
+      <p>HeatSync taps the same RS-485 bus your wired remote uses — it's a documented Samsung accessory port. Writing back uses the same NASA protocol the remote uses. Warranty terms vary by region; in practice it's no more invasive than fitting Samsung's own MIM-H04EN Wi-Fi adapter. Read your installer's paperwork if in doubt.</p>
+    </details>
+    <details class="hs-faq-item">
+      <summary>Will Samsung notice or lock me out?</summary>
+      <p>HeatSync doesn't touch SmartThings or any Samsung cloud. The NASA bus is wire-level; Samsung has no visibility into what's connected unless you also fit their official Wi-Fi adapter. You're free to run both, or just HeatSync.</p>
+    </details>
+    <details class="hs-faq-item">
+      <summary>What if the firmware update breaks something?</summary>
+      <p>OTA writes to an inactive flash partition; the running firmware is untouched until reboot. If the new version fails to call <code>esp_ota_mark_app_valid</code> within 30 seconds of boot, the bootloader automatically restores the previous slot. We've used this rollback in anger — see <a href="/reference/changelog/">the changelog</a>.</p>
+    </details>
+    <details class="hs-faq-item">
+      <summary>Is my model supported?</summary>
+      <p>Tested in our own homes on Samsung EHS Mono. The NASA protocol is shared across the F-series range, so other EHS variants should work read-only out of the box. Writes are model-firmware-specific — best to start read-only and watch the bus traffic, then enable writes when comfortable.</p>
+    </details>
+  </div>
+</section>
+
+<section class="hs-compare">
+  <p class="hs-eyebrow" style="text-align:center">Cost in context</p>
+  <h2 class="hs-compare-title">£25, once.</h2>
+  <p class="hs-compare-sub">
+    Buying a smart-thermostat add-on for your heat pump? Here's what
+    the same problem costs from the others on the market.
+  </p>
+  <div class="hs-compare-grid">
+    <div class="hs-compare-card hs-compare-card-us">
+      <p class="hs-compare-name">HeatSync</p>
+      <p class="hs-compare-price">£25</p>
+      <p class="hs-compare-note">one-off · MIT · no subscription</p>
+    </div>
+    <div class="hs-compare-card">
+      <p class="hs-compare-name">Samsung MIM-H04EN</p>
+      <p class="hs-compare-price">£150–£220</p>
+      <p class="hs-compare-note">+ installer fit · Samsung cloud</p>
+    </div>
+    <div class="hs-compare-card">
+      <p class="hs-compare-name">Homely</p>
+      <p class="hs-compare-price">£400+</p>
+      <p class="hs-compare-note">+ ~£2/mo from year 3</p>
+    </div>
+    <div class="hs-compare-card">
+      <p class="hs-compare-name">Havenwise</p>
+      <p class="hs-compare-price">£7/mo</p>
+      <p class="hs-compare-note">app-only · multi-cloud stack</p>
+    </div>
+  </div>
+  <p style="text-align:center; margin-top:1.5rem">
+    <a class="hs-link" href="/reference/comparison/">See the full feature comparison →</a>
+  </p>
+</section>
+
+<section class="hs-cta-strip">
+  <div>
+    <h2 class="hs-cta-title">Try it now, without buying anything.</h2>
+    <p class="hs-cta-sub">
+      The live demo is the same UI the device serves, populated with
+      synthetic data. Click through every page; nothing's a screenshot.
+    </p>
+  </div>
+  <div class="hs-cta-actions">
+    <a class="hs-btn hs-btn-primary" href="/demo/">Open the demo →</a>
+    <a class="hs-btn hs-btn-ghost" href="/hardware/">Build your own</a>
+  </div>
+</section>
+
+## Licence and credits
+
+HeatSync is MIT-licensed. The NASA protocol parser is vendored from
+[`omerfaruk-aran/esphome_samsung_hvac_bus`](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus)
+with attribution preserved in `src/nasa/UPSTREAM.md`. Register
+identification draws on
+[70p4z/samsung-nasa-mqtt](https://github.com/70p4z/samsung-nasa-mqtt)
+and the [betaphi/NASAKit](https://github.com/betaphi/NASAKit)
+catalogue.

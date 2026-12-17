@@ -1,0 +1,533 @@
+{
+ "title": "Power",
+ "licence": "Copyright 2026 Michael Harper. MIT licence, see LICENSE.",
+ "parts": [
+  {
+   "ref": "J2",
+   "lib": "Connector_Generic",
+   "symbol": "Conn_01x04",
+   "value": "XY350V-3.5-4P",
+   "footprint": "HeatSync:XY350V-3.5-4P",
+   "description": "The board's only field connector, wired straight across from the indoor unit's F1 F2 V1 V2 terminals: the NASA bus (F1/F2) and the unit's own 12-24V rail (V1, V2 = its ground, reaching board ground through Q1) that powers the board. 3.5mm-pitch screw terminal (KF350-style, 0.5-1.5mm\u00b2 wire). Mounted rotated 180\u00b0 so its wire openings face the board edge (JLCPCB's footprint marks entry on its -y side), so pins run 4 3 2 1 = F1 F2 V1 V2 left to right.",
+   "x": 40,
+   "y": 90,
+   "lcsc": "C557656",
+   "mpn": "XY350V-3.5-4P"
+  },
+  {
+   "ref": "D1",
+   "lib": "Device",
+   "symbol": "D_Schottky",
+   "value": "B5819W",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "mpn": "B5819W SL",
+   "description": "V1's 12-24V into VIN: blocks a reversed supply, and stops USB feeding back onto V1",
+   "x": 70,
+   "y": 90,
+   "lcsc": "C8598"
+  },
+  {
+   "ref": "D2",
+   "lib": "Device",
+   "symbol": "D_Schottky",
+   "value": "B5819W",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "mpn": "B5819W SL",
+   "description": "USB-C's 5V onto the +5V rail: diode-ORed with the buck, so USB alone runs the board on the bench",
+   "x": 70,
+   "y": 110,
+   "lcsc": "C8598"
+  },
+  {
+   "ref": "D3",
+   "lib": "Device",
+   "symbol": "D_Zener",
+   "value": "SMF18A",
+   "footprint": "Diode_SMD:D_SOD-123F",
+   "mpn": "SMF18A",
+   "description": "VIN surge clamp, 200W unidirectional, cathode (pin 1) on VIN. 18V stand-off, clamps at 29.2V at full surge current: under the TPS62933's 32V absolute maximum (an SMF24A clamps at 38.9V, which would not be). So V1 must be 12-18V; Samsung's V1/V2 is 12V.",
+   "x": 85,
+   "y": 100,
+   "lcsc": "C19077512"
+  },
+  {
+   "ref": "C1",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "description": "Buck input, 50V rated: TI's 10uF guideline for TPS62933",
+   "x": 95,
+   "y": 85,
+   "lcsc": "C13585"
+  },
+  {
+   "ref": "C2",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "description": "Buck input, high-frequency, at VIN/GND",
+   "x": 95,
+   "y": 95,
+   "lcsc": "C1525"
+  },
+  {
+   "ref": "U1",
+   "lib": "Regulator_Switching",
+   "symbol": "TPS62933",
+   "value": "TPS62933",
+   "footprint": "Package_TO_SOT_SMD:SOT-583-8",
+   "mpn": "TPS62933DRLR",
+   "description": "3.8-30V in, 3A synchronous buck to 5.3V (one diode drop above the +5V rail it feeds). RT tied to GND = 1.2MHz default switching. EN left floating \u2014 its own internal pull-up runs it whenever VIN is up.",
+   "x": 115,
+   "y": 100,
+   "lcsc": "C3200405"
+  },
+  {
+   "ref": "C3",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "description": "Bootstrap, BST to SW: TI's 100nF guideline",
+   "x": 130,
+   "y": 85,
+   "lcsc": "C1525"
+  },
+  {
+   "ref": "L1",
+   "lib": "Device",
+   "symbol": "L",
+   "value": "4u7",
+   "footprint": "HeatSync:FNR4030",
+   "description": "4.7uH, 4x4mm shielded, Isat 2.3A. In PFM the TPS62933 runs the inductor to ~0.75A peak every cycle, and ripple at 1.2MHz is 0.73A from 24V (0.52A from 12V), so a 1A part had no headroom",
+   "x": 140,
+   "y": 100,
+   "lcsc": "C167874",
+   "mpn": "FNR4030S4R7MT"
+  },
+  {
+   "ref": "C4",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "10n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "description": "Soft-start, SS to GND: ~1.5ms with TI's 6.8nF minimum",
+   "x": 130,
+   "y": 115,
+   "lcsc": "C15195"
+  },
+  {
+   "ref": "R1",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "56K2",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "Feedback top: 0.8V x (1 + 56.2k/10k) = 5.30V",
+   "x": 150,
+   "y": 85,
+   "lcsc": "C54968"
+  },
+  {
+   "ref": "R2",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "10K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "Feedback bottom",
+   "x": 150,
+   "y": 100,
+   "lcsc": "C25744"
+  },
+  {
+   "ref": "C5",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "22u",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "description": "Buck output",
+   "x": 160,
+   "y": 85,
+   "lcsc": "C45783"
+  },
+  {
+   "ref": "C6",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "22u",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "description": "+5V rail, also the LDO's input capacitor",
+   "x": 170,
+   "y": 85,
+   "lcsc": "C45783"
+  },
+  {
+   "ref": "#FLG3",
+   "lib": "power",
+   "symbol": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "description": "Marks VIN as driven (through the two OR diodes, both passive)",
+   "x": 70,
+   "y": 70
+  },
+  {
+   "ref": "#FLG4",
+   "lib": "power",
+   "symbol": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "description": "Marks VBUS as driven here too \u2014 the real driver is J1 on the MCU sheet, this sheet just needs its own flag for standalone ERC",
+   "x": 70,
+   "y": 130
+  },
+  {
+   "ref": "#FLG6",
+   "lib": "power",
+   "symbol": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "description": "Marks GND as driven \u2014 a GND power-input pin can't drive itself",
+   "x": 115,
+   "y": 135
+  },
+  {
+   "ref": "D4",
+   "lib": "Device",
+   "symbol": "D_Schottky",
+   "value": "B5819W",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "description": "Buck output onto the +5V rail, ORed with USB (D2) so neither back-feeds the other",
+   "x": 100,
+   "y": 60,
+   "lcsc": "C8598"
+  },
+  {
+   "ref": "U2",
+   "lib": "Regulator_Linear",
+   "symbol": "AP2204K-1.5",
+   "value": "AP2112K-3.3",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "description": "600mA LDO (drawn with the pin-identical AP2204K symbol), +5V to +3V3 for the ESP32 and RS-485 transceiver. ~0.4V dropout, so it still regulates from USB's diode-dropped 4.6V",
+   "x": 130,
+   "y": 60,
+   "lcsc": "C51118",
+   "mpn": "AP2112K-3.3TRG1"
+  },
+  {
+   "ref": "C7",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "description": "LDO output",
+   "x": 150,
+   "y": 70,
+   "lcsc": "C19702"
+  },
+  {
+   "ref": "#FLG7",
+   "lib": "power",
+   "symbol": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "description": "Marks +5V as driven (through the two OR diodes, both passive)",
+   "x": 120,
+   "y": 50
+  },
+  {
+   "ref": "Q1",
+   "lib": "Transistor_FET",
+   "symbol": "Q_NMOS_GSD",
+   "value": "AO3400A",
+   "mpn": "AO3400A",
+   "lcsc": "C20917",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "description": "Reverse-polarity protection in the ground return (drawn with the AO3400A's base symbol, Q_NMOS_GSD: G1 S2 D3). Drain on the V2 terminal, source on board ground, gate from V1: wired correctly it conducts (body diode first, then the channel); with V1 and V2 swapped its gate sits at or below its source and the body diode is reversed, so board ground never connects to the heat pump's +12 V. That keeps current out of the F1/F2 protection and any laptop on USB.",
+   "x": 40,
+   "y": 120
+  },
+  {
+   "ref": "R3",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "33K",
+   "lcsc": "C25779",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "Q1 gate divider, top: V1 x 10/43 gives Vgs 2.8V at 12V, 4.2V at 18V, 6.8V at the SMF18A's 29.2V clamp, inside the AO3400A's 12V limit",
+   "x": 30,
+   "y": 110
+  },
+  {
+   "ref": "R4",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "10K",
+   "lcsc": "C25744",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "Q1 gate divider, bottom (gate to source): also holds Q1 off when V1 is absent",
+   "x": 30,
+   "y": 125
+  }
+ ],
+ "nets": {
+  "V1_RAIL": [
+   [
+    "J2",
+    "2"
+   ],
+   [
+    "D1",
+    "2"
+   ],
+   [
+    "R3",
+    "1"
+   ]
+  ],
+  "GND": [
+   [
+    "C1",
+    "2"
+   ],
+   [
+    "C2",
+    "2"
+   ],
+   [
+    "U1",
+    "1"
+   ],
+   [
+    "U1",
+    "4"
+   ],
+   [
+    "C4",
+    "2"
+   ],
+   [
+    "R2",
+    "2"
+   ],
+   [
+    "C5",
+    "2"
+   ],
+   [
+    "C6",
+    "2"
+   ],
+   [
+    "#FLG6",
+    "1"
+   ],
+   [
+    "D3",
+    "2"
+   ],
+   [
+    "U2",
+    "2"
+   ],
+   [
+    "C7",
+    "2"
+   ],
+   [
+    "Q1",
+    "2"
+   ],
+   [
+    "R4",
+    "2"
+   ]
+  ],
+  "VIN": [
+   [
+    "D1",
+    "1"
+   ],
+   [
+    "C1",
+    "1"
+   ],
+   [
+    "C2",
+    "1"
+   ],
+   [
+    "U1",
+    "3"
+   ],
+   [
+    "#FLG3",
+    "1"
+   ],
+   [
+    "D3",
+    "1"
+   ]
+  ],
+  "VBUS": [
+   [
+    "D2",
+    "2"
+   ],
+   [
+    "#FLG4",
+    "1"
+   ]
+  ],
+  "SW_NODE": [
+   [
+    "U1",
+    "5"
+   ],
+   [
+    "L1",
+    "1"
+   ],
+   [
+    "C3",
+    "2"
+   ]
+  ],
+  "BST": [
+   [
+    "U1",
+    "6"
+   ],
+   [
+    "C3",
+    "1"
+   ]
+  ],
+  "SS": [
+   [
+    "U1",
+    "7"
+   ],
+   [
+    "C4",
+    "1"
+   ]
+  ],
+  "FB": [
+   [
+    "U1",
+    "8"
+   ],
+   [
+    "R1",
+    "2"
+   ],
+   [
+    "R2",
+    "1"
+   ]
+  ],
+  "+3V3": [
+   [
+    "U2",
+    "5"
+   ],
+   [
+    "C7",
+    "1"
+   ]
+  ],
+  "RS485_F1F2_A_EXT": [
+   [
+    "J2",
+    "4"
+   ]
+  ],
+  "RS485_F1F2_B_EXT": [
+   [
+    "J2",
+    "3"
+   ]
+  ],
+  "BUCK_OUT": [
+   [
+    "L1",
+    "2"
+   ],
+   [
+    "R1",
+    "1"
+   ],
+   [
+    "C5",
+    "1"
+   ],
+   [
+    "D4",
+    "2"
+   ]
+  ],
+  "+5V": [
+   [
+    "D4",
+    "1"
+   ],
+   [
+    "D2",
+    "1"
+   ],
+   [
+    "C6",
+    "1"
+   ],
+   [
+    "U2",
+    "1"
+   ],
+   [
+    "U2",
+    "3"
+   ],
+   [
+    "#FLG7",
+    "1"
+   ]
+  ],
+  "V2_IN": [
+   [
+    "J2",
+    "1"
+   ],
+   [
+    "Q1",
+    "3"
+   ]
+  ],
+  "RP_GATE": [
+   [
+    "Q1",
+    "1"
+   ],
+   [
+    "R3",
+    "2"
+   ],
+   [
+    "R4",
+    "1"
+   ]
+  ]
+ },
+ "no_connects": [
+  [
+   "U1",
+   "2"
+  ],
+  [
+   "U2",
+   "4"
+  ]
+ ],
+ "external_nets": [
+  "RS485_F1F2_A_EXT",
+  "RS485_F1F2_B_EXT",
+  "+5V"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heatsync.io/schemas/event-v1.json",
+  "title": "HeatSync state event, version 1",
+  "description": "A discrete state change on the heat-pump — compressor on/off, defrost start/end, backup heater on/off, fault raised/cleared. Mirrors what the on-device state_timeline PSRAM ring holds and what the MQTT event topic publishes.",
+  "type": "object",
+  "required": ["kind", "t", "y"],
+  "properties": {
+    "kind": { "const": "event" },
+    "t": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Event timestamp — Unix seconds."
+    },
+    "y": {
+      "type": "string",
+      "enum": [
+        "boot",
+        "compressor_on", "compressor_off",
+        "defrost_start", "defrost_end",
+        "dhw_on", "dhw_off",
+        "backup_heater_on", "backup_heater_off",
+        "booster_heater_on", "booster_heater_off",
+        "dhw_boost_start", "dhw_boost_end",
+        "fault_raised", "fault_cleared",
+        "mode_change", "odu_mode_change", "heat_cool_change",
+        "safe_mode_entered"
+      ],
+      "description": "Event type. Names align 1:1 with `stateTimeline::EventType` in the firmware (with 'EVT_' prefix stripped and casing normalised) for cheap emitter mapping. Additions are backwards-compatible; renames are a v2 event-schema bump."
+    },
+    "p": {
+      "type": "object",
+      "description": "Event-type-specific payload. Shape depends on y. Documented in shared/schemas/README.md rather than typed here per-event to keep the schema loose enough for additions.",
+      "additionalProperties": true
+    },
+    "a": {
+      "type": ["string", "null"],
+      "description": "Bus address the event originated on. Null for device-scope events (reboot, safe_mode_entered).",
+      "pattern": "^[0-9a-f]{2}\\.[0-9a-f]{2}\\.[0-9a-f]{2}$"
+    }
+  },
+  "additionalProperties": false
+}

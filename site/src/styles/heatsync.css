@@ -1,0 +1,693 @@
+/* HeatSync brand colours — cyan accent on slate, matching the device UI. */
+:root {
+  /* Starlight cyan palette (overrides default purple) */
+  --sl-color-accent-low: #082f39;
+  --sl-color-accent: #22d3ee;
+  --sl-color-accent-high: #cffafe;
+
+  --sl-color-white: #f8fafc;
+  --sl-color-gray-1: #e2e8f0;
+  --sl-color-gray-2: #cbd5e1;
+  --sl-color-gray-3: #94a3b8;
+  --sl-color-gray-4: #475569;
+  --sl-color-gray-5: #1e293b;
+  --sl-color-gray-6: #0f172a;
+  --sl-color-black: #020617;
+}
+
+/* Dark-only site. The light palette was half-built — Starlight
+   variables overridden, but heatsync.css's custom landing-page
+   sections (.hs-hero, .hs-feature, .hs-stats, etc.) only have
+   dark-mode colours. Respecting the OS preference dropped light-mode
+   visitors into a broken-looking page with dark text on dark
+   accent blocks. Cleanest until the light palette is filled in:
+   force dark via color-scheme + hide the theme toggle in the header.
+
+   To re-enable light mode later: remove these rules and fill in
+   light-mode versions of every .hs-* selector in this file. */
+:root,
+:root[data-theme='light'] {
+  color-scheme: dark;
+}
+
+starlight-theme-select {
+  display: none !important;
+}
+
+/* Hero polish on the landing page */
+.hero {
+  padding-block: clamp(2rem, 6vw, 4.5rem) !important;
+}
+.hero .actions a[data-variant='primary'] {
+  background: var(--sl-color-accent);
+  color: var(--sl-color-gray-6);
+  font-weight: 600;
+}
+.hero .actions a[data-variant='primary']:hover {
+  background: var(--sl-color-accent-high);
+  color: var(--sl-color-gray-6);
+}
+
+/* Logo: stop Starlight giving it a forced background */
+.site-title img {
+  background: transparent !important;
+}
+
+/* Subtler card hover for the landing CardGrid */
+.card {
+  transition: border-color 0.18s, transform 0.18s;
+}
+.card:hover {
+  border-color: var(--sl-color-accent);
+  transform: translateY(-1px);
+}
+
+/* ─── Landing page (SaaS-style) ────────────────────────────────────────────
+   The splash template centres content in a narrow column. We override
+   to a wider section style with two-column hero + alternating feature
+   blocks. Limited to the index page via the section classes (.hs-*)
+   so the regular docs pages stay untouched. */
+
+.hs-hero,
+.hs-stats,
+.hs-interfaces,
+.hs-feature,
+.hs-install,
+.hs-faq,
+.hs-compare,
+.hs-cta-strip {
+  margin: 4.5rem auto;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+}
+
+/* (Previous .hs-subnav pills strip removed — primary nav now lives
+   inline in the header, see site/src/components/Header.astro.) */
+
+/* Hero — bold pitch on the left, dashboard screenshot on the right */
+.hs-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+.hs-hero-title {
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.2rem;
+  font-weight: 600;
+  font-family: 'Fraunces', Georgia, serif;
+}
+.hs-hero-sub {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--sl-color-gray-2);
+  margin: 0 0 0.85rem;
+  max-width: 36rem;
+}
+
+/* Honest "still iterating" note under the hero sub-copy. Quieter
+   typography (gray-3 italic) so it reads as context, not a banner. */
+.hs-hero-note {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--sl-color-gray-3);
+  margin: 0 0 1.8rem;
+  max-width: 36rem;
+}
+.hs-hero-cta {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.hs-hero-shot {
+  display: flex;
+  justify-content: center;
+}
+.hs-hero-shot .hs-phone-frame {
+  max-width: 19rem;
+}
+/* When a PhoneFrame wraps the image, the frame owns the bezel + shadow;
+   the image is naked inside the screen region. The fallback rules
+   below still apply if anything renders an unwrapped img. */
+.hs-hero-shot img:not(.hs-phone-screen img) {
+  border-radius: 26px;
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-gray-6);
+  display: block;
+  max-height: 36rem;
+  width: auto;
+  height: auto;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.55),
+              0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+/* Buttons (cleaner than Starlight's hero actions, used in custom sections) */
+.hs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  border: 1px solid transparent;
+}
+.hs-btn-primary {
+  background: var(--sl-color-accent);
+  color: var(--sl-color-gray-6);
+}
+.hs-btn-primary:hover {
+  background: var(--sl-color-accent-high);
+  color: var(--sl-color-gray-6);
+}
+.hs-btn-ghost {
+  color: var(--sl-color-white);
+  border-color: var(--sl-color-gray-5);
+  background: transparent;
+}
+.hs-btn-ghost:hover {
+  border-color: var(--sl-color-gray-3);
+  color: var(--sl-color-white);
+}
+
+/* Stats strip */
+.hs-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  padding-block: 2rem;
+  border-block: 1px solid var(--sl-color-gray-5);
+  text-align: center;
+  max-width: 64rem;
+}
+.hs-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.hs-stat-n {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--sl-color-accent);
+  letter-spacing: -0.02em;
+}
+.hs-stat-l {
+  font-size: 0.82rem;
+  color: var(--sl-color-gray-3);
+  letter-spacing: 0.01em;
+}
+
+/* Feature blocks — alternating text + screenshot */
+.hs-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.hs-feature-reverse .hs-feature-text { grid-column: 2; grid-row: 1; }
+.hs-feature-reverse .hs-feature-shot { grid-column: 1; grid-row: 1; }
+.hs-feature-text h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0.4rem 0 1rem;
+  font-weight: 500;
+}
+.hs-feature-text p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--sl-color-gray-2);
+  margin: 0 0 1.1rem;
+}
+.hs-eyebrow {
+  font-size: 0.74rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--sl-color-accent) !important;
+  font-weight: 600;
+  margin: 0 0 0.4rem !important;
+}
+.hs-link {
+  font-size: 0.92rem;
+  color: var(--sl-color-accent);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+.hs-link:hover {
+  border-bottom-color: var(--sl-color-accent);
+}
+.hs-feature-shot {
+  display: flex;
+  justify-content: center;
+}
+.hs-feature-shot .hs-phone-frame {
+  max-width: 17rem;
+}
+/* Fallback for any unwrapped img in a feature shot (unlikely now,
+   kept defensively). */
+.hs-feature-shot img:not(.hs-phone-screen img) {
+  max-height: 32rem;
+  width: auto;
+  height: auto;
+  border-radius: 22px;
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-gray-6);
+  box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.5);
+}
+
+/* ─── Phone frame — iPhone 15 Pro + Pixel Android SVG mockups ─────
+   The SVG bodies are in site/src/components/PhoneFrame.astro, ported
+   from Magic UI (MIT). CSS here positions the slotted screenshot
+   inside the active frame's screen region, themes the SVG paths,
+   and adds the drop shadow a polished marketing mockup expects.
+
+   iPhone default geometry (viewBox 433×882, screen at 21.25/19.25,
+   389.5×843.5, rx=ry=55.75):
+     left ≈ 4.91%, top ≈ 2.18%, width ≈ 89.95%, height ≈ 95.63%
+     border-radius ≈ 14.31% / 6.61%
+
+   Pixel/Android geometry (viewBox 380×830, screen at 9/14, 360×800,
+   rx=33, ry=25):
+     left ≈ 2.37%, top ≈ 1.69%, width ≈ 94.74%, height ≈ 96.39%
+     border-radius ≈ 9.17% / 3.13%
+
+   Visitors get the matching frame swapped in by the inline
+   detection script in PhoneFrame.astro — Android UAs see Pixel,
+   everyone else (Mac, iPhone, iPad, Windows, Linux) sees iPhone. */
+.hs-phone-frame {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  aspect-ratio: 433 / 882;
+  filter:
+    drop-shadow(0 8px 12px rgba(0, 0, 0, 0.25))
+    drop-shadow(0 40px 80px rgba(0, 0, 0, 0.45));
+}
+.hs-phone-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+/* iPhone is the default frame; Android variant hidden until the
+   <html data-phone-frame="android"> override kicks in. */
+.hs-phone-svg-android { display: none; }
+.hs-phone-svg-iphone  { display: block; }
+
+/* Titanium / Pixel body band — light grey, brand-neutral. */
+.hs-phone-svg .hs-frame-band {
+  fill: #d4d4d8;
+}
+/* Inner bezel where it shows around the screen punch */
+.hs-phone-svg .hs-frame-bezel {
+  fill: #18181b;
+}
+/* Dynamic Island + speaker grille (iPhone only) */
+.hs-phone-svg .hs-frame-dynamic {
+  fill: #0a0a0a;
+}
+
+/* Screen region — positioned to match the iPhone mask. The Android
+   override below repositions for the Pixel mask. */
+.hs-phone-screen {
+  position: absolute;
+  left: 4.91%;
+  top: 2.18%;
+  width: 89.95%;
+  height: 95.63%;
+  border-radius: 14.31% / 6.61%;
+  overflow: hidden;
+  background: #000;
+  z-index: 1;
+}
+
+/* Android visitors — swap aspect ratio, screen geometry, and which
+   SVG is displayed. The script in PhoneFrame.astro flips this attr
+   before paint. */
+:root[data-phone-frame='android'] .hs-phone-frame {
+  aspect-ratio: 380 / 830;
+}
+:root[data-phone-frame='android'] .hs-phone-screen {
+  left: 2.37%;
+  top: 1.69%;
+  width: 94.74%;
+  height: 96.39%;
+  border-radius: 9.17% / 3.13%;
+}
+:root[data-phone-frame='android'] .hs-phone-svg-iphone  { display: none; }
+:root[data-phone-frame='android'] .hs-phone-svg-android { display: block; }
+.hs-phone-screen img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0;
+  border: 0;
+  z-index: 1;
+  box-shadow: none;
+  max-height: none;
+}
+
+/* "Three interfaces, one device" — architecture-pitch strip just
+   below the stats. Reinforces that HeatSync isn't only an HA tool
+   or only a web app — it's all three (web UI on device, MQTT for
+   HA, JSON HTTP for scripts). Visitors skim icons faster than
+   prose. */
+.hs-interfaces {
+  text-align: center;
+}
+.hs-interfaces-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0.4rem 0 2rem;
+  font-weight: 500;
+}
+.hs-interfaces-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  text-align: left;
+}
+.hs-interface {
+  padding: 1.5rem 1.5rem 1.6rem;
+  border-radius: 12px;
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-gray-6);
+}
+.hs-interface-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  color: var(--sl-color-accent);
+  margin-bottom: 0.85rem;
+  display: block;
+}
+.hs-interface h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.55rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--sl-color-white);
+}
+.hs-interface p {
+  color: var(--sl-color-gray-2);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* "How it installs" — three numbered steps, horizontal on desktop,
+   stack on narrow viewports. Sits right after the stats strip to
+   close the "is this hard?" objection before the feature blocks.  */
+.hs-install {
+  text-align: center;
+}
+.hs-install-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0.4rem 0 2rem;
+  font-weight: 500;
+}
+.hs-install-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  text-align: left;
+}
+.hs-install-step {
+  padding: 1.4rem 1.4rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-gray-6);
+}
+.hs-install-step-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--sl-color-accent);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 0.7rem;
+}
+.hs-install-step h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.hs-install-step p {
+  color: var(--sl-color-gray-2);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Safety FAQ — two-column grid of <details> accordions, all closed
+   by default. Click to expand the answer. */
+.hs-faq {
+  max-width: 64rem;
+}
+.hs-faq-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0.4rem 0 1.8rem;
+  font-weight: 500;
+  text-align: center;
+}
+.hs-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem 1.2rem;
+}
+.hs-faq-item {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 10px;
+  background: var(--sl-color-gray-6);
+  padding: 0;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.hs-faq-item[open] {
+  border-color: var(--sl-color-gray-4);
+}
+.hs-faq-item > summary {
+  cursor: pointer;
+  padding: 0.95rem 1.1rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--sl-color-white);
+  position: relative;
+}
+.hs-faq-item > summary::-webkit-details-marker { display: none; }
+.hs-faq-item > summary::after {
+  content: '+';
+  margin-left: auto;
+  color: var(--sl-color-gray-3);
+  font-size: 1.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+.hs-faq-item[open] > summary::after {
+  content: '−';
+}
+.hs-faq-item > p {
+  margin: 0;
+  padding: 0 1.1rem 1.05rem;
+  color: var(--sl-color-gray-2);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.hs-faq-item code {
+  font-size: 0.85em;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+}
+
+/* Comparison teaser — four pricing cards highlighting HeatSync vs
+   the closest competitors. Full table lives at /reference/comparison/. */
+.hs-compare {
+  text-align: center;
+}
+.hs-compare-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0.4rem 0 0.6rem;
+  font-weight: 500;
+}
+.hs-compare-sub {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--sl-color-gray-2);
+  max-width: 38rem;
+  margin: 0 auto 2rem;
+}
+.hs-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  text-align: left;
+}
+.hs-compare-card {
+  padding: 1.3rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 12px;
+  background: var(--sl-color-gray-6);
+}
+.hs-compare-card-us {
+  border-color: var(--sl-color-accent);
+  background: linear-gradient(180deg, rgba(34,211,238,0.08), transparent 80%);
+}
+.hs-compare-name {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sl-color-gray-3);
+  font-weight: 500;
+}
+.hs-compare-card-us .hs-compare-name {
+  color: var(--sl-color-accent);
+}
+.hs-compare-price {
+  margin: 0 0 0.3rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--sl-color-white);
+  letter-spacing: -0.02em;
+}
+.hs-compare-note {
+  margin: 0;
+  color: var(--sl-color-gray-3);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+/* Responsive collapse for the new landing sections. */
+@media (max-width: 60em) {
+  .hs-interfaces-grid {
+    grid-template-columns: 1fr;
+  }
+  .hs-install-steps {
+    grid-template-columns: 1fr;
+  }
+  .hs-faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .hs-compare-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 32em) {
+  .hs-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CTA strip near the bottom */
+.hs-cta-strip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.5rem 2rem;
+  border-radius: 14px;
+  border: 1px solid var(--sl-color-gray-5);
+  background: linear-gradient(135deg, rgba(34,211,238,0.08), transparent 60%);
+}
+.hs-cta-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  margin: 0 0 0.35rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.hs-cta-sub {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 38rem;
+}
+.hs-cta-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Responsive — single column under 60em */
+@media (max-width: 60em) {
+  .hs-hero,
+  .hs-feature {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .hs-feature-reverse .hs-feature-text { grid-column: 1; grid-row: 2; }
+  .hs-feature-reverse .hs-feature-shot { grid-column: 1; grid-row: 1; }
+  .hs-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 0.5rem;
+  }
+  .hs-cta-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Always-visible left sidebar on desktop.
+   Starlight 0.39's DOM:
+     nav.sidebar                  ← outer container
+       .sidebar-pane              ← position:fixed inner rail (the bit
+                                    we actually want visible on desktop)
+         .sidebar-content
+   nav.sidebar at width:1280 / position:static introduced a full-width
+   layout block that pushed main-pane down below it. v0.8.16 hid it
+   with display:none — which ALSO hid .sidebar-pane inside, killing
+   the nav entirely. The right move: display:contents makes
+   nav.sidebar disappear from layout but its position:fixed children
+   still render. Below 50em the mobile drawer needs to keep its box
+   for the hamburger overlay behaviour. */
+@media (min-width: 50em) {
+  /* Remove nav.sidebar's layout box but keep its position:fixed
+     .sidebar-pane child rendering. */
+  nav.sidebar {
+    display: contents;
+  }
+  /* Hamburger toggle is redundant when the sidebar-pane is shown. */
+  starlight-menu-button {
+    display: none !important;
+  }
+}

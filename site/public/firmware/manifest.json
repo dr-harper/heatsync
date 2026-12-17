@@ -1,0 +1,12 @@
+{
+  "channel": "stable",
+  "version": "0.9.1",
+  "released": "2026-05-29T16:45:23Z",
+  "hardware": "atom_s3",
+  "url": "https://dr-harper.github.io/heatsync/firmware/firmware.bin",
+  "sha256": "2b61dfb44f3e1ad6c07695fdfeede74043aee79b46e9c4dcd9501656910a1b0c",
+  "size": 1958784,
+  "min_previous_version": "0.0.0",
+  "notes_url": "https://dr-harper.github.io/heatsync/reference/changelog/#091",
+  "notes": "**Internal: shared HTTPS resource + serialised heap budget.** The five\n**octopus_agile now stream-parses** its 30-50 KB body, same pattern\n"
+}

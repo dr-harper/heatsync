@@ -1,0 +1,44 @@
+# PLACEHOLDER — Mode A actual serial log
+#
+# Capture this by:
+#   1. Build esp32-arduino-libs with CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+#      (see sdkconfig_overrides.md for the lib-builder invocation)
+#   2. Flash atoms3r-opi-psram-coex.ino with that libs install
+#   3. Connect a USB-CDC serial monitor at 115200 baud
+#   4. Power on / reset
+#   5. Capture from "=== MWE:" line until the chip resets
+#   6. Paste here, replacing this placeholder
+#
+# The expected crash shape (paraphrased from prior 2026-06-05 captures
+# during the ADR-008 phase 3b reversal):
+#
+#   === MWE: AtomS3R OPI PSRAM + WiFi + BLE coex ===
+#   [chip] model=ESP32-S3 rev=2 flash=8192KB
+#   [heap] post-boot
+#     ...
+#     SPIRAM total        : 8388608
+#     SPIRAM free         : 8388608
+#     ...
+#   [wifi] starting STA...
+#   ......
+#   [wifi] OK ip=…
+#   [heap] post-wifi
+#     ...
+#   [ble] NimBLEDevice::init... (mode A crashes here)
+#
+#   assert failed: tlsf_check_block ... multi_heap.c:nnn
+#   Backtrace: 0x... 0x... 0x... 0x...
+#     #0  multi_heap_free
+#     #1  heap_caps_free
+#     #2  coex_resvmem_release (or similar coex teardown path)
+#     #3  bt_controller_init / btdm_controller_init
+#     #4  NimBLEDevice::init
+#     #5  setup
+#     #6  loopTask
+#
+#   ELF file SHA256: <captured sha>
+#   Rebooting...
+#
+# After capturing, also save the coredump (from /dev/cu.usbmodem…
+# or the build's coredump partition) so a backtrace can be decoded
+# with espcoredump.py against the matching ELF.

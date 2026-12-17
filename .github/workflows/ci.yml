@@ -1,0 +1,53 @@
+name: CI
+
+# Catches the bug class that hurt us on /hot-water — JS that throws
+# inside refresh() / setTimeout and leaves the page blank but the markup
+# valid. Runs on every push + PR; cheap (~30s), no firmware compile.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview-tests:
+    name: Preview tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run extract.py + serve.py unit tests
+        run: ./build.sh test
+
+      - name: Verify Chrome is available
+        # ubuntu-latest ships google-chrome-stable, which smoke-test.sh
+        # already prefers. apt-get install chromium-browser hangs until the
+        # job's timeout (from 10 Nov 2026), as it did for deploy-site.yml
+        # in May.
+        run: |
+          if ! command -v google-chrome-stable >/dev/null 2>&1; then
+            echo "::error::google-chrome-stable not on runner; image changed?"; exit 1
+          fi
+          google-chrome-stable --version
+
+      - name: Run headless-render smoke test
+        run: ./scripts/smoke-test.sh
+
+      - name: Upload preview server log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-server-log
+          path: /tmp/heatsync-smoke.log
+          if-no-files-found: ignore

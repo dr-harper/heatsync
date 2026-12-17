@@ -1,0 +1,205 @@
+---
+title: Hardware
+description: Parts list, wiring, and physical install for HeatSync on a Samsung NASA heat pump.
+---
+
+import WiringDiagram from '../../components/WiringDiagram.astro';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import boardTop from '../../assets/heatsync-board-top.png';
+import { Image } from 'astro:assets';
+
+## Reference build
+
+<Tabs syncKey="hardware">
+<TabItem label="M5 stack (recommended)">
+
+The whole HeatSync stack runs on a small ESP32 module that clips
+onto your heat pump's indoor unit. Four wires off the indoor PCB
+terminal block — F1/F2 for the NASA bus, V1/V2 for 12 V power —
+into the Atomic RS485 Base. No mains adaptor.
+
+| Part | Why | Approx. cost |
+|---|---|---|
+| **M5Stack Atom S3 Lite** (ESP32-S3) | The MCU. WiFi + Bluetooth, 8 MB flash, status LED, native USB-C, fits in 24 mm cube. | £10 |
+| **M5Atomic RS485 Base** | The physical bus driver. Snaps onto the Atom; gives you A/B screw terminals for the F1/F2 signal pair plus a 12 V power input that accepts V1/V2 directly. | £5 |
+| **4-core cable (or two twin-cores), 2 m** | One pair carries F1/F2 signal, the other carries V1/V2 power. Any low-voltage cable works — CAT5 is convenient (two of its pairs do the job), alarm cable fine. | £2 |
+
+No external USB-C power supply needed — see [Power](#power) below.
+
+BLE sensor support (Xiaomi LYWSD03MMC, Govee H5075) is **on by
+default** on the Atom S3 Lite build. Earlier 4 MB Atom Lite builds
+had to ship BLE off because NimBLE's ~90 KB arena fragmented the
+heap below the ~70 KB peak mbedTLS needs for TLS — making weather /
+carbon-intensity / Octopus HTTPS calls unreliable. The Atom S3 Lite
+ports added a stream-parser for the carbon-intensity response so
+the body never has to fit alongside the handshake; with that change
+the heap budget tolerates BLE + HTTPS comfortably. See
+[ADR-001](https://github.com/dr-harper/heatsync/blob/main/docs/architecture/ADR-001-heap-budget-and-https.md)
+for the under-load measurements.
+
+</TabItem>
+<TabItem label="HeatSync board (DIY)">
+
+**Open hardware, build your own.** One 34 × 44 mm board does the
+whole M5 stack's job: an ESP32-S3 with 8 MB PSRAM, the F1/F2
+transceiver, a 12 V supply off V1/V2 (up to 18 V), USB-C on the side, an
+addressable status LED, and a Grove port for M5 add-ons like the
+U094 for F3/F4. The design is MIT-licensed and lives in
+[`hardware/devboard`](https://github.com/dr-harper/heatsync/tree/main/hardware/devboard):
+schematic, routed board, Gerbers, and a JLCPCB BOM with a part
+number on every line.
+
+<Image src={boardTop} alt="Render of the HeatSync board: ESP32-S3 module top right, USB-C on the left edge, a four-way F1 F2 V1 V2 screw terminal and a Grove socket along the bottom edge" width={420} />
+
+:::caution[Not yet built or tested]
+The board is fully routed and passes KiCad's electrical and design-rule
+checks, but no one has had one made yet. Flash it with
+`HEATSYNC_BOARD=devboard ./build.sh upload`, which builds the firmware
+for its pins. Start with the M5 stack unless you want to help bring it up.
+:::
+
+| | M5 stack | HeatSync board |
+|---|---|---|
+| Cost | ~£15 + cable | ~£22 each for 5, assembled by JLCPCB; ~£8 at 100 |
+| Wiring | F1/F2 + V1/V2 into the Atomic Base | The same four wires into one screw terminal |
+| F3/F4 | U094 on the Atom's Grove port | U094 on the board's Grove port |
+| Certified | Yes (M5Stack's CE/FCC) | No: you build it for your own use |
+| Firmware | Prebuilt release, or `./build.sh upload` | `HEATSYNC_BOARD=devboard ./build.sh upload` |
+
+**Ordering:** upload `fab/gerbers.zip`, `fab/bom-jlcpcb.csv` and
+`fab/cpl-jlcpcb.csv` to JLCPCB's PCB + assembly order. Check the
+part rotations in their preview, and that the terminal block's wire
+openings face the board edge. The
+[board README](https://github.com/dr-harper/heatsync/tree/main/hardware/devboard#before-ordering)
+lists everything to check first.
+
+**Case:** a two-part printed case (base and lid, no supports needed)
+is in [`hardware/devboard/case/`](https://github.com/dr-harper/heatsync/tree/main/hardware/devboard/case).
+It's generated from the board, checked against its 3D model, and hangs
+on a wall by two keyholes.
+
+HeatSync doesn't sell boards. Each one is built by the person who'll
+use it, from the published files.
+
+</TabItem>
+</Tabs>
+
+## Wiring
+
+Samsung indoor units expose **two** terminal blocks you need to
+care about: **F1 / F2** is the RS-485 NASA bus (signal), and
+**V1 / V2** is the 12 V power rail. Four wires total off the
+indoor PCB into the Atomic RS485 Base — signal pair to A/B,
+power pair to the on-board 12 V input.
+
+<WiringDiagram />
+
+**F1/F2 polarity:** RS-485 is differential, so one orientation is
+correct and the other gives silence. Wire it up the convenient
+direction first. If `bytesRx` stays at 0 after boot (visible on
+the dashboard or `/api/status`), swap F1 and F2.
+
+**V1/V2 polarity:** matters — V1 is the 12 V positive rail, V2 is
+ground. Match V1 → `+12` and V2 → `GND` on the Atomic Base; if you
+swap them, the board won't power on (no damage on a brief
+mis-wire, just no LED).
+
+**Daisy-chain notes:** Samsung's NASA bus is multi-drop. You can
+safely tap into the same F1/F2 as an existing controller (wired
+remote, SmartThings MIM gateway, etc.) by sharing the terminals —
+no termination resistor needed for a short stub. The V1/V2 rail
+has enough headroom for the Atom (~150 mA peak) on top of the
+wired remote.
+
+### A note on F1/F2 vs F3/F4
+
+Samsung's heat pumps run **two RS-485 buses**, not one. F1/F2 is the
+*operational* bus between indoor and outdoor units — what HeatSync taps
+today. **F3/F4** is a second bus between the wired remote and the
+indoor PCB, carrying user setpoints, installer FSV settings, and the
+room-temperature feedback to the wired remote's display. On the
+MWR-WW10N at least, F3/F4 runs at the same 9600 8E1 line rate as F1/F2.
+Some FSV values (notably the heating-curve bounds and DHW hysteresis
+on at least one tested firmware) travel exclusively on F3/F4 and
+never appear on F1/F2 regardless of who asks. See the
+[FSV explainer](/reference/fsv/#f1f2-vs-f3f4--samsungs-two-bus-design)
+for the full architectural rationale.
+
+:::caution[⚠ F3/F4 is electrically NOT the same as F1/F2]
+**F3/F4 carries a continuous 12 V DC supply** on top of the differential
+signal — it powers the wired remote (which has no separate power feed).
+This is confirmed in the MWR-WW10N service manual (p. 2-4: *"Power
+input: 12 V DC"*) and was confirmed the hard way in our own testing:
+plugging a bare M5 Atom Tail485 onto F3/F4 destroys its SP485-class
+transceiver chip within seconds — strong burning smell, immediate
+failure of the chip's input protection diodes.
+
+**Do not connect a non-isolated RS-485 adapter (Tail485, Atomic RS485
+Base, generic MAX485 board) directly to F3/F4.** It will be cooked.
+
+The plug-and-play safe option in the M5 ecosystem is the
+[**M5Stack Isolated RS485 Unit (SKU U094)**](https://shop.m5stack.com/products/isolated-rs485-unit) (~£15).
+It uses the CA-IS3082W with 5 kV galvanic isolation and ±60 V
+common-mode tolerance built into the silicon. Same Grove connector,
+same wiring, same firmware — just doesn't die.
+:::
+
+**Before connecting any new adapter to F3/F4**, measure the bus
+voltage with a multimeter on DC mode. You should read **12-15 V DC**
+across F3 and F4 on a residential EHS install. Some larger DVM-S
+systems use 24 V; even at 24 V the U094's tolerance is fine, but
+it's worth knowing what you're plugging into.
+
+**Topology for Phase 0 (listen-only sniffing):** tap the U094 in
+**parallel** with the existing F3 ↔ F4 run between the wired remote
+and the indoor PCB. Anywhere along that pair works; the back of the
+wired remote's wall plate is usually easiest. Don't add a third
+termination resistor — the remote and the indoor PCB each terminate
+the bus internally. Keep the stub from the splice to HeatSync's U094
+short (under 30 cm) to minimise reflections.
+
+**Topology for Phase 3+ (MITM transmit, future):** the U094 sits
+**in series** between the wired remote and the indoor PCB, rewriting
+specific NASA frames in flight (see
+[ADR-007](https://github.com/dr-harper/heatsync/blob/main/docs/architecture/ADR-007-external-sensor-spoofing.md)).
+The same U094 covers both phases — you don't re-buy hardware between
+Phase 0 and Phase 3.
+
+## Power
+
+The Atom is powered directly from the indoor unit's **V1 / V2**
+terminal — a regulated 12 V rail Samsung exposes alongside the
+F1/F2 signal pair. The Atomic Base's onboard regulator drops it
+to 5 V for the Atom (~150 mA peak), well within what the indoor
+PCB can spare. **No external USB-C supply needed** — the four
+wires from the terminal block keep the device alive.
+
+This is one of the practical wins of using both terminal pairs:
+the install is genuinely just the indoor terminal block — no
+second cable run to a mains adaptor, no orphan plug-pack hanging
+off the airing-cupboard wall.
+
+## LED indicator
+
+The Atom's onboard RGB LED is HeatSync's primary at-a-glance status:
+
+| Colour | State |
+|---|---|
+| White, 3× blink | Booting |
+| Slow blue breath | Connecting to WiFi |
+| Steady amber | WiFi config mode (captive portal) |
+| Steady green | WiFi up, MQTT not configured |
+| Slow cyan breath | Connecting to MQTT broker |
+| Steady cyan | Everything healthy |
+| Slow red breath | Heat-pump fault (errorCode != 0) |
+| Fast red blink | Bus quiet > 60 s (cable or polarity issue) |
+
+## Mounting
+
+Most installs sit the Atom next to the indoor unit (the brain of the
+heat pump, usually a wall-mount box with the wired remote on it). The
+Atomic RS485 Base is the small DIN-rail-compatible footprint; we use
+double-sided foam tape on a sheltered surface.
+
+If your indoor unit is in a hot airing cupboard, the Atom is rated to
+60 °C. Keep it on the cool side of any insulation.

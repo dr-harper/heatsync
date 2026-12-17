@@ -1,0 +1,45 @@
+name: Host unit tests
+
+# Pure-logic modules (src/core, src/dhw, src/heat, src/energy, src/util)
+# build for the host with vanilla g++ — no arduino-cli, no ESP32 toolchain.
+# Catches regressions in tariff windowing, scheduler decisions, load-comp
+# maths, cost arithmetic, etc., in ~10 s per push instead of "we noticed
+# on-device a few days later." See test/Makefile for how to add a module.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    name: Host unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ubuntu-latest already ships with g++ + make, so no install step.
+      - name: Show toolchain
+        run: |
+          g++ --version
+          make --version
+
+      # config.h unconditionally includes src/build/version.h, which is
+      # gitignored (generated, not committed — same as the real build.sh
+      # flow). Without this, every host-test compile fails with "fatal
+      # error: src/build/version.h: No such file or directory" before a
+      # single test runs. Safe on this checkout's default shallow,
+      # tag-less clone: gen-version.sh's `git describe` failure is
+      # swallowed and it falls back to a sha-based placeholder version —
+      # nothing in the pure-logic tests asserts on FW_VERSION's value.
+      - name: Generate src/build/version.h
+        run: ./scripts/gen-version.sh
+
+      - name: Build + run host tests
+        run: make -C test test

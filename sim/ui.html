@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeatSync simulator</title>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #1b1f24; --muted: #5f6b78; --line: #e3e7ec;
+  --accent: #2563eb; --without: #9aa4b1; --cupboard: #e07a1f; --want: #16a34a;
+  --unit: #7c3aed; --out: #38bdf8; --warn: #b45309; --good: #15803d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1216; --panel: #171b21; --ink: #e8ecf1; --muted: #98a3b0; --line: #262c35;
+    --accent: #60a5fa; --without: #6b7685; --cupboard: #f59e0b; --want: #4ade80;
+    --unit: #a78bfa; --out: #7dd3fc; --warn: #fbbf24; --good: #4ade80;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;
+  padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--panel);
+  position: sticky; top: 0; z-index: 5; }
+h1 { font-size: 17px; margin: 0; font-weight: 650; }
+.clock { font-variant-numeric: tabular-nums; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; border-right: 1px solid var(--line); border-radius: 0; background: transparent; }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--accent); color: #fff; }
+button { font: inherit; padding: 6px 11px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--panel); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.spacer { flex: 1; }
+main { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; padding: 16px 20px 40px; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 12px 16px 32px; } }
+.side { display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+  margin: 0 0 10px; font-weight: 600; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 7px 0; }
+.row label { color: var(--muted); }
+input[type=number], select { font: inherit; width: 92px; padding: 5px 7px; border: 1px solid var(--line);
+  border-radius: 7px; background: var(--bg); color: var(--ink); }
+select { width: auto; }
+.toggle { position: relative; width: 38px; height: 22px; flex: none; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle span { position: absolute; inset: 0; background: var(--line); border-radius: 22px; cursor: pointer; transition: .15s; }
+.toggle span::after { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px;
+  background: #fff; border-radius: 50%; transition: .15s; }
+.toggle input:checked + span { background: var(--accent); }
+.toggle input:checked + span::after { transform: translateX(16px); }
+.state { padding: 8px 10px; border-radius: 8px; background: var(--bg); margin-bottom: 8px; font-weight: 550; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-variant-numeric: tabular-nums; }
+.kv span:nth-child(odd) { color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+@media (max-width: 700px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.tile .label { color: var(--muted); font-size: 12px; }
+.tile .big { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile .sub { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart { height: 330px; }
+.chart.small { height: 230px; }
+.chartcard { padding: 8px 8px 4px; margin-bottom: 12px; }
+.charthead { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 0; }
+.log { max-height: 280px; overflow: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
+.log div { padding: 4px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 92px 70px 1fr; gap: 8px; }
+.log .who { color: var(--muted); }
+.log .warn { color: var(--warn); }
+.hint { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>HeatSync simulator</h1>
+  <span class="clock" id="clock">–</span>
+  <span class="spacer"></span>
+  <span class="seg" id="speeds"></span>
+  <button id="pause">Pause</button>
+  <button id="reset">Start again</button>
+</header>
+
+<main>
+  <aside class="side">
+    <section class="card">
+      <h2>You</h2>
+      <div class="row"><label for="desired">Lounge target °C</label>
+        <span><input type="number" id="desired" step="0.5" min="14" max="32" value="21"> <button class="primary" id="setDesired">Set</button></span></div>
+      <div class="row"><label>Wired remote</label>
+        <span><button data-remote="-0.5">−0.5</button> <button data-remote="0.5">+0.5</button></span></div>
+      <p class="hint">The target is set through HeatSync, like the dashboard slider. The wired remote changes the unit directly.</p>
+    </section>
+
+    <section class="card">
+      <h2>HeatSync</h2>
+      <div class="state" id="hsState">–</div>
+      <div class="kv" id="hsKv"></div>
+      <div class="row"><label for="enabled">Room reference</label><label class="toggle"><input type="checkbox" id="enabled"><span></span></label></div>
+      <div class="row"><label for="busWrites">Bus writes</label><label class="toggle"><input type="checkbox" id="busWrites"><span></span></label></div>
+      <div class="row"><button id="reboot">Reboot HeatSync</button><button id="drop">Lose the next 3 writes</button></div>
+      <div class="row"><button id="bath">Run a bath (hot-water reheat)</button></div>
+    </section>
+
+    <section class="card">
+      <h2>Reference sensor (lounge)</h2>
+      <div class="row"><label>Sends over</label><span class="seg" id="source"><button data-v="mqtt">MQTT</button><button data-v="ble">Bluetooth</button></span></div>
+      <div class="row"><label for="sensorOnline">Online</label><label class="toggle"><input type="checkbox" id="sensorOnline"><span></span></label></div>
+      <div class="row"><label for="sensorGarbage">Sends "unavailable"</label><label class="toggle"><input type="checkbox" id="sensorGarbage"><span></span></label></div>
+      <p class="hint">"Unavailable" only applies to MQTT. Changing the source reboots HeatSync.</p>
+    </section>
+
+    <section class="card">
+      <h2>Heat pump</h2>
+      <div class="row"><label for="roomControl">Room thermostat on the controller</label><label class="toggle"><input type="checkbox" data-param="roomControl" id="roomControl"><span></span></label></div>
+      <p class="hint">Off means weather compensation only: the room target, and so room reference, does nothing.</p>
+      <div class="row"><label for="unit">Size</label><select id="unit"></select></div>
+      <div class="row"><label for="minKw">Lowest output kW</label><input type="number" data-param="minKw" id="minKw" step="0.1"></div>
+      <div class="row"><label for="hystC">Thermostat band ± °C</label><input type="number" data-param="hystC" id="hystC" step="0.1"></div>
+      <div class="row"><label for="minRunMin">Min run, min</label><input type="number" data-param="minRunMin" id="minRunMin" step="1"></div>
+      <div class="row"><label for="minOffMin">Min off, min</label><input type="number" data-param="minOffMin" id="minOffMin" step="1"></div>
+      <div class="row"><label for="curveAtMinus3C">Flow at −3 / 15 °C</label>
+        <span><input type="number" data-param="curveAtMinus3C" id="curveAtMinus3C" step="1" style="width:64px"> <input type="number" data-param="curveAt15C" id="curveAt15C" step="1" style="width:64px"></span></div>
+      <div class="row"><label for="overshootStopC">Stops when flow overshoots by °C</label><input type="number" data-param="overshootStopC" id="overshootStopC" step="0.5"></div>
+      <div class="row"><label for="restartBelowC">Restarts below target by °C</label><input type="number" data-param="restartBelowC" id="restartBelowC" step="0.5"></div>
+      <div class="row"><label for="defrost">Defrost below 5 °C</label><label class="toggle"><input type="checkbox" data-param="defrost" id="defrost"><span></span></label></div>
+      <div class="row"><label for="dhw">Hot-water cylinder</label><label class="toggle"><input type="checkbox" data-param="dhw" id="dhw"><span></span></label></div>
+      <div class="row"><label for="dhwDrawKwhDay">Hot water used, kWh/day</label><input type="number" data-param="dhwDrawKwhDay" id="dhwDrawKwhDay" step="0.5"></div>
+      <div class="row"><label for="fsvMinC">Target limits °C</label>
+        <span><input type="number" data-param="fsvMinC" id="fsvMinC" step="0.5" style="width:64px"> – <input type="number" data-param="fsvMaxC" id="fsvMaxC" step="0.5" style="width:64px"></span></div>
+      <div class="row"><label for="fsvKnown">HeatSync knows the limits</label><label class="toggle"><input type="checkbox" data-param="fsvKnown" id="fsvKnown"><span></span></label></div>
+    </section>
+
+    <section class="card">
+      <h2>House and controller</h2>
+      <div class="row"><label for="ventWK">Ventilation loss W/K</label><input type="number" data-param="ventWK" id="ventWK" step="10"></div>
+      <div class="row"><label for="fabricOutWK">Fabric loss W/K</label><input type="number" data-param="fabricOutWK" id="fabricOutWK" step="10"></div>
+      <div class="row"><label for="radiatorK">Radiator size, W/K<sup>1.3</sup></label><input type="number" data-param="radiatorK" id="radiatorK" step="10"></div>
+      <div class="row"><label for="gainsW">Background gains W</label><input type="number" data-param="gainsW" id="gainsW" step="100"></div>
+      <div class="row"><label for="sunW">Sun at midday W</label><input type="number" data-param="sunW" id="sunW" step="100"></div>
+      <div class="row"><label for="sensorBaseC">Controller reads warmer by °C</label><input type="number" data-param="sensorBaseC" id="sensorBaseC" step="0.5"></div>
+      <div class="row"><label for="sensorPipeFrac">…share of pipework heat</label><input type="number" data-param="sensorPipeFrac" id="sensorPipeFrac" step="0.02"></div>
+      <div class="row"><label for="sensorCylFrac">…share of cylinder heat</label><input type="number" data-param="sensorCylFrac" id="sensorCylFrac" step="0.02"></div>
+      <div class="row"><label for="replay">Weather of 5–10 Nov</label><label class="toggle"><input type="checkbox" id="replay"><span></span></label></div>
+      <div class="row"><label for="outsideMeanC">Otherwise: average °C</label><input type="number" data-param="outsideMeanC" id="outsideMeanC" step="1"></div>
+      <div class="row"><label for="outsideSwingC">…day–night ± °C</label><input type="number" data-param="outsideSwingC" id="outsideSwingC" step="1"></div>
+      <p class="hint">Heat loss, radiators, gains, flow rate and weather curve are fitted to a real house; see sim/calibration.md.</p>
+    </section>
+  </aside>
+
+  <section>
+    <div class="tiles">
+      <div class="tile"><div class="label">Lounge now</div><div class="big" id="tLounge">–</div><div class="sub" id="tLoungeSub">–</div></div>
+      <div class="tile"><div class="label">Lounge, last 24 h</div><div class="big" id="tMean">–</div><div class="sub" id="tMeanSub">–</div></div>
+      <div class="tile"><div class="label">Compressor starts, 24 h</div><div class="big" id="tStarts">–</div><div class="sub" id="tStartsSub">–</div></div>
+      <div class="tile"><div class="label">Offset measured, 24 h</div><div class="big" id="tSamples">–</div><div class="sub" id="tSamplesSub">–</div></div>
+      <div class="tile"><div class="label">Electricity so far</div><div class="big" id="tElec">–</div><div class="sub" id="tElecSub">–</div></div>
+    </div>
+
+    <div class="card chartcard">
+      <div class="charthead"><strong>Temperatures</strong>
+        <span class="seg" id="window"><button data-h="6">6 h</button><button data-h="24">24 h</button><button data-h="72">3 days</button><button data-h="0">All</button></span></div>
+      <div class="chart" id="temps"></div>
+    </div>
+    <div class="card chartcard">
+      <div class="charthead"><strong>Offset and heat output</strong></div>
+      <div class="chart small" id="power"></div>
+    </div>
+    <div class="card chartcard">
+      <div class="charthead"><strong>Water and hot water</strong></div>
+      <div class="chart small" id="water"></div>
+    </div>
+    <div class="card">
+      <h2>What happened</h2>
+      <div class="log" id="log"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const BASE = Date.UTC(2026, 0, 5);            // a Monday; the simulation starts at midnight
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const when = t => new Date(BASE + t * 1000);
+const fmtClock = t => { const d = Math.floor(t / 86400) + 1; const s = t % 86400;
+  return `Day ${d} · ${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}`; };
+const f1 = v => v == null ? "–" : (+v).toFixed(1);
+const $ = id => document.getElementById(id);
+
+let seq = 0, windowH = 24, data = [], state = null, rev = 0, populated = false, polling = false, logKey = "";
+
+async function post(path, body) {
+  await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  poll();
+}
+const act = (action, value) => post("/api/action", { action, value });
+
+function layout(extra) {
+  const ink = css("--muted"), grid = css("--line");
+  return Object.assign({
+    margin: { l: 44, r: 44, t: 10, b: 30 }, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+    font: { color: ink, size: 12 }, showlegend: true, hovermode: "x unified",
+    legend: { orientation: "h", y: -0.18 },
+    xaxis: { type: "date", gridcolor: grid, tickformat: "%a %H:%M" },
+    yaxis: { gridcolor: grid, ticksuffix: "°", zeroline: false },
+    datarevision: rev,
+  }, extra);
+}
+
+function draw() {
+  const last = data.length ? data[data.length - 1].t : 0;
+  const lo = windowH ? Math.max(0, last - windowH * 3600) : 0;
+  const pts = data.filter(p => p.t >= lo);
+  const x = pts.map(p => when(p.t));
+  const col = k => pts.map(p => p[k]);
+  const range = [when(lo), when(Math.max(last, lo + 3600))];
+  const line = (name, k, color, extra = {}) => Object.assign(
+    { name, x, y: col(k), type: "scattergl", mode: "lines", line: { color, width: 2 } }, extra);
+  rev++;
+  Plotly.react("temps", [
+    line("Lounge, with room reference", "lounge", css("--accent")),
+    line("Lounge, without", "loungeB", css("--without"), { line: { color: css("--without"), width: 2, dash: "dot" } }),
+    line("Controller sensor (cupboard)", "cupboard", css("--cupboard"), { line: { color: css("--cupboard"), width: 1.5 } }),
+    line("You want", "desired", css("--want"), { line: { color: css("--want"), width: 1.5, dash: "dash", shape: "hv" } }),
+    line("Unit target", "unitTarget", css("--unit"), { line: { color: css("--unit"), width: 1.5, shape: "hv" } }),
+    line("Outside", "outC", css("--out"), { line: { color: css("--out"), width: 1 } }),
+  ], layout({ xaxis: { type: "date", range, gridcolor: css("--line"), tickformat: "%a %H:%M" } }), { displayModeBar: false, responsive: true });
+  Plotly.react("power", [
+    line("Offset", "offset", css("--unit"), { line: { color: css("--unit"), width: 2, shape: "hv" } }),
+    line("Output, with", "kw", css("--accent"), { yaxis: "y2", line: { color: css("--accent"), width: 1 }, fill: "tozeroy", fillcolor: "rgba(37,99,235,.15)" }),
+    line("Output, without", "kwB", css("--without"), { yaxis: "y2", line: { color: css("--without"), width: 1, dash: "dot" } }),
+  ], layout({
+    xaxis: { type: "date", range, gridcolor: css("--line"), tickformat: "%a %H:%M" },
+    yaxis: { gridcolor: css("--line"), ticksuffix: "°", title: { text: "offset" }, zeroline: true, zerolinecolor: css("--line") },
+    yaxis2: { overlaying: "y", side: "right", ticksuffix: " kW", showgrid: false, rangemode: "tozero" },
+  }), { displayModeBar: false, responsive: true });
+  const dhwBand = pts.map(p => p.mode === "dhw" ? 1 : p.mode === "defrost" ? 0.5 : 0);
+  Plotly.react("water", [
+    line("Flow", "flow", css("--accent"), { line: { color: css("--accent"), width: 1.5 } }),
+    line("Flow target", "flowTarget", css("--want"), { line: { color: css("--want"), width: 1, dash: "dash" } }),
+    line("Cylinder", "cylinder", css("--cupboard"), { line: { color: css("--cupboard"), width: 1.5 } }),
+    { name: "Hot water / defrost", x, y: dhwBand, yaxis: "y2", type: "scattergl", mode: "lines", line: { width: 0, shape: "hv" }, fill: "tozeroy", fillcolor: "rgba(124,58,237,.18)", hoverinfo: "skip" },
+  ], layout({
+    xaxis: { type: "date", range, gridcolor: css("--line"), tickformat: "%a %H:%M" },
+    yaxis: { gridcolor: css("--line"), ticksuffix: "°" },
+    yaxis2: { overlaying: "y", side: "right", range: [0, 1], visible: false },
+  }), { displayModeBar: false, responsive: true });
+}
+
+function render(s) {
+  $("clock").textContent = s.error ? `stopped: ${s.error} · Reset to start again`
+    : fmtClock(s.t) + (s.paused ? " · paused" : "");
+  $("pause").textContent = s.paused ? "Resume" : "Pause";
+  // Built once and toggled after, so a click is never lost to a rebuild.
+  if (!$("speeds").children.length)
+    $("speeds").innerHTML = s.speeds.map(v => `<button data-speed="${v}">${v === 1 ? "real time" : v + "×"}</button>`).join("");
+  document.querySelectorAll("#speeds button").forEach(b => b.classList.toggle("on", +b.dataset.speed === s.speed));
+
+  const hs = s.heatsync, u = s.unit, st = s.stats;
+  $("hsState").textContent = s.saved.enabled ? (hs.state || "–") : "room reference off";
+  $("hsKv").innerHTML = [
+    ["Wanted in the lounge", f1(s.saved.desiredC) + " °C"],
+    ["Offset", hs.offsetC == null ? "–" : (hs.offsetC >= 0 ? "+" : "") + (+hs.offsetC).toFixed(1) + " °C"],
+    ["Unit target", f1(u.targetC) + " °C"],
+    ["Reference", hs.referenceC == null ? "none fresh" : `${f1(hs.referenceC)} °C (${hs.referenceFrom}, ${hs.referenceAgeS}s)`],
+    ["Controller reads", f1(u.cupboardC) + " °C"],
+    ["Unit", { heat: `heating, ${f1(u.outputKw)} kW`, dhw: "heating the cylinder", defrost: "defrosting", off: hs.compressorIdleS >= 0 ? `off ${Math.round(hs.compressorIdleS / 60)} min` : "off" }[u.mode]],
+    ["Flow / target", `${f1(u.flowC)} / ${f1(u.flowTargetC)} °C`],
+    ["Cylinder", f1(u.cylinderC) + " °C"],
+    ["Outside", f1(u.outsideC) + " °C"],
+    ["Boots", s.controls.boots],
+  ].map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join("");
+
+  $("enabled").checked = s.saved.enabled;
+  $("busWrites").checked = s.controls.busWrites;
+  $("sensorOnline").checked = s.controls.sensorOnline;
+  $("sensorGarbage").checked = s.controls.sensorGarbage;
+  document.querySelectorAll("#source button").forEach(b => b.classList.toggle("on", b.dataset.v === s.controls.source));
+  document.querySelectorAll("#window button").forEach(b => b.classList.toggle("on", +b.dataset.h === windowH));
+
+  if (!populated) {
+    $("unit").innerHTML = Object.entries(s.presets).map(([k, p]) => `<option value="${k}">${p.label}</option>`).join("");
+    $("desired").value = s.saved.desiredC ?? 21;
+    populated = true;
+  }
+  if (document.activeElement !== $("unit")) $("unit").value = s.params.unit;
+  document.querySelectorAll("[data-param]").forEach(el => {
+    if (el === document.activeElement) return;
+    const v = s.params[el.dataset.param];
+    if (el.type === "checkbox") el.checked = !!v; else el.value = v;
+  });
+
+  const diff = (a, b) => a == null || b == null ? "" : ` (${a - b >= 0 ? "+" : ""}${(a - b).toFixed(1)})`;
+  $("tLounge").textContent = f1(u.loungeC) + " °C";
+  const lastPt = data[data.length - 1];
+  $("tLoungeSub").textContent = lastPt ? `without: ${f1(lastPt.loungeB)} °C` : "–";
+  $("tMean").textContent = f1(st.loungeMean24h) + " °C";
+  $("tMeanSub").textContent = `without ${f1(st.loungeMean24hB)} · wanted ${f1(st.desiredMean24h)}`;
+  $("tStarts").textContent = st.starts24h;
+  $("tStartsSub").textContent = `without: ${st.starts24hB}`;
+  $("tSamples").textContent = st.offsetSamples24h;
+  $("tSamplesSub").textContent = `rests ≥10 min: ${st.restsOver10 == null ? "–" : Math.round(st.restsOver10 * 100) + "%"} · median ${f1(st.restMedianMin)} min`;
+  $("replay").checked = s.controls.replay;
+  $("tElec").textContent = f1(st.elecKwh) + " kWh";
+  $("tElecSub").textContent = `without: ${f1(st.elecKwhB)} kWh${diff(st.elecKwh, st.elecKwhB)}`;
+
+  const last = s.events[s.events.length - 1];
+  const key = last ? `${s.events.length}|${last.t}|${last.text}` : "";
+  if (key === logKey) return;                  // unchanged: keep the scroll position
+  logKey = key;
+  $("log").innerHTML = s.events.slice().reverse().map(e =>
+    `<div><span>${fmtClock(Math.round(e.t))}</span><span class="who">${e.who}</span><span class="${e.text.startsWith("warn") ? "warn" : ""}">${e.text.replace(/[<&]/g, c => c === "<" ? "&lt;" : "&amp;")}</span></div>`).join("");
+}
+
+async function poll() {
+  if (polling) return;                          // one request at a time
+  polling = true;
+  try {
+    const r = await fetch("/api/state?since=" + seq);
+    const s = await r.json();
+    if (s.seq < seq) { data = []; seq = 0; }     // started again
+    data.push(...s.points.filter(p => p.seq > seq));
+    if (data.length > 20160) data.splice(0, data.length - 20160);
+    seq = s.seq;
+    state = s;
+    render(s);
+    draw();
+  } catch (e) { $("clock").textContent = "simulator not responding"; }
+  finally { polling = false; }
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.speed) post("/api/speed", { speed: +b.dataset.speed });
+  else if (b.dataset.remote) act("remote", +b.dataset.remote);
+  else if (b.dataset.h !== undefined) { windowH = +b.dataset.h; draw(); render(state); }
+  else if (b.dataset.v) act("source", b.dataset.v);
+});
+$("pause").onclick = () => post("/api/speed", { paused: !state.paused });
+$("reset").onclick = () => { seq = 0; data = []; act("reset"); };
+$("setDesired").onclick = () => act("desired", +$("desired").value);
+$("reboot").onclick = () => act("reboot");
+$("drop").onclick = () => act("dropWrites", 3);
+$("bath").onclick = () => act("hotWater");
+$("replay").onchange = e => act("replay", e.target.checked);
+["enabled", "busWrites", "sensorOnline", "sensorGarbage"].forEach(id => $(id).onchange = e => act(id, e.target.checked));
+$("unit").onchange = e => post("/api/params", { unit: e.target.value });
+document.querySelectorAll("[data-param]").forEach(el => el.onchange = () =>
+  post("/api/params", { [el.dataset.param]: el.type === "checkbox" ? el.checked : +el.value }));
+
+poll();
+setInterval(poll, 1000);
+</script>
+</body>
+</html>

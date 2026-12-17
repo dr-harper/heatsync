@@ -1,0 +1,32 @@
+---
+// Custom Head — extends Starlight's default with two things:
+//
+//  1. Astro's <ClientRouter /> — smooth cross-fade navigation
+//     instead of a full white-flash reload.
+//  2. Per-page OpenGraph image meta tags pointing at the satori-
+//     generated PNG from src/pages/og/[...slug].png.ts. Slack /
+//     Twitter / Discord / iMessage render these in link previews
+//     so a shared HeatSync URL no longer looks like spam.
+//
+// Wired in via `components: { Head: './src/components/Head.astro' }`
+// in astro.config.mjs.
+import Default from '@astrojs/starlight/components/Head.astro';
+import { ClientRouter } from 'astro:transitions';
+
+// Derive the og-image URL from the current pathname. We mirror the
+// pattern the static endpoint declares: /og/<slug>.png. Strip the
+// `/heatsync` base + trailing slash; "/" → "index".
+const here = Astro.url.pathname
+  .replace(/^\/heatsync\//, '')
+  .replace(/\/+$/, '');
+const slug = here === '' ? 'index' : here;
+const ogUrl = new URL(`/heatsync/og/${slug}.png`, Astro.site).toString();
+---
+<Default><slot /></Default>
+<ClientRouter />
+
+{/* Per-page OG image. Starlight emits og:title / og:url /
+    og:description / og:site_name + twitter:card already; we only
+    need to add the image meta. */}
+<meta property="og:image"  content={ogUrl} />
+<meta name="twitter:image" content={ogUrl} />

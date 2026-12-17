@@ -1,0 +1,114 @@
+---
+title: Roadmap
+description: What HeatSync is working on now, what's queued up next, what's on the list for later — and what just shipped.
+---
+
+import RoadmapBoard from '../../../components/RoadmapBoard.astro';
+
+The honest read on what's moving. **Now** is in-flight work; **Next**
+is picked but not started; **Later** is "yes, eventually" without a
+date. **Shipped** is recent landings.
+
+Nothing here is a promise — this is a hobby project shared in the
+hope that others find it useful. If something on Later matters to
+you, the fastest way to nudge it is a GitHub issue with concrete use
+case, or a PR.
+
+<RoadmapBoard items={[
+  {
+    lane: 'now',
+    title: 'Crowdsourced compatibility table',
+    blurb: 'Building a public list of confirmed Samsung models from the new system-check workflow. Currently seeding from the maintainer\'s install + early adopters.',
+    link: 'https://github.com/dr-harper/heatsync/issues',
+  },
+  {
+    lane: 'now',
+    title: 'Polish + bug fixes for v1.0',
+    blurb: 'Closing out small UX issues, performance regressions, and edge cases ahead of a versioned 1.0 release with stability guarantees.',
+  },
+
+  {
+    lane: 'next',
+    title: 'Heating-curve software auto-tune',
+    blurb: 'Daily ±0.1 °C nudge to the water-law offset based on the long-running room-temperature error. Software-only Phase 1; full adaptive curve waits for the 8 MB AtomS3.',
+  },
+  {
+    lane: 'next',
+    title: 'Open-window detection',
+    blurb: 'Watch room-temp slope. A drop > 1.5 °C in 10 min while heating → pause for 15 min, surface as a binary_sensor in HA + an event-log entry.',
+  },
+  {
+    lane: 'next',
+    title: 'PV / solar surplus DHW boost',
+    blurb: 'Accept solar_export_w via MQTT. When surplus > 1.5 kW for 5 min, trigger DHW boost. Heat pump becomes a hot-water battery for surplus generation.',
+  },
+  {
+    lane: 'next',
+    title: 'Daily carbon integrator',
+    blurb: 'Firmware-side running integral of powerW × currentG, reset at midnight. Surfaces as sensor.carbon_today in the HACS integration.',
+  },
+
+  {
+    lane: 'later',
+    title: 'HomeKit bridge',
+    blurb: 'HomeSpan running alongside the bus tap on the Atom S3 Lite. Surface heating + DHW as native HomeKit accessories without HA in the loop.',
+    link: 'https://github.com/HomeSpan/HomeSpan',
+  },
+  {
+    lane: 'later',
+    title: 'Matter over WiFi',
+    blurb: 'ESP-Matter on the Atom S3 Lite. Full Matter accessory + commissioning support. The 8 MB flash + S3 Matter SDK make this feasible (was blocked on the 4 MB Atom Lite).',
+    link: 'https://csa-iot.org/all-solutions/matter/',
+  },
+  {
+    lane: 'later',
+    title: 'F3/F4 wired-remote bus tap',
+    blurb: 'Second RS-485 adapter on a Grove port to sniff the F3/F4 channel between wired remote and indoor unit. Unlocks the write-only FSV registers (FSV3031/3032 + similar) that the indoor never broadcasts onto F1/F2.',
+  },
+  {
+    lane: 'later',
+    title: 'Adaptive heating curve (Phase 2)',
+    blurb: 'Full data-driven curve fit using the heat-loss analyser\'s building UA + thermal mass estimate. Needs the 8 MB chip for the optimisation buffer.',
+  },
+  {
+    lane: 'later',
+    title: 'Octopus Agile combo mode',
+    blurb: 'Pair Phase 2 Agile half-hourly scheduling with the Combo mode\'s warmest-hour pick — best COP × cheapest half-hour, not just one or the other.',
+  },
+
+  {
+    lane: 'done',
+    title: 'Octopus tariff auto-detect',
+    blurb: 'API-key + account → automatic off-peak windows. Phase 1 covers Go, Cosy, Flux, Intelligent; Phase 2 adds Agile half-hourly scheduling.',
+    link: '/dhw-schedule/',
+  },
+  {
+    lane: 'done',
+    title: 'DHW Combo + Efficiency modes',
+    blurb: 'Warmest off-peak hour scheduling for hot water, plus pure-COP "warmest hour" mode for non-tariff users.',
+    link: '/dhw-schedule/',
+  },
+  {
+    lane: 'done',
+    title: 'HACS custom integration v0.2',
+    blurb: '~50 entities including daily energy / cost / carbon / COP. Polls /api/live every 5 s, no MQTT broker required.',
+    link: '/home-assistant/',
+  },
+  {
+    lane: 'done',
+    title: 'Settings IA refactor',
+    blurb: 'Home Assistant + Data sources + Troubleshooting tabs. /system-check → /config/troubleshooting with progressive feedback.',
+  },
+  {
+    lane: 'done',
+    title: 'Privacy & data page',
+    blurb: 'Every external service the device calls, what\'s sent, what comes back. Audit-friendly.',
+    link: '/privacy/',
+  },
+]} />
+
+## How to influence the roadmap
+
+- **Concrete use case** in a GitHub issue beats a vague feature request. "I want X" with no context is hard to act on; "I'm on Octopus Saving Sessions and would love X to participate automatically" is actionable.
+- **Compatibility reports** via the [system-check workflow](/privacy/#system-check) feed the Now-lane compatibility table directly.
+- **PRs** are welcome — start by opening an issue to align on approach before writing code, especially for anything touching bus writes.

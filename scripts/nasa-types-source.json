@@ -1,0 +1,5967 @@
+[
+  {
+    "index" : "25",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_AD_MULTI_TENANT_NO"
+  },
+  {
+    "index" : "202",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_ad_error_code1"
+  },
+  {
+    "index" : "207",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_ad_install_number_indoor"
+  },
+  {
+    "index" : "211",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_ad_install_number_mcu"
+  },
+  {
+    "index" : "401",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_AD_ADDRESS_MAIN"
+  },
+  {
+    "index" : "402",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_ad_address_rmc"
+  },
+  {
+    "index" : "408",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_AD_ADDRESS_SETUP"
+  },
+  {
+    "index" : "409",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_ad_install_level_all"
+  },
+  {
+    "index" : "40A",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_ad_install_level_operation_power"
+  },
+  {
+    "index" : "40B",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_ad_install_level_operation_mode"
+  },
+  {
+    "index" : "40C",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_ad_install_level_fan_mode"
+  },
+  {
+    "index" : "40D",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_ad_install_level_fan_direction"
+  },
+  {
+    "index" : "40E",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_ad_install_level_temp_target"
+  },
+  {
+    "index" : "40F",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_ad_install_level_keep_individual_control"
+  },
+  {
+    "index" : "410",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_ad_install_level_operation_mode_only"
+  },
+  {
+    "index" : "411",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_AD_INSTALL_LEVEL_COOL_MODE_UPPER"
+  },
+  {
+    "index" : "412",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_AD_INSTALL_LEVEL_COOL_MODE_LOWER"
+  },
+  {
+    "index" : "413",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_AD_INSTALL_LEVEL_HEAT_MODE_UPPER"
+  },
+  {
+    "index" : "414",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_AD_INSTALL_LEVEL_HEAT_MODE_LOWER"
+  },
+  {
+    "index" : "415",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_ad_install_level_contact_control"
+  },
+  {
+    "index" : "416",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_ad_install_level_key_operation_input"
+  },
+  {
+    "index" : "448",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_AD_MCU_PORT_SETUP"
+  },
+  {
+    "index" : "600",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_ad_option_basic"
+  },
+  {
+    "index" : "601",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_ad_option_install"
+  },
+  {
+    "index" : "602",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_ad_option_install_2"
+  },
+  {
+    "index" : "603",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_ad_option_cycle"
+  },
+  {
+    "index" : "605",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_ad_info_equip_position"
+  },
+  {
+    "index" : "607",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_ad_id_serial_number"
+  },
+  {
+    "index" : "608",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_ad_dbcode_micom_main"
+  },
+  {
+    "index" : "60C",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_ad_dbcode_eeprom"
+  },
+  {
+    "index" : "61A",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_AD_PRODUCT_MODEL_NAME"
+  },
+  {
+    "index" : "61C",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_AD_PRODUCT_MAC_ADDRESS"
+  },
+  {
+    "index" : "61F",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_AD_ID_MODEL_NAME"
+  },
+  {
+    "index" : "200F",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Control Layer",
+            "value" : "00"
+          },
+          {
+            "title" : "Set Layer",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_NM_network_positinon_layer"
+  },
+  {
+    "index" : "2010",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_NM_network_tracking_state"
+  },
+  {
+    "index" : "4000",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          },
+          {
+            "title" : "On",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_in_operation_power"
+  },
+  {
+    "index" : "4001",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Auto",
+            "value" : "00"
+          },
+          {
+            "title" : "Cool",
+            "value" : "01"
+          },
+          {
+            "title" : "Dry",
+            "value" : "02"
+          },
+          {
+            "title" : "Fan",
+            "value" : "03"
+          },
+          {
+            "title" : "Heat",
+            "value" : "04"
+          },
+          {
+            "title" : "Cool Storage",
+            "value" : "15"
+          },
+          {
+            "title" : "Hot Water",
+            "value" : "18"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_in_operation_mode"
+  },
+  {
+    "index" : "4002",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Unknown",
+            "value" : "00"
+          },
+          {
+            "title" : "Cool",
+            "value" : "01"
+          },
+          {
+            "title" : "Dry",
+            "value" : "02"
+          },
+          {
+            "title" : "Fan",
+            "value" : "03"
+          },
+          {
+            "title" : "Heat",
+            "value" : "04"
+          },
+          {
+            "title" : "Auto Cool",
+            "value" : "0B"
+          },
+          {
+            "title" : "Auto Dry",
+            "value" : "0C"
+          },
+          {
+            "title" : "Auto Fan",
+            "value" : "0D"
+          },
+          {
+            "title" : "Auto Heat",
+            "value" : "0E"
+          },
+          {
+            "title" : "Cool Storage",
+            "value" : "15"
+          },
+          {
+            "title" : "Hot Water",
+            "value" : "18"
+          },
+          {
+            "title" : "NullMode",
+            "value" : "FF"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_in_operation_mode_real"
+  },
+  {
+    "index" : "4003",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_OPERATION_VENT_POWER"
+  },
+  {
+    "index" : "4004",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Normal",
+            "value" : "00"
+          },
+          {
+            "title" : "HeatEx",
+            "value" : "01"
+          },
+          {
+            "title" : "Bypass",
+            "value" : "02"
+          },
+          {
+            "title" : "Normal+Purify",
+            "value" : "03"
+          },
+          {
+            "title" : "HeatEx+Purify",
+            "value" : "04"
+          },
+          {
+            "title" : "Purify",
+            "value" : "05"
+          },
+          {
+            "title" : "Sleep",
+            "value" : "06"
+          },
+          {
+            "title" : "Bypass+Purify",
+            "value" : "07"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_OPERATION_VENT_MODE"
+  },
+  {
+    "index" : "4007",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Low",
+            "value" : "01"
+          },
+          {
+            "title" : "Mid",
+            "value" : "02"
+          },
+          {
+            "title" : "High",
+            "value" : "03"
+          },
+          {
+            "title" : "Turbo",
+            "value" : "04"
+          },
+          {
+            "title" : "AutoLow",
+            "value" : "0A"
+          },
+          {
+            "title" : "AutoMid",
+            "value" : "0B"
+          },
+          {
+            "title" : "AutoHigh",
+            "value" : "0C"
+          },
+          {
+            "title" : "UL",
+            "value" : "0D"
+          },
+          {
+            "title" : "LL",
+            "value" : "0E"
+          },
+          {
+            "title" : "HH",
+            "value" : "0F"
+          },
+          {
+            "title" : "Speed",
+            "value" : "10"
+          },
+          {
+            "title" : "NaturalLow",
+            "value" : "11"
+          },
+          {
+            "title" : "NaturalMid",
+            "value" : "12"
+          },
+          {
+            "title" : "NaturalHigh",
+            "value" : "13"
+          },
+          {
+            "title" : "Off",
+            "value" : "FE"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_in_fan_mode_real"
+  },
+  {
+    "index" : "4008",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Auto",
+            "value" : "00"
+          },
+          {
+            "title" : "Low",
+            "value" : "01"
+          },
+          {
+            "title" : "Mid",
+            "value" : "02"
+          },
+          {
+            "title" : "High",
+            "value" : "03"
+          },
+          {
+            "title" : "Turbo",
+            "value" : "04"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FAN_VENT_MODE"
+  },
+  {
+    "index" : "4011",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_LOUVER_HL_SWING"
+  },
+  {
+    "index" : "4012",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Sing Off",
+            "value" : "00"
+          },
+          {
+            "title" : "LOUVER 1",
+            "value" : "01"
+          },
+          {
+            "title" : "LOUVER 2",
+            "value" : "02"
+          },
+          {
+            "title" : "LOUVER 1,2",
+            "value" : "03"
+          },
+          {
+            "title" : "LOUVER 3",
+            "value" : "04"
+          },
+          {
+            "title" : "LOUVER 1,3",
+            "value" : "05"
+          },
+          {
+            "title" : "LOUVER 2,3",
+            "value" : "06"
+          },
+          {
+            "title" : "LOUVER 1,2,3",
+            "value" : "07"
+          },
+          {
+            "title" : "LOUVER 4",
+            "value" : "08"
+          },
+          {
+            "title" : "LOUVER 1,4",
+            "value" : "09"
+          },
+          {
+            "title" : "LOUVER 2,4",
+            "value" : "0A"
+          },
+          {
+            "title" : "LOUVER 1,2,4",
+            "value" : "0B"
+          },
+          {
+            "title" : "LOUVER 3,4",
+            "value" : "0C"
+          },
+          {
+            "title" : "LOUVER 1,3,4",
+            "value" : "0D"
+          },
+          {
+            "title" : "LOUVER 2,3,4",
+            "value" : "0E"
+          },
+          {
+            "title" : "Swing On",
+            "value" : "0F"
+          },
+          {
+            "title" : "H\/H\/H",
+            "value" : "40"
+          },
+          {
+            "title" : "M\/H\/H",
+            "value" : "41"
+          },
+          {
+            "title" : "V\/H\/H",
+            "value" : "42"
+          },
+          {
+            "title" : "H\/M\/H",
+            "value" : "44"
+          },
+          {
+            "title" : "M\/M\/H",
+            "value" : "45"
+          },
+          {
+            "title" : "V\/M\/H",
+            "value" : "46"
+          },
+          {
+            "title" : "H\/V\/H",
+            "value" : "48"
+          },
+          {
+            "title" : "M\/V\/H",
+            "value" : "49"
+          },
+          {
+            "title" : "V\/V\/H",
+            "value" : "4A"
+          },
+          {
+            "title" : "H\/H\/M",
+            "value" : "50"
+          },
+          {
+            "title" : "M\/H\/M",
+            "value" : "51"
+          },
+          {
+            "title" : "V\/H\/M",
+            "value" : "52"
+          },
+          {
+            "title" : "H\/M\/M",
+            "value" : "54"
+          },
+          {
+            "title" : "M\/M\/M",
+            "value" : "55"
+          },
+          {
+            "title" : "V\/M\/M",
+            "value" : "56"
+          },
+          {
+            "title" : "H\/V\/M",
+            "value" : "58"
+          },
+          {
+            "title" : "M\/V\/M",
+            "value" : "59"
+          },
+          {
+            "title" : "V\/V\/M",
+            "value" : "5A"
+          },
+          {
+            "title" : "H\/H\/V",
+            "value" : "60"
+          },
+          {
+            "title" : "M\/H\/V",
+            "value" : "61"
+          },
+          {
+            "title" : "V\/H\/V",
+            "value" : "62"
+          },
+          {
+            "title" : "H\/M\/V",
+            "value" : "64"
+          },
+          {
+            "title" : "M\/M\/V",
+            "value" : "65"
+          },
+          {
+            "title" : "V\/M\/V",
+            "value" : "66"
+          },
+          {
+            "title" : "H\/V\/V",
+            "value" : "68"
+          },
+          {
+            "title" : "M\/V\/V",
+            "value" : "69"
+          },
+          {
+            "title" : "V\/V\/V",
+            "value" : "6A"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_in_louver_hl_part_swing"
+  },
+  {
+    "index" : "4028",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_STATE_THERMO"
+  },
+  {
+    "index" : "402E",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_in_state_defrost_mode"
+  },
+  {
+    "index" : "402F",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_MTFC"
+  },
+  {
+    "index" : "4038",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_STATE_HUMIDITY_PERCENT"
+  },
+  {
+    "index" : "4046",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_SILENCE"
+  },
+  {
+    "index" : "4060",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "OFF",
+            "value" : "00"
+          },
+          {
+            "title" : "ON",
+            "value" : "09"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_ALTERNATIVE_MODE"
+  },
+  {
+    "index" : "4065",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_WATER_HEATER_POWER"
+  },
+  {
+    "index" : "4066",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Eco",
+            "value" : "00"
+          },
+          {
+            "title" : "Standard",
+            "value" : "01"
+          },
+          {
+            "title" : "Power",
+            "value" : "02"
+          },
+          {
+            "title" : "Force",
+            "value" : "03"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_WATER_HEATER_MODE"
+  },
+  {
+    "index" : "4067",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Room",
+            "value" : "00"
+          },
+          {
+            "title" : "Tank",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_3WAY_VALVE"
+  },
+  {
+    "index" : "4068",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_SOLAR_PUMP"
+  },
+  {
+    "index" : "4069",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "Cool",
+            "value" : "01"
+          },
+          {
+            "title" : "Heat",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_THERMOSTAT1"
+  },
+  {
+    "index" : "406A",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "Cool",
+            "value" : "01"
+          },
+          {
+            "title" : "Heat",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_THERMOSTAT2"
+  },
+  {
+    "index" : "406C",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "OFF",
+            "value" : "00"
+          },
+          {
+            "title" : "STEP 1",
+            "value" : "01"
+          },
+          {
+            "title" : "STEP 2",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_BACKUP_HEATER"
+  },
+  {
+    "index" : "406D",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_OUTING_MODE"
+  },
+  {
+    "index" : "406E",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_QUIET_MODE"
+  },
+  {
+    "index" : "406F",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Room",
+            "value" : "00"
+          },
+          {
+            "title" : "Water Out",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_REFERENCE_EHS_TEMP"
+  },
+  {
+    "index" : "4070",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_DISCHAGE_TEMP_CONTROL"
+  },
+  {
+    "index" : "4076",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Idiom_IndoorUnit",
+            "value" : "00"
+          },
+          {
+            "title" : "Idiom_WiredRemocon",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_ROOM_TEMP_SENSOR"
+  },
+  {
+    "index" : "407E",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_LOUVER_LR_SWING"
+  },
+  {
+    "index" : "4087",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_BOOSTER_HEATER"
+  },
+  {
+    "index" : "4089",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_STATE_WATER_PUMP"
+  },
+  {
+    "index" : "408A",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_2WAY_VALVE"
+  },
+  {
+    "index" : "4093",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "1:Floor",
+            "value" : "01"
+          },
+          {
+            "title" : "2:FCU",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_2041"
+  },
+  {
+    "index" : "4094",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "1:Floor",
+            "value" : "01"
+          },
+          {
+            "title" : "2:FCU",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_2081"
+  },
+  {
+    "index" : "4095",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          },
+          {
+            "title" : "2",
+            "value" : "02"
+          },
+          {
+            "title" : "3",
+            "value" : "03"
+          },
+          {
+            "title" : "4",
+            "value" : "04"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_2091"
+  },
+  {
+    "index" : "4096",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          },
+          {
+            "title" : "2",
+            "value" : "02"
+          },
+          {
+            "title" : "3",
+            "value" : "03"
+          },
+          {
+            "title" : "4",
+            "value" : "04"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_2092"
+  },
+  {
+    "index" : "4097",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          },
+          {
+            "title" : "2",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_3011"
+  },
+  {
+    "index" : "4098",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "Yes",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_3031"
+  },
+  {
+    "index" : "4099",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "Yes",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_3041"
+  },
+  {
+    "index" : "409A",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Sunday",
+            "value" : "00"
+          },
+          {
+            "title" : "Monday",
+            "value" : "01"
+          },
+          {
+            "title" : "Tuesday",
+            "value" : "02"
+          },
+          {
+            "title" : "Wednesday",
+            "value" : "03"
+          },
+          {
+            "title" : "Thursday",
+            "value" : "04"
+          },
+          {
+            "title" : "Friday",
+            "value" : "05"
+          },
+          {
+            "title" : "Saturday",
+            "value" : "06"
+          },
+          {
+            "title" : "Everyday",
+            "value" : "07"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_3042"
+  },
+  {
+    "index" : "409B",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "Yes",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_3051"
+  },
+  {
+    "index" : "409C",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          },
+          {
+            "title" : "2",
+            "value" : "02"
+          },
+          {
+            "title" : "3",
+            "value" : "03"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_3061"
+  },
+  {
+    "index" : "409D",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Room",
+            "value" : "00"
+          },
+          {
+            "title" : "Tank",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_3071"
+  },
+  {
+    "index" : "409E",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "DHW",
+            "value" : "00"
+          },
+          {
+            "title" : "Heating",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_4011"
+  },
+  {
+    "index" : "409F",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "0",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          },
+          {
+            "title" : "2",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_4021"
+  },
+  {
+    "index" : "40A0",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "BUH\/BSH Both",
+            "value" : "00"
+          },
+          {
+            "title" : "BUH",
+            "value" : "01"
+          },
+          {
+            "title" : "BSH",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_4022"
+  },
+  {
+    "index" : "40A1",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "Yes",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_4023"
+  },
+  {
+    "index" : "40A2",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "Yes",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_4031"
+  },
+  {
+    "index" : "40A3",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "Yes",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_4032"
+  },
+  {
+    "index" : "40A4",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "Yes",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_5041"
+  },
+  {
+    "index" : "40A5",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "All",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          },
+          {
+            "title" : "2",
+            "value" : "02"
+          },
+          {
+            "title" : "3",
+            "value" : "03"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_5042"
+  },
+  {
+    "index" : "40A6",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Low",
+            "value" : "00"
+          },
+          {
+            "title" : "High",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_5043"
+  },
+  {
+    "index" : "40A7",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "Yes",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_5051"
+  },
+  {
+    "index" : "40B4",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_5061"
+  },
+  {
+    "index" : "40BB",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "OFF",
+            "value" : "00"
+          },
+          {
+            "title" : "Complete",
+            "value" : "01"
+          },
+          {
+            "title" : "Running",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_STATE_AUTO_STATIC_PRESSURE_RUNNING"
+  },
+  {
+    "index" : "40BC",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "UNOCCUPIED",
+            "value" : "00"
+          },
+          {
+            "title" : "OCCUPIED",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_STATE_KEY_TAG"
+  },
+  {
+    "index" : "40BD",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Disable",
+            "value" : "00"
+          },
+          {
+            "title" : "Enable",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_EMPTY_ROOM_CONTROL_USED"
+  },
+  {
+    "index" : "40C0",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          },
+          {
+            "title" : "2",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_4041"
+  },
+  {
+    "index" : "40C1",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_4044"
+  },
+  {
+    "index" : "40C2",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_4051"
+  },
+  {
+    "index" : "40C3",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_4053"
+  },
+  {
+    "index" : "40C4",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_WATERPUMP_PWM_VALUE"
+  },
+  {
+    "index" : "40C5",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_THERMOSTAT_WATER_HEATER"
+  },
+  {
+    "index" : "40D5",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Disable",
+            "value" : "00"
+          },
+          {
+            "title" : "Enable",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_ENTER_ROOM_CONTROL_USED"
+  },
+  {
+    "index" : "40D6",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_ERROR_HISTORY_CLEAR_FOR_HASS"
+  },
+  {
+    "index" : "40E7",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Outdoor",
+            "value" : "00"
+          },
+          {
+            "title" : "Room",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_CHILLER_WATERLAW_SENSOR"
+  },
+  {
+    "index" : "40F7",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_CHILLER_WATERLAW_ON_OFF"
+  },
+  {
+    "index" : "40FB",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "None",
+            "value" : "00"
+          },
+          {
+            "title" : "Level1",
+            "value" : "01"
+          },
+          {
+            "title" : "Level2",
+            "value" : "02"
+          },
+          {
+            "title" : "Level3",
+            "value" : "03"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_CHILLLER_SETTING_SILENT_LEVEL"
+  },
+  {
+    "index" : "40FC",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "100%",
+            "value" : "00"
+          },
+          {
+            "title" : "95%",
+            "value" : "01"
+          },
+          {
+            "title" : "90%",
+            "value" : "02"
+          },
+          {
+            "title" : "85%",
+            "value" : "03"
+          },
+          {
+            "title" : "80%",
+            "value" : "04"
+          },
+          {
+            "title" : "75%",
+            "value" : "05"
+          },
+          {
+            "title" : "70%",
+            "value" : "06"
+          },
+          {
+            "title" : "65%",
+            "value" : "07"
+          },
+          {
+            "title" : "60%",
+            "value" : "08"
+          },
+          {
+            "title" : "55%",
+            "value" : "09"
+          },
+          {
+            "title" : "50%",
+            "value" : "0A"
+          },
+          {
+            "title" : "Not Apply",
+            "value" : "0B"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_CHILLER_SETTING_DEMAND_LEVEL"
+  },
+  {
+    "index" : "4101",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_CHILLER_EXT_WATER_OUT_INPUT"
+  },
+  {
+    "index" : "4102",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_STATE_FLOW_CHECK"
+  },
+  {
+    "index" : "4103",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_WATER_VALVE_1_ON_OFF"
+  },
+  {
+    "index" : "4104",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_WATER_VALVE_2_ON_OFF"
+  },
+  {
+    "index" : "4105",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_ENTHALPY_CONTROL_STATE"
+  },
+  {
+    "index" : "4107",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "A2A",
+            "value" : "00"
+          },
+          {
+            "title" : "DHW",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_5033"
+  },
+  {
+    "index" : "4108",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "A2A",
+            "value" : "00"
+          },
+          {
+            "title" : "A2W",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_TDM_INDOOR_TYPE"
+  },
+  {
+    "index" : "410D",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FREE_COOLING_STATE"
+  },
+  {
+    "index" : "4113",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Room",
+            "value" : "00"
+          },
+          {
+            "title" : "Tank",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_3WAY_VALVE_2"
+  },
+  {
+    "index" : "4119",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_OPERATION_POWER_ZONE1"
+  },
+  {
+    "index" : "411A",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "0",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_4061"
+  },
+  {
+    "index" : "411B",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "0",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_5081"
+  },
+  {
+    "index" : "411C",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "0",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_5091"
+  },
+  {
+    "index" : "411D",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "0",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_5094"
+  },
+  {
+    "index" : "411E",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_OPERATION_POWER_ZONE2"
+  },
+  {
+    "index" : "4123",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Disable",
+            "value" : "00"
+          },
+          {
+            "title" : "Enable",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_PV_CONTACT_STATE"
+  },
+  {
+    "index" : "4124",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_SG_READY_MODE_STATE"
+  },
+  {
+    "index" : "4125",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_LOAD_SAVE"
+  },
+  {
+    "index" : "4127",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "1",
+            "value" : "01"
+          },
+          {
+            "title" : "2",
+            "value" : "02"
+          },
+          {
+            "title" : "3",
+            "value" : "03"
+          },
+          {
+            "title" : "4",
+            "value" : "04"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_2093"
+  },
+  {
+    "index" : "4128",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "0",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_5022"
+  },
+  {
+    "index" : "412A",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "No",
+            "value" : "00"
+          },
+          {
+            "title" : "1",
+            "value" : "01"
+          },
+          {
+            "title" : "2",
+            "value" : "02"
+          },
+          {
+            "title" : "3",
+            "value" : "03"
+          },
+          {
+            "title" : "4",
+            "value" : "04"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_2094"
+  },
+  {
+    "index" : "412D",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_FSV_LOAD_SAVE"
+  },
+  {
+    "index" : "4147",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_GAS_LEVEL"
+  },
+  {
+    "index" : "4149",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Off",
+            "value" : "00"
+          },
+          {
+            "title" : "On",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_IN_DIFFUSER_OPERATION_POWER"
+  },
+  {
+    "index" : "4201",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_in_temp_target_f"
+  },
+  {
+    "index" : "4203",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_in_temp_room_f"
+  },
+  {
+    "index" : "4205",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_in_temp_eva_in_f"
+  },
+  {
+    "index" : "4206",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_in_temp_eva_out_f"
+  },
+  {
+    "index" : "4207",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_ELECTRIC_HEATER_F"
+  },
+  {
+    "index" : "420B",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_in_temp_discharge"
+  },
+  {
+    "index" : "4211",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 8.6
+      }
+    },
+    "protocolId" : "VAR_in_capacity_request"
+  },
+  {
+    "index" : "4212",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 8.6
+      }
+    },
+    "protocolId" : "VAR_in_capacity_absolute"
+  },
+  {
+    "index" : "4217",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_in_eev_value_real_1"
+  },
+  {
+    "index" : "4218",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_in_eev_value_real_2"
+  },
+  {
+    "index" : "421B",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_SENSOR_CO2_PPM"
+  },
+  {
+    "index" : "422A",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_DISCHARGE_COOL_TARGET_F"
+  },
+  {
+    "index" : "422B",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_DISCHARGE_HEAT_TARGET_F"
+  },
+  {
+    "index" : "4235",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_HEATER_TARGET_F"
+  },
+  {
+    "index" : "4236",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_IN_F"
+  },
+  {
+    "index" : "4237",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_TANK_F"
+  },
+  {
+    "index" : "4238",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_OUT_F"
+  },
+  {
+    "index" : "4239",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_OUT2_F"
+  },
+  {
+    "index" : "4247",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_OUTLET_TARGET_F"
+  },
+  {
+    "index" : "4248",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_LAW_TARGET_F"
+  },
+  {
+    "index" : "424A",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_1011"
+  },
+  {
+    "index" : "424B",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_1012"
+  },
+  {
+    "index" : "424C",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_1021"
+  },
+  {
+    "index" : "424D",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_1022"
+  },
+  {
+    "index" : "424E",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_1031"
+  },
+  {
+    "index" : "424F",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_1032"
+  },
+  {
+    "index" : "4250",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_1041"
+  },
+  {
+    "index" : "4251",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_1042"
+  },
+  {
+    "index" : "4252",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_1051"
+  },
+  {
+    "index" : "4253",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_1052"
+  },
+  {
+    "index" : "4254",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2011"
+  },
+  {
+    "index" : "4255",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2012"
+  },
+  {
+    "index" : "4256",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2021"
+  },
+  {
+    "index" : "4257",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2022"
+  },
+  {
+    "index" : "4258",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2031"
+  },
+  {
+    "index" : "4259",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2032"
+  },
+  {
+    "index" : "425A",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2051"
+  },
+  {
+    "index" : "425B",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2052"
+  },
+  {
+    "index" : "425C",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2061"
+  },
+  {
+    "index" : "425D",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2062"
+  },
+  {
+    "index" : "425E",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2071"
+  },
+  {
+    "index" : "425F",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_2072"
+  },
+  {
+    "index" : "4260",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3021"
+  },
+  {
+    "index" : "4261",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3022"
+  },
+  {
+    "index" : "4262",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3023"
+  },
+  {
+    "index" : "4263",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3024"
+  },
+  {
+    "index" : "4264",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3025"
+  },
+  {
+    "index" : "4265",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3026"
+  },
+  {
+    "index" : "4266",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3032"
+  },
+  {
+    "index" : "4267",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3033"
+  },
+  {
+    "index" : "4269",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3043"
+  },
+  {
+    "index" : "426A",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3044"
+  },
+  {
+    "index" : "426B",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3045"
+  },
+  {
+    "index" : "426C",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 0.1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3052"
+  },
+  {
+    "index" : "426D",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_4012"
+  },
+  {
+    "index" : "426E",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_4013"
+  },
+  {
+    "index" : "4270",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_4024"
+  },
+  {
+    "index" : "4271",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_4025"
+  },
+  {
+    "index" : "4272",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_4033"
+  },
+  {
+    "index" : "4273",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5011"
+  },
+  {
+    "index" : "4274",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5012"
+  },
+  {
+    "index" : "4275",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5013"
+  },
+  {
+    "index" : "4276",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5014"
+  },
+  {
+    "index" : "4277",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5015"
+  },
+  {
+    "index" : "4278",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5016"
+  },
+  {
+    "index" : "4279",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5017"
+  },
+  {
+    "index" : "427A",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5018"
+  },
+  {
+    "index" : "427B",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5019"
+  },
+  {
+    "index" : "427C",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5021"
+  },
+  {
+    "index" : "427D",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5031"
+  },
+  {
+    "index" : "427E",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5032"
+  },
+  {
+    "index" : "427F",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_LAW_F"
+  },
+  {
+    "index" : "4286",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_4042"
+  },
+  {
+    "index" : "4287",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_4043"
+  },
+  {
+    "index" : "4288",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_4045"
+  },
+  {
+    "index" : "4289",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 0.1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_4046"
+  },
+  {
+    "index" : "428A",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_4052"
+  },
+  {
+    "index" : "428C",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_MIXING_VALVE_F"
+  },
+  {
+    "index" : "4297",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_AHU_PANEL_SA_TEMP"
+  },
+  {
+    "index" : "4298",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_AHU_PANEL_SA_HUMIDITY"
+  },
+  {
+    "index" : "429F",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FAN_CURRENT_RPM_SUCTION1"
+  },
+  {
+    "index" : "42A1",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FAN_CURRENT_RPM_SUCTION2"
+  },
+  {
+    "index" : "42A3",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FAN_CURRENT_RPM_SUCTION3"
+  },
+  {
+    "index" : "42A5",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_AIR_COOL1_F"
+  },
+  {
+    "index" : "42A6",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_AIR_COOL2_F"
+  },
+  {
+    "index" : "42A7",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_ROOM_COOL1_F"
+  },
+  {
+    "index" : "42A8",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_ROOM_COOL2_F"
+  },
+  {
+    "index" : "42A9",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_TARGET_COOL1_F"
+  },
+  {
+    "index" : "42AA",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_TARGET_COOL2_F"
+  },
+  {
+    "index" : "42AB",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_AIR_HEAT1_F"
+  },
+  {
+    "index" : "42AC",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_AIR_HEAT2_F"
+  },
+  {
+    "index" : "42AD",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_ROOM_HEAT1_F"
+  },
+  {
+    "index" : "42AE",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_ROOM_HEAT2_F"
+  },
+  {
+    "index" : "42AF",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_TARGET_HEAT1_F"
+  },
+  {
+    "index" : "42B0",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_PANEL_TARGET_HEAT2_F"
+  },
+  {
+    "index" : "42B1",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_MCC_GROUP_MODULE_ADDRESS"
+  },
+  {
+    "index" : "42B2",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_MCC_GROUP_MAIN"
+  },
+  {
+    "index" : "42B3",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_MCC_MODULE_MAIN"
+  },
+  {
+    "index" : "42C2",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_EVA2_IN_F"
+  },
+  {
+    "index" : "42C3",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_EVA2_OUT_F"
+  },
+  {
+    "index" : "42C4",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 100
+      }
+    },
+    "protocolId" : "VAR_IN_CHILLER_PHE_IN_P"
+  },
+  {
+    "index" : "42C5",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 100
+      }
+    },
+    "protocolId" : "VAR_IN_CHILLER_PHE_OUT_P"
+  },
+  {
+    "index" : "42C9",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_CHILLER_EXTERNAL_TEMPERATURE"
+  },
+  {
+    "index" : "42CA",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_MODULATING_VALVE_1"
+  },
+  {
+    "index" : "42CB",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_MODULATING_VALVE_2"
+  },
+  {
+    "index" : "42CC",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_MODULATING_FAN"
+  },
+  {
+    "index" : "42CD",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_IN2_F"
+  },
+  {
+    "index" : "42CE",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3046"
+  },
+  {
+    "index" : "42CF",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_ENTHALPY_SENSOR_OUTPUT"
+  },
+  {
+    "index" : "42D0",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_EXT_VARIABLE_DAMPER_OUTPUT"
+  },
+  {
+    "index" : "42D1",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_DUST_SENSOR_PM10_0_VALUE"
+  },
+  {
+    "index" : "42D2",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_DUST_SENSOR_PM2_5_VALUE"
+  },
+  {
+    "index" : "42D3",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_DUST_SENSOR_PM1_0_VALUE"
+  },
+  {
+    "index" : "42D4",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_ZONE2_F"
+  },
+  {
+    "index" : "42D6",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_TARGET_ZONE2_F"
+  },
+  {
+    "index" : "42D7",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_OUTLET_TARGET_ZONE2_F"
+  },
+  {
+    "index" : "42D8",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_OUTLET_ZONE1_F"
+  },
+  {
+    "index" : "42D9",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_TEMP_WATER_OUTLET_ZONE2_F"
+  },
+  {
+    "index" : "42DB",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5082"
+  },
+  {
+    "index" : "42DC",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5083"
+  },
+  {
+    "index" : "42DD",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5092"
+  },
+  {
+    "index" : "42DE",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5093"
+  },
+  {
+    "index" : "42E8",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FLOW_SENSOR_VOLTAGE"
+  },
+  {
+    "index" : "42E9",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FLOW_SENSOR_CALC"
+  },
+  {
+    "index" : "42ED",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3081"
+  },
+  {
+    "index" : "42EE",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3082"
+  },
+  {
+    "index" : "42EF",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_3083"
+  },
+  {
+    "index" : "42F0",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_IN_FSV_5023"
+  },
+  {
+    "index" : "4302",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 8.6
+      }
+    },
+    "protocolId" : "VAR_IN_CAPACITY_VENTILATION_REQUEST"
+  },
+  {
+    "index" : "440A",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_In_Device_staus_Heatpump_Boiler"
+  },
+  {
+    "index" : "4415",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_IN_AUTO_STATIC_PRESSURE"
+  },
+  {
+    "index" : "4418",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_IN_EMPTY_ROOM_CONTROL_DATA"
+  },
+  {
+    "index" : "441B",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_IN_ENTER_ROOM_CONTROL_DATA"
+  },
+  {
+    "index" : "441F",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_IN_ETO_COOL_CONTROL_DATA"
+  },
+  {
+    "index" : "4420",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_IN_ETO_HEAT_CONTROL_DATA"
+  },
+  {
+    "index" : "4604",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_IN_INSTALL_INDOOR_SETUP_INFO"
+  },
+  {
+    "index" : "461E",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_IN_ERROR_HISTORY_FOR_HASS"
+  },
+  {
+    "index" : "8000",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "난방 시운전",
+            "value" : "02"
+          },
+          {
+            "title" : "Pump Out",
+            "value" : "03"
+          },
+          {
+            "title" : "냉방 시운전",
+            "value" : "0D"
+          },
+          {
+            "title" : "Pump Down",
+            "value" : "0E"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_OPERATION_SERVICE_OP"
+  },
+  {
+    "index" : "8001",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "OP_STOP",
+            "value" : "00"
+          },
+          {
+            "title" : "OP_SAFETY",
+            "value" : "01"
+          },
+          {
+            "title" : "OP_NORMAL",
+            "value" : "02"
+          },
+          {
+            "title" : "OP_BALANCE",
+            "value" : "03"
+          },
+          {
+            "title" : "OP_RECOVERY",
+            "value" : "04"
+          },
+          {
+            "title" : "OP_DEICE",
+            "value" : "05"
+          },
+          {
+            "title" : "OP_COMPDOWN",
+            "value" : "06"
+          },
+          {
+            "title" : "OP_PROHIBIT",
+            "value" : "07"
+          },
+          {
+            "title" : "OP_LINEJIG",
+            "value" : "08"
+          },
+          {
+            "title" : "OP_PCBJIG",
+            "value" : "09"
+          },
+          {
+            "title" : "OP_TEST",
+            "value" : "0A"
+          },
+          {
+            "title" : "OP_CHARGE",
+            "value" : "0B"
+          },
+          {
+            "title" : "OP_PUMPDOWN",
+            "value" : "0C"
+          },
+          {
+            "title" : "OP_PUMPOUT",
+            "value" : "0D"
+          },
+          {
+            "title" : "OP_VACCUM",
+            "value" : "0E"
+          },
+          {
+            "title" : "OP_CALORYJIG",
+            "value" : "0F"
+          },
+          {
+            "title" : "OP_PUMPDOWNSTOP",
+            "value" : "10"
+          },
+          {
+            "title" : "OP_SUBSTOP",
+            "value" : "11"
+          },
+          {
+            "title" : "OP_CHECKPIPE",
+            "value" : "12"
+          },
+          {
+            "title" : "OP_CHECKREF",
+            "value" : "13"
+          },
+          {
+            "title" : "OP_FPTJIG",
+            "value" : "14"
+          },
+          {
+            "title" : "OP_NONSTOP_HEAT_COOL_CHANGE",
+            "value" : "15"
+          },
+          {
+            "title" : "OP_AUTO_INSPECT",
+            "value" : "16"
+          },
+          {
+            "title" : "OP_ELECTRIC_DISCHARGE",
+            "value" : "17"
+          },
+          {
+            "title" : "OP_SPLIT_DEICE",
+            "value" : "18"
+          },
+          {
+            "title" : "OP_INVETER_CHECK",
+            "value" : "19"
+          },
+          {
+            "title" : "OP_NONSTOP_DEICE",
+            "value" : "1A"
+          },
+          {
+            "title" : "OP_REM_TEST",
+            "value" : "1B"
+          },
+          {
+            "title" : "OP_RATING",
+            "value" : "1C"
+          },
+          {
+            "title" : "OP_PC_TEST",
+            "value" : "1D"
+          },
+          {
+            "title" : "OP_PUMPDOWN_THERMOOFF",
+            "value" : "1E"
+          },
+          {
+            "title" : "OP_3PHASE_TEST",
+            "value" : "1F"
+          },
+          {
+            "title" : "OP_SMARTINSTALL_TEST",
+            "value" : "20"
+          },
+          {
+            "title" : "OP_DEICE_PERFORMANCE_TEST",
+            "value" : "21"
+          },
+          {
+            "title" : "OP_INVERTER_FAN_PBA_CHECK",
+            "value" : "22"
+          },
+          {
+            "title" : "OP_AUTO_PIPE_PAIRING",
+            "value" : "23"
+          },
+          {
+            "title" : "OP_AUTO_CHARGE",
+            "value" : "24"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_operation_odu_mode"
+  },
+  {
+    "index" : "8003",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Undefined",
+            "value" : "00"
+          },
+          {
+            "title" : "Cool",
+            "value" : "01"
+          },
+          {
+            "title" : "Heat",
+            "value" : "02"
+          },
+          {
+            "title" : "CoolMain",
+            "value" : "03"
+          },
+          {
+            "title" : "HeatMain",
+            "value" : "04"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_operation_heatcool"
+  },
+  {
+    "index" : "8010",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_comp1"
+  },
+  {
+    "index" : "8011",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_comp2"
+  },
+  {
+    "index" : "8012",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_comp3"
+  },
+  {
+    "index" : "8013",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_cch1"
+  },
+  {
+    "index" : "8014",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_cch2"
+  },
+  {
+    "index" : "8017",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_hotgas"
+  },
+  {
+    "index" : "8018",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_hotgas2"
+  },
+  {
+    "index" : "8019",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_LOAD_LIQUID"
+  },
+  {
+    "index" : "801A",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_4way"
+  },
+  {
+    "index" : "801F",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_maincool"
+  },
+  {
+    "index" : "8020",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_outeev"
+  },
+  {
+    "index" : "8021",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_evi_bypass"
+  },
+  {
+    "index" : "8022",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_evi_sol1"
+  },
+  {
+    "index" : "8023",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_evi_sol2"
+  },
+  {
+    "index" : "8025",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_gascharge"
+  },
+  {
+    "index" : "8026",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_water"
+  },
+  {
+    "index" : "8027",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_pumpout"
+  },
+  {
+    "index" : "802A",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_LOAD_4WAY2"
+  },
+  {
+    "index" : "8034",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_liquidtube"
+  },
+  {
+    "index" : "8037",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_accreturn"
+  },
+  {
+    "index" : "803B",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_load_flow_switch"
+  },
+  {
+    "index" : "803C",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "제어 없음",
+            "value" : "00"
+          },
+          {
+            "title" : "기동 판단",
+            "value" : "01"
+          },
+          {
+            "title" : "안정 판단",
+            "value" : "02"
+          },
+          {
+            "title" : "안정 판단 10분 시간 종료",
+            "value" : "03"
+          },
+          {
+            "title" : "안정 판단 종료 대기",
+            "value" : "04"
+          },
+          {
+            "title" : "기능판단 실외기 1",
+            "value" : "05"
+          },
+          {
+            "title" : "기능판단 실외기 2",
+            "value" : "06"
+          },
+          {
+            "title" : "기능판단 실외기 3",
+            "value" : "07"
+          },
+          {
+            "title" : "기능판단 실외기 4",
+            "value" : "08"
+          },
+          {
+            "title" : "기능 판단 종료 대기(개별)",
+            "value" : "09"
+          },
+          {
+            "title" : "기능 판단 실외기 전체",
+            "value" : "0A"
+          },
+          {
+            "title" : "기능 판단 종료 대기(전체)",
+            "value" : "0B"
+          },
+          {
+            "title" : "실내기 판단",
+            "value" : "0C"
+          },
+          {
+            "title" : "자동 점검 종료",
+            "value" : "0D"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_operation_auto_inspect_step"
+  },
+  {
+    "index" : "8046",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Not Completed",
+            "value" : "00"
+          },
+          {
+            "title" : "Completed",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_op_test_op_complete"
+  },
+  {
+    "index" : "8049",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_cool_a"
+  },
+  {
+    "index" : "804A",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_heat_a"
+  },
+  {
+    "index" : "804B",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_cool_b"
+  },
+  {
+    "index" : "804C",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_heat_b"
+  },
+  {
+    "index" : "804D",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_cool_c"
+  },
+  {
+    "index" : "804E",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_heat_c"
+  },
+  {
+    "index" : "804F",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_cool_d"
+  },
+  {
+    "index" : "8050",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_heat_d"
+  },
+  {
+    "index" : "8051",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_cool_e"
+  },
+  {
+    "index" : "8052",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_heat_e"
+  },
+  {
+    "index" : "8053",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_cool_f"
+  },
+  {
+    "index" : "8054",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_heat_f"
+  },
+  {
+    "index" : "8055",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_load_liquid"
+  },
+  {
+    "index" : "8058",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_port0_indoor_addr"
+  },
+  {
+    "index" : "8059",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_port1_indoor_addr"
+  },
+  {
+    "index" : "805A",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_port2_indoor_addr"
+  },
+  {
+    "index" : "805B",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_port3_indoor_addr"
+  },
+  {
+    "index" : "805C",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_port4_indoor_addr"
+  },
+  {
+    "index" : "805D",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_out_mcu_port5_indoor_addr"
+  },
+  {
+    "index" : "8061",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "제상 1단계 [Defrost stage 1]",
+            "value" : "01"
+          },
+          {
+            "title" : "제상 2단계 [Defrost stage 2]",
+            "value" : "02"
+          },
+          {
+            "title" : "제상 3단계 [Defrost stage 3]",
+            "value" : "03"
+          },
+          {
+            "title" : "제상운전 종료 단계 [Defrost operation end stage]",
+            "value" : "07"
+          },
+          {
+            "title" : "제상운전 없음 [No defrost operation]",
+            "value" : "FF"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_DEICE_STEP_INDOOR"
+  },
+  {
+    "index" : "808E",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_OP_CHECK_REF_STEP"
+  },
+  {
+    "index" : "8092",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_INSTALL_ODU_COUNT"
+  },
+  {
+    "index" : "8099",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_CONTROL_FAN_NUM"
+  },
+  {
+    "index" : "809C",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "RefResult_NotInspect",
+            "value" : "00"
+          },
+          {
+            "title" : "정상완료",
+            "value" : "01"
+          },
+          {
+            "title" : "RefResult_NotJudgment",
+            "value" : "02"
+          },
+          {
+            "title" : "과냉도 확보불가",
+            "value" : "03"
+          },
+          {
+            "title" : "RefResult_Normal",
+            "value" : "04"
+          },
+          {
+            "title" : "RefResult_Insufficient",
+            "value" : "05"
+          },
+          {
+            "title" : "판단불가",
+            "value" : "06"
+          },
+          {
+            "title" : "온도범위 초과",
+            "value" : "07"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_CHECK_REF_RESULT"
+  },
+  {
+    "index" : "809E",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_LOAD_CBOX_COOLING_FAN"
+  },
+  {
+    "index" : "80A5",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_STATE_BACKUP_OPER"
+  },
+  {
+    "index" : "80A6",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_STATE_COMP_PROTECT_OPER"
+  },
+  {
+    "index" : "80AF",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_LOAD_BASEHEATER"
+  },
+  {
+    "index" : "80B4",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_STATE_ACCUM_VALVE_ONOFF"
+  },
+  {
+    "index" : "80B8",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_LOAD_OIL_BYPASS1"
+  },
+  {
+    "index" : "80B9",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_LOAD_OIL_BYPASS2"
+  },
+  {
+    "index" : "80BE",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Null",
+            "value" : "00"
+          },
+          {
+            "title" : "A2W",
+            "value" : "01"
+          },
+          {
+            "title" : "A2A",
+            "value" : "02"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_OP_A2_CURRENTMODE"
+  },
+  {
+    "index" : "80C1",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_LOAD_A2A_VALVE"
+  },
+  {
+    "index" : "80D7",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "false",
+            "value" : "00"
+          },
+          {
+            "title" : "true",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_LOAD_PHEHEATER"
+  },
+  {
+    "index" : "80D8",
+    "payloadTypeInfo" : {
+      "enumeration" : {
+        "cases" : [
+          {
+            "title" : "Default",
+            "value" : "00"
+          },
+          {
+            "title" : "70℃",
+            "value" : "01"
+          }
+        ]
+      }
+    },
+    "protocolId" : "ENUM_OUT_EHS_WATEROUT_TYPE"
+  },
+  {
+    "index" : "8202",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_install_Comp_Num"
+  },
+  {
+    "index" : "8204",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_airout"
+  },
+  {
+    "index" : "8206",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_highpress"
+  },
+  {
+    "index" : "8208",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_lowpress"
+  },
+  {
+    "index" : "820A",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_discharge1"
+  },
+  {
+    "index" : "820C",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_discharge2"
+  },
+  {
+    "index" : "820E",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_discharge3"
+  },
+  {
+    "index" : "8217",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_ct1"
+  },
+  {
+    "index" : "8218",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_condout"
+  },
+  {
+    "index" : "821A",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_suction"
+  },
+  {
+    "index" : "821C",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_doubletube"
+  },
+  {
+    "index" : "821E",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_outcd__sensor_eviin"
+  },
+  {
+    "index" : "8220",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_eviout"
+  },
+  {
+    "index" : "8223",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_control_target_discharge"
+  },
+  {
+    "index" : "8226",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_load_fanstep1"
+  },
+  {
+    "index" : "8229",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_load_outeev1"
+  },
+  {
+    "index" : "822A",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_load_outeev2"
+  },
+  {
+    "index" : "822B",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_OUT_LOAD_OUTEEV3"
+  },
+  {
+    "index" : "822C",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_OUT_LOAD_OUTEEV4"
+  },
+  {
+    "index" : "822D",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_OUT_LOAD_OUTEEV5"
+  },
+  {
+    "index" : "822E",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_load_evieev"
+  },
+  {
+    "index" : "8235",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_error_code"
+  },
+  {
+    "index" : "8236",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_control_order_cfreq_comp1"
+  },
+  {
+    "index" : "8237",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_control_target_cfreq_comp1"
+  },
+  {
+    "index" : "8238",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_control_cfreq_comp1"
+  },
+  {
+    "index" : "823B",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_sensor_dclink_voltage"
+  },
+  {
+    "index" : "823D",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_load_fanrpm1"
+  },
+  {
+    "index" : "823E",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_load_fanrpm2"
+  },
+  {
+    "index" : "824F",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_control_refrigerants_volume"
+  },
+  {
+    "index" : "8254",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_IPM1"
+  },
+  {
+    "index" : "8255",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_IPM2"
+  },
+  {
+    "index" : "825E",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_temp_water"
+  },
+  {
+    "index" : "825F",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_PIPEIN1"
+  },
+  {
+    "index" : "8260",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_PIPEIN2"
+  },
+  {
+    "index" : "8261",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_PIPEIN3"
+  },
+  {
+    "index" : "8262",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_PIPEIN4"
+  },
+  {
+    "index" : "8263",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_PIPEIN5"
+  },
+  {
+    "index" : "8264",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_PIPEOUT1"
+  },
+  {
+    "index" : "8265",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_PIPEOUT2"
+  },
+  {
+    "index" : "8266",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_PIPEOUT3"
+  },
+  {
+    "index" : "8267",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_PIPEOUT4"
+  },
+  {
+    "index" : "8268",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_PIPEOUT5"
+  },
+  {
+    "index" : "826B",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_mcu_sensor_subcooler_in"
+  },
+  {
+    "index" : "826C",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_mcu_sensor_subcooler_out"
+  },
+  {
+    "index" : "826D",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_mcu_subcooler_eev"
+  },
+  {
+    "index" : "826E",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_mcu_change_over_eev1"
+  },
+  {
+    "index" : "826F",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_mcu_change_over_eev2"
+  },
+  {
+    "index" : "8270",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_mcu_change_over_eev3"
+  },
+  {
+    "index" : "8271",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_mcu_change_over_eev4"
+  },
+  {
+    "index" : "8272",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_mcu_change_over_eev5"
+  },
+  {
+    "index" : "8273",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_mcu_change_over_eev6"
+  },
+  {
+    "index" : "8274",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_control_order_cfreq_comp2"
+  },
+  {
+    "index" : "8275",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_control_target_cfreq_comp2"
+  },
+  {
+    "index" : "8276",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_control_cfreq_comp2"
+  },
+  {
+    "index" : "8277",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_ct2"
+  },
+  {
+    "index" : "8278",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_OCT1"
+  },
+  {
+    "index" : "827A",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_control_dsh1"
+  },
+  {
+    "index" : "8280",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_top1"
+  },
+  {
+    "index" : "8281",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_top2"
+  },
+  {
+    "index" : "8287",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_install_capa"
+  },
+  {
+    "index" : "829A",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_suction2_1sec"
+  },
+  {
+    "index" : "829F",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_sat_temp_high_pressure"
+  },
+  {
+    "index" : "82A0",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_sat_temp_low_pressure"
+  },
+  {
+    "index" : "82A8",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_out_control_idu_total_abscapa"
+  },
+  {
+    "index" : "82AF",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_OUT_INSTALL_COND_SIZE"
+  },
+  {
+    "index" : "82B8",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_midpress"
+  },
+  {
+    "index" : "82BC",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_OUT_PROJECT_CODE"
+  },
+  {
+    "index" : "82BD",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_LOAD_FLUX_VARIABLE_VALVE"
+  },
+  {
+    "index" : "82BE",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_CONTROL_BOX"
+  },
+  {
+    "index" : "82BF",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_out_sensor_condout2"
+  },
+  {
+    "index" : "82C8",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_ACCUM_TEMP"
+  },
+  {
+    "index" : "82C9",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_ENGINE_WATER_TEMP"
+  },
+  {
+    "index" : "82CA",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_OUT_OIL_BYPASS_VALVE"
+  },
+  {
+    "index" : "82CB",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SUCTION_OVER_HEAT"
+  },
+  {
+    "index" : "82CC",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SUB_COND_OVER_HEAT"
+  },
+  {
+    "index" : "82CD",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_OVER_COOL"
+  },
+  {
+    "index" : "82CE",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_COND_OVER_COOL"
+  },
+  {
+    "index" : "82CF",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_ENGINE_RPM"
+  },
+  {
+    "index" : "82D0",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_APPEARANCE_RPM"
+  },
+  {
+    "index" : "82D2",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_OUT_SUB_COND_EEV_STEP"
+  },
+  {
+    "index" : "82DB",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_OUT_PHASE_CURRENT"
+  },
+  {
+    "index" : "82DE",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_EVAIN"
+  },
+  {
+    "index" : "82DF",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_TW1"
+  },
+  {
+    "index" : "82E0",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_TW2"
+  },
+  {
+    "index" : "82E3",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_PRODUCT_OPTION_CAPA"
+  },
+  {
+    "index" : "82E7",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_TOTAL_SUCTION"
+  },
+  {
+    "index" : "82E8",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_OUT_LOAD_MCU_HR_BYPASS_EEV"
+  },
+  {
+    "index" : "82E9",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_PFCM1"
+  },
+  {
+    "index" : "82F5",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_OUT_HIGH_OVERLOAD_DETECT"
+  },
+  {
+    "index" : "82F9",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 10
+      }
+    },
+    "protocolId" : "VAR_OUT_SENSOR_SUCTION3_1SEC"
+  },
+  {
+    "index" : "82FC",
+    "payloadTypeInfo" : {
+      "signedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "VAR_OUT_LOAD_EVI_SOL_EEV"
+  },
+  {
+    "index" : "8405",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_out_load_comp1_running_time"
+  },
+  {
+    "index" : "840B",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_OUT_AUTO_INSPECT_RESULT0"
+  },
+  {
+    "index" : "840C",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1
+      }
+    },
+    "protocolId" : "LVAR_OUT_AUTO_INSPECT_RESULT1"
+  },
+  {
+    "index" : "8413",
+    "payloadTypeInfo" : {
+      "unsignedVariable" : {
+        "divideBy" : 1000
+      }
+    },
+    "protocolId" : "LVAR_OUT_CONTROL_WATTMETER_1W_1MIN_SUM"
+  },
+  {
+    "index" : "8601",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_out_install_inverter_and_bootloader_info"
+  },
+  {
+    "index" : "860A",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_out_Base_Option"
+  },
+  {
+    "index" : "860D",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_OUT_INSTALL_MODEL_INFO"
+  },
+  {
+    "index" : "860F",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_OUT_INSTALL_OUTDOOR_SETUP_INFO"
+  },
+  {
+    "index" : "8613",
+    "payloadTypeInfo" : {
+      "structure" : {
+
+      }
+    },
+    "protocolId" : "STR_OUT_REF_CHECK_INFO"
+  }
+]

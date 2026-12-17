@@ -1,0 +1,46 @@
+=== MWE: AtomS3R OPI PSRAM + WiFi + BLE coex ===
+[chip] model=ESP32-S3 rev=2 flash=8192KB
+[heap] post-boot
+  internal SRAM total : 320000
+  internal SRAM free  : 290000
+  SPIRAM total        : 8388608
+  SPIRAM free         : 8388608
+  largest contig DRAM : 219196
+[wifi] starting STA...
+...
+[wifi] OK ip=192.168.x.y rssi=-40
+[heap] post-wifi
+  internal SRAM total : 320000
+  internal SRAM free  : 240000
+  SPIRAM total        : 8388608
+  SPIRAM free         : 8200000
+  largest contig DRAM : 196596
+[ble] NimBLEDevice::init... (mode A crashes here)
+[ble] NimBLEDevice::init returned
+[heap] post-ble-init
+  internal SRAM total : 320000
+  internal SRAM free  : 200000
+  SPIRAM total        : 8388608
+  SPIRAM free         : 8150000
+  largest contig DRAM : 175000
+[ble] starting scanner (passive, continuous)...
+[ble] scanner started
+[heap] post-ble-scan
+  internal SRAM total : 320000
+  internal SRAM free  : 180000
+  SPIRAM total        : 8388608
+  SPIRAM free         : 8100000
+  largest contig DRAM : 160000
+=== setup() complete — if you see this, you're not in mode A ===
+[2s] alive heap_free=180000 largest=160000 spiram_free=8100000
+[3s] alive heap_free=180000 largest=160000 spiram_free=8100000
+[4s] alive heap_free=180000 largest=160000 spiram_free=8100000
+[5s] alive heap_free=180000 largest=160000 spiram_free=8100000
+...
+
+Key markers of success:
+  - SPIRAM total reports 8388608 (8 MB) post-boot
+  - SPIRAM free decreases as WiFi + BLE initialise (allocations
+    landing in PSRAM), but stays well above zero
+  - "=== setup() complete ===" line is reached (Mode A never gets here)
+  - Loop runs indefinitely with heap_free stable

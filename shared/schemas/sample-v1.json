@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heatsync.io/schemas/sample-v1.json",
+  "title": "HeatSync telemetry sample, version 1",
+  "description": "A single time-series datapoint. Corresponds to one entry in the on-device telemetry PSRAM ring at either second, minute or hour resolution. Every archive line whose kind='sample' matches this shape.",
+  "type": "object",
+  "required": ["kind", "t", "m", "v"],
+  "properties": {
+    "kind": { "const": "sample" },
+    "t": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Sample timestamp — Unix seconds. Fits in the window_start..window_end range declared in the envelope."
+    },
+    "m": {
+      "type": "string",
+      "enum": [
+        "outdoor_temp", "room_temp", "target_temp",
+        "flow_actual", "flow_target", "water_inlet", "tank_temp",
+        "dhw_target", "water_law_target", "water_law_offset",
+        "flow_rate", "dt_water",
+        "power_w", "current_a", "energy_kwh_total", "energy_generated_kwh_total",
+        "thermal_w", "live_cop", "capacity_used_pct", "capacity_request_pct",
+        "indoor_power_w",
+        "comp_freq_hz", "comp_freq_target_hz", "fan_rpm",
+        "eva_in", "eva_out",
+        "eev_main", "eev_indoor",
+        "discharge_temp", "suction_temp", "high_sat_temp", "low_sat_temp",
+        "dome_temp",
+        "odu_mode", "heat_cool",
+        "chip_temp_c", "heap_free_bytes", "wifi_rssi_dbm", "bus_pps"
+      ],
+      "description": "Metric identifier. Stable across firmware versions — additions are OK, renames are a v2 archive-schema bump. Names align 1:1 with `telemetry::MetricId` in the firmware for cheap emitter mapping. Kept short (single-letter key, string enum) to minimise archive size on the wire."
+    },
+    "v": {
+      "type": ["number", "null"],
+      "description": "Value in the metric's canonical unit (see README for the unit per metric). NaN and unavailable-yet values serialise as null."
+    },
+    "r": {
+      "type": "string",
+      "enum": ["sec", "min", "hr"],
+      "description": "Ring resolution the sample came from. Sec = raw 1 Hz, min = 60 s average, hr = 3600 s average. Enables cloud to know whether to over-plot or subsample. Optional — defaults to 'sec' if absent.",
+      "default": "sec"
+    },
+    "a": {
+      "type": ["string", "null"],
+      "description": "NASA bus address the sample originated on (e.g. '20.00.00' for the outdoor unit, '10.00.00' for the indoor). Null when the sample is derived or system-wide. Cloud partitions by address for multi-unit installs.",
+      "pattern": "^[0-9a-f]{2}\\.[0-9a-f]{2}\\.[0-9a-f]{2}$"
+    }
+  },
+  "additionalProperties": false
+}

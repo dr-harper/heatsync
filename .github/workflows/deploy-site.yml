@@ -1,0 +1,116 @@
+name: Deploy docs site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      # Site sources
+      - 'site/**'
+      - 'docs/**'
+      # Firmware sources that drive the embedded demo + screenshots
+      # (so the docs stay accurate when the UI changes).
+      - 'src/web/**'
+      - 'config.h'
+      # Build scripts for demo/screenshots
+      - 'preview/**'
+      - 'scripts/build-demo.sh'
+      - 'scripts/screenshots.sh'
+      # Self
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  # When a newer push lands, cancel any running deploy for the same
+  # group rather than queueing. Previous false-setting let stuck
+  # deploys block everything (observed: actions/deploy-pages occasionally
+  # hangs past its own 10-min timeout). Trade-off: if two commits
+  # land back-to-back, only the second one actually deploys — fine for
+  # our use case where each commit's state is on `main` anyway.
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Belt-and-braces: if the build genuinely hangs (Astro / Pagefind /
+    # Chromium screenshot step), self-fail rather than blocking the
+    # next deploy attempt.
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          # Astro requires >=22.12. Pinned to 22 LTS.
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify Chrome is available
+        # ubuntu-latest ships google-chrome-stable pre-installed; the
+        # screenshots / smoke scripts already prefer it. Previously
+        # we apt-get'd chromium-browser, which started hanging
+        # ~14:07 on 2026-05-21 (apt or its mirror choked) and stalled
+        # several deploys. Dropping the install in favour of the
+        # pre-installed Chrome is faster and removes the failure mode.
+        run: |
+          if ! command -v google-chrome-stable >/dev/null 2>&1; then
+            echo "::error::google-chrome-stable not on runner; image changed?"; exit 1
+          fi
+          google-chrome-stable --version
+
+      - name: Verify demo coverage
+        # Fast-fail before any browser work: every GET-style fetch() in
+        # the web UI must have a synthetic-data stub in ui_demo.cpp,
+        # otherwise the /demo/ site renders broken cards. Adding a new
+        # feature without its demo data is the most common drift we
+        # hit; this gate catches it pre-build.
+        run: ./scripts/check-demo-coverage.py
+
+      - name: Build embeddable demo (from C++ source)
+        run: ./scripts/build-demo.sh
+
+      - name: Capture demo-mode screenshots
+        run: ./scripts/screenshots.sh
+
+      - name: Install site dependencies
+        working-directory: site
+        run: npm ci
+
+      - name: Build Astro site
+        working-directory: site
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          # actions/deploy-pages defaults to 10 min internal timeout
+          # but we've seen it hang past that. Lower to 8 min so the
+          # job-level timeout catches genuine stalls cleanly.
+          timeout: 480000

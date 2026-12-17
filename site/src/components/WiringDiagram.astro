@@ -1,0 +1,246 @@
+---
+// Interactive replacement for the ASCII-art wiring diagram on the
+// Hardware page. Two terminal blocks (heat-pump indoor PCB + Atomic
+// RS485 Base) with four pads each, connected by colour-coded lines
+// (signal pair F1↔A and F2↔B in cyan, power pair V1↔+12 and V2↔GND
+// in amber). Tap/hover any pad → tooltip with what it carries + its
+// role.
+//
+// Pure SVG + ~80 lines of vanilla JS. No island framework, no extra
+// build dependency. Tooltip uses Astro view-transition lifecycle so
+// re-wiring on every page-load is automatic.
+---
+
+<figure class="wiring-figure">
+ <div class="wiring-pad" id="wiringTooltipHost">
+  <svg class="wiring-svg" viewBox="0 0 600 280" role="img" aria-label="Heat-pump indoor unit wired to the Atomic RS485 Base. F1/F2 carry the NASA bus signal to A/B; V1/V2 carry 12 V power to +12/GND.">
+   <defs>
+    <linearGradient id="wireSig" x1="0" x2="1">
+     <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.95"/>
+     <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="wirePwr" x1="0" x2="1">
+     <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.95"/>
+     <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.95"/>
+    </linearGradient>
+   </defs>
+
+   {/* Heat-pump terminal block */}
+   <g class="wiring-block">
+    <rect x="20" y="40" width="220" height="200" rx="10"
+          fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+    <text x="130" y="28" text-anchor="middle" class="wiring-block-label">Heat pump indoor PCB</text>
+
+    {/* Four terminals */}
+    <g class="wiring-terminal" data-id="f1" data-role="signal">
+     <circle cx="55"  cy="180" r="15"/>
+     <text x="55" y="216" text-anchor="middle">F1</text>
+    </g>
+    <g class="wiring-terminal" data-id="f2" data-role="signal">
+     <circle cx="105" cy="180" r="15"/>
+     <text x="105" y="216" text-anchor="middle">F2</text>
+    </g>
+    <g class="wiring-terminal" data-id="v1" data-role="power">
+     <circle cx="155" cy="180" r="15"/>
+     <text x="155" y="216" text-anchor="middle">V1</text>
+    </g>
+    <g class="wiring-terminal" data-id="v2" data-role="power">
+     <circle cx="205" cy="180" r="15"/>
+     <text x="205" y="216" text-anchor="middle">V2</text>
+    </g>
+   </g>
+
+   {/* Atomic RS485 Base */}
+   <g class="wiring-block">
+    <rect x="360" y="40" width="220" height="200" rx="10"
+          fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+    <text x="470" y="28" text-anchor="middle" class="wiring-block-label">Atomic RS485 Base</text>
+
+    <g class="wiring-terminal" data-id="a" data-role="signal">
+     <circle cx="395" cy="180" r="15"/>
+     <text x="395" y="216" text-anchor="middle">A</text>
+    </g>
+    <g class="wiring-terminal" data-id="b" data-role="signal">
+     <circle cx="445" cy="180" r="15"/>
+     <text x="445" y="216" text-anchor="middle">B</text>
+    </g>
+    <g class="wiring-terminal" data-id="p12" data-role="power">
+     <circle cx="495" cy="180" r="15"/>
+     <text x="495" y="216" text-anchor="middle">+12</text>
+    </g>
+    <g class="wiring-terminal" data-id="gnd" data-role="power">
+     <circle cx="545" cy="180" r="15"/>
+     <text x="545" y="216" text-anchor="middle">GND</text>
+    </g>
+   </g>
+
+   {/* Connection lines — drawn behind the terminals (z-order via
+       declaration order; pads are declared after). */}
+   <g class="wiring-lines">
+    {/* Signal pair: F1→A, F2→B */}
+    <path d="M55,180  C55,100   395,100  395,180"  stroke="url(#wireSig)" stroke-width="3.5" fill="none" stroke-dasharray="6 5" class="wiring-line wiring-signal"/>
+    <path d="M105,180 C105,120  445,120  445,180"  stroke="url(#wireSig)" stroke-width="3.5" fill="none" stroke-dasharray="6 5" class="wiring-line wiring-signal"/>
+    {/* Power pair: V1→+12, V2→GND */}
+    <path d="M155,180 C155,140  495,140  495,180"  stroke="url(#wirePwr)" stroke-width="3.5" fill="none" stroke-dasharray="6 5" class="wiring-line wiring-power"/>
+    <path d="M205,180 C205,150  545,150  545,180"  stroke="url(#wirePwr)" stroke-width="3.5" fill="none" stroke-dasharray="6 5" class="wiring-line wiring-power"/>
+   </g>
+
+   {/* Legend */}
+   <g class="wiring-legend" transform="translate(20,260)">
+    <line x1="0"  y1="0" x2="22" y2="0" stroke="url(#wireSig)" stroke-width="3" stroke-dasharray="5 4"/>
+    <text x="30" y="4">NASA bus (signal)</text>
+    <line x1="190" y1="0" x2="212" y2="0" stroke="url(#wirePwr)" stroke-width="3" stroke-dasharray="5 4"/>
+    <text x="220" y="4">12 V power</text>
+   </g>
+  </svg>
+
+  <div class="wiring-tooltip" id="wiringTooltip" hidden role="status" aria-live="polite">
+   <strong id="wiringTooltipTitle">F1</strong>
+   <span id="wiringTooltipBody">NASA bus signal A — the differential pair into the RS-485 transceiver.</span>
+  </div>
+ </div>
+ <figcaption>Tap any terminal for what it carries. Connection lines animate to show pairing.</figcaption>
+</figure>
+
+<style>
+ .wiring-figure {
+   margin: 1.4rem 0;
+ }
+ .wiring-pad {
+   position: relative;
+   background: var(--sl-color-bg-nav);
+   border: 1px solid var(--sl-color-gray-5);
+   border-radius: 12px;
+   padding: 0.5rem;
+ }
+ .wiring-svg {
+   width: 100%;
+   height: auto;
+   display: block;
+ }
+ .wiring-block-label {
+   fill: var(--sl-color-gray-2);
+   font-size: 13px;
+   font-weight: 600;
+   letter-spacing: 0.02em;
+ }
+ .wiring-terminal { cursor: pointer; }
+ .wiring-terminal circle {
+   fill: rgba(255,255,255,0.06);
+   stroke: var(--sl-color-gray-3);
+   stroke-width: 1.5;
+   transition: fill .15s, stroke .15s;
+ }
+ .wiring-terminal text {
+   fill: var(--sl-color-gray-2);
+   font-size: 13px;
+   font-weight: 600;
+   pointer-events: none;
+ }
+ .wiring-terminal:hover circle,
+ .wiring-terminal.active circle {
+   fill: rgba(34,211,238,0.20);
+   stroke: var(--sl-color-accent);
+ }
+ .wiring-terminal[data-role='power']:hover circle,
+ .wiring-terminal[data-role='power'].active circle {
+   fill: rgba(245,158,11,0.20);
+   stroke: #f59e0b;
+ }
+ .wiring-line {
+   transition: opacity .2s, stroke-width .2s;
+   stroke-linecap: round;
+   animation: wiring-dash 2.4s linear infinite;
+ }
+ @keyframes wiring-dash {
+   to { stroke-dashoffset: -22; }
+ }
+ .wiring-svg.dim-signal .wiring-power,
+ .wiring-svg.dim-power .wiring-signal {
+   opacity: 0.18;
+ }
+ .wiring-legend text {
+   fill: var(--sl-color-gray-3);
+   font-size: 12px;
+   dominant-baseline: middle;
+ }
+ .wiring-tooltip {
+   position: absolute;
+   bottom: 0.6rem;
+   inset-inline: 0.6rem;
+   background: rgba(15,23,42,0.95);
+   border: 1px solid var(--sl-color-gray-5);
+   border-radius: 8px;
+   padding: 0.55rem 0.75rem;
+   color: var(--sl-color-gray-2);
+   font-size: 0.85rem;
+   line-height: 1.4;
+   backdrop-filter: blur(6px);
+ }
+ .wiring-tooltip strong {
+   color: var(--sl-color-white);
+   font-family: var(--sl-font-mono, ui-monospace, monospace);
+   margin-inline-end: 0.5rem;
+ }
+ figcaption {
+   color: var(--sl-color-gray-3);
+   font-size: 0.82rem;
+   margin-top: 0.5rem;
+   text-align: center;
+ }
+</style>
+
+<script>
+ const META = {
+   f1:  { title: 'F1 (heat-pump side)', body: 'NASA bus differential pair, line A. Connects to A on the Atomic RS485 Base. RS-485 is polarity-sensitive — if bytesRx stays at 0, swap with F2.' },
+   f2:  { title: 'F2 (heat-pump side)', body: 'NASA bus differential pair, line B. Connects to B on the Atomic RS485 Base.' },
+   v1:  { title: 'V1 (heat-pump side)', body: '12 V positive rail. Power for the Atomic Base — the unit draws ~80 mA. Polarity matters; reversing won\'t damage but the board won\'t power on.' },
+   v2:  { title: 'V2 (heat-pump side)', body: 'Ground reference for the 12 V rail. Connects to GND on the Atomic Base.' },
+   a:   { title: 'A (Atomic Base)',     body: 'RS-485 transceiver line A. Pair with F1 on the heat-pump side.' },
+   b:   { title: 'B (Atomic Base)',     body: 'RS-485 transceiver line B. Pair with F2 on the heat-pump side.' },
+   p12: { title: '+12 (Atomic Base)',   body: '12 V input. Accepts V1 directly off the indoor PCB — no separate PSU needed.' },
+   gnd: { title: 'GND (Atomic Base)',   body: 'Ground reference. Pair with V2 from the heat-pump side.' },
+ } as const;
+
+ const wireWiring = () => {
+   const svg = document.querySelector('.wiring-svg');
+   const tooltip = document.getElementById('wiringTooltip');
+   const titleEl = document.getElementById('wiringTooltipTitle');
+   const bodyEl = document.getElementById('wiringTooltipBody');
+   if (!svg || !tooltip || !titleEl || !bodyEl) return;
+
+   const show = (id: string) => {
+     const m = (META as Record<string, {title: string; body: string}>)[id];
+     if (!m) return;
+     titleEl.textContent = m.title;
+     bodyEl.textContent = m.body;
+     tooltip.hidden = false;
+     // Dim the unrelated wire group so the hovered pair pops.
+     const role = (document.querySelector(`[data-id='${id}']`) as HTMLElement)?.dataset.role;
+     svg.classList.remove('dim-signal', 'dim-power');
+     if (role === 'signal') svg.classList.add('dim-power');
+     if (role === 'power')  svg.classList.add('dim-signal');
+     document.querySelectorAll('.wiring-terminal').forEach(t => t.classList.remove('active'));
+     document.querySelector(`.wiring-terminal[data-id='${id}']`)?.classList.add('active');
+   };
+   const clear = () => {
+     svg.classList.remove('dim-signal', 'dim-power');
+     document.querySelectorAll('.wiring-terminal').forEach(t => t.classList.remove('active'));
+   };
+
+   document.querySelectorAll('.wiring-terminal').forEach((el) => {
+     const t = el as HTMLElement;
+     const id = t.dataset.id;
+     if (!id) return;
+     t.addEventListener('mouseenter', () => show(id));
+     t.addEventListener('click',      () => show(id));
+     t.addEventListener('focus',      () => show(id));
+     // Make focusable for keyboard nav
+     t.setAttribute('tabindex', '0');
+     t.setAttribute('role', 'button');
+   });
+   document.querySelector('.wiring-svg')?.addEventListener('mouseleave', clear);
+ };
+
+ document.addEventListener('astro:page-load', wireWiring);
+</script>

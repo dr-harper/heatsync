@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heatsync.io/schemas/archive-envelope-v1.json",
+  "title": "HeatSync archive envelope, version 1",
+  "description": "The first line of every JSONL archive emitted by a HeatSync device. Describes the batch that follows: which device, what firmware, which time window, how many records. Verified by the ingest endpoint before any records are read.",
+  "type": "object",
+  "required": [
+    "kind", "schema_version", "device_id", "firmware",
+    "generated_at", "window_start", "window_end",
+    "record_count", "hmac"
+  ],
+  "properties": {
+    "kind": {
+      "const": "envelope",
+      "description": "Discriminator. Every envelope line has kind=envelope; every subsequent line's kind is sample or event."
+    },
+    "schema_version": {
+      "const": 1,
+      "description": "Bumps only on breaking changes to the archive format. The whole archive (envelope + records) shares one version."
+    },
+    "device_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{12}$",
+      "description": "Lowercase-hex MAC of the AtomS3R's Wi-Fi interface — the same identifier used by MQTT client_id and the OTA update path. Stable across reboots + firmware."
+    },
+    "firmware": {
+      "type": "object",
+      "required": ["version"],
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "git describe output from src/build/version.h — e.g. '0.9.1-157-gbf2a711'."
+        },
+        "build_time": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 build timestamp if known. Optional — some builds don't stamp this."
+        }
+      }
+    },
+    "generated_at": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unix seconds when the device serialised this archive. Distinct from window_end because a device can export an old window (backfill) after the fact."
+    },
+    "window_start": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unix seconds of the earliest record in the batch (inclusive)."
+    },
+    "window_end": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unix seconds of the latest record in the batch (inclusive)."
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total number of sample + event lines that follow. Ingest rejects the archive if this doesn't match the actual line count — cheap tamper / truncation check."
+    },
+    "hardware": {
+      "type": "object",
+      "description": "Static hardware identity so cloud can partition by unit type, spot fleets on the same hardware sharing a fault class.",
+      "properties": {
+        "board": {
+          "type": "string",
+          "enum": ["atoms3r", "atom_lite", "esp32_p4_ttbox"],
+          "description": "Match the board type baked at build time."
+        },
+        "outdoor_model_code": {
+          "type": ["integer", "null"],
+          "description": "Samsung outdoor unit's internal model code (0x8235 on the bus). Null until the device has decoded it. Used for cohort matching in the cloud."
+        }
+      }
+    },
+    "compression": {
+      "type": "string",
+      "enum": ["none", "gzip"],
+      "description": "Body-level compression. When the archive is gzipped, this stays 'none' — HTTP handles gzip. Reserved for future in-band compression of the records only.",
+      "default": "none"
+    },
+    "hmac": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "HMAC-SHA256 of the concatenated JSONL body (every line after this envelope, in emission order, joined with '\\n'), keyed by the device's stored identity key. Cloud verifies before persisting."
+    }
+  },
+  "additionalProperties": false
+}

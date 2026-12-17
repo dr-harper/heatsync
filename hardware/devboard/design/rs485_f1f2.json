@@ -1,0 +1,293 @@
+{
+ "title": "RS-485 F1/F2",
+ "licence": "Copyright 2026 Michael Harper. MIT licence, see LICENSE.",
+ "parts": [
+  {
+   "ref": "D1",
+   "lib": "Diode",
+   "symbol": "SM712_SOT23",
+   "value": "SM712",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "mpn": "PSM712-LF-T7",
+   "description": "SM712 bus TVS (-7V/+12V, matching RS-485's common-mode range). Sits behind the PTC fuses, not at the terminal, so a sustained miswire's current has to pass a fuse before it reaches the clamp.",
+   "x": 55,
+   "y": 100,
+   "lcsc": "C32677"
+  },
+  {
+   "ref": "F1",
+   "lib": "Device",
+   "symbol": "Polyfuse",
+   "value": "50mA PTC",
+   "footprint": "Fuse:Fuse_0805_2012Metric",
+   "description": "Resettable fuse in series with the bus line (50mA hold, 60V). Normal RS-485 traffic draws milliamps; a steady miswire (V1 on a bus terminal, F3/F4's 12-15V, a 24V supply) trips it before the SM712 or anything else overheats, and it resets once the wiring is fixed.",
+   "x": 70,
+   "y": 90,
+   "lcsc": "C960019",
+   "mpn": "BSMD0805-005-60V"
+  },
+  {
+   "ref": "F2",
+   "lib": "Device",
+   "symbol": "Polyfuse",
+   "value": "50mA PTC",
+   "footprint": "Fuse:Fuse_0805_2012Metric",
+   "description": "Resettable fuse in series with the bus line (50mA hold, 60V). Normal RS-485 traffic draws milliamps; a steady miswire (V1 on a bus terminal, F3/F4's 12-15V, a 24V supply) trips it before the SM712 or anything else overheats, and it resets once the wiring is fixed.",
+   "x": 70,
+   "y": 110,
+   "lcsc": "C960019",
+   "mpn": "BSMD0805-005-60V"
+  },
+  {
+   "ref": "U1",
+   "lib": "Interface_UART",
+   "symbol": "LTC2850xS8",
+   "value": "THVD1450D",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "mpn": "THVD1450D",
+   "description": "Half-duplex RS-485, 3.3V. NOT auto-direction: DE and ~RE are tied together as RS485_DE, driven by GPIO7 as the UART's hardware RTS (ESP-IDF UART_MODE_RS485_HALF_DUPLEX), so the driver only turns on while a byte is actually being sent.",
+   "x": 90,
+   "y": 100,
+   "lcsc": "C2671361"
+  },
+  {
+   "ref": "C1",
+   "lib": "Device",
+   "symbol": "C",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "description": "U1's VCC, at the pin",
+   "x": 90,
+   "y": 80,
+   "lcsc": "C1525"
+  },
+  {
+   "ref": "R3",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "560R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "Fail-safe bias, A up: this board is the bus's master end for this purpose, the usual place for it (450-650R) Not fitted by default: HeatSync is a tap on a bus the Samsung units already bias, and the THVD1450's receiver is fail-safe on an idle/open bus. Pads left for a bench setup with nothing else on the bus.",
+   "x": 105,
+   "y": 85,
+   "dnp": true,
+   "lcsc": "C103103"
+  },
+  {
+   "ref": "R4",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "560R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "Fail-safe bias, B down Not fitted by default: HeatSync is a tap on a bus the Samsung units already bias, and the THVD1450's receiver is fail-safe on an idle/open bus. Pads left for a bench setup with nothing else on the bus.",
+   "x": 105,
+   "y": 115,
+   "dnp": true,
+   "lcsc": "C103103"
+  },
+  {
+   "ref": "R5",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "120R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "Bus termination, 120R, in series with JP1 \u2014 only active when JP1 is bridged",
+   "x": 115,
+   "y": 100,
+   "lcsc": "C25079"
+  },
+  {
+   "ref": "JP1",
+   "lib": "Jumper",
+   "symbol": "SolderJumper_2_Open",
+   "value": "TERM",
+   "footprint": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
+   "description": "Open as made. Bridge with solder for 120R across the pair only if this board sits at the far end of a long F1/F2 run.",
+   "x": 115,
+   "y": 90,
+   "board_only": true
+  },
+  {
+   "ref": "#FLG2",
+   "lib": "power",
+   "symbol": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "description": "Marks GND as driven, same reason",
+   "x": 90,
+   "y": 135
+  },
+  {
+   "ref": "R6",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "10K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "RS485_DE pull-DOWN: while the ESP32 boots and GPIO7 floats, the driver stays off and the receiver on \u2014 the board can never jam the F1/F2 bus by accident.",
+   "x": 125,
+   "y": 70,
+   "lcsc": "C25744"
+  },
+  {
+   "ref": "R1",
+   "lib": "Device",
+   "symbol": "R",
+   "value": "10K",
+   "lcsc": "C25744",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "description": "RO pull-up: DE and ~RE are tied, so while the board transmits the receiver output goes high-impedance; this holds the ESP32's RX at idle-high instead of floating into framing errors",
+   "x": 150,
+   "y": 60
+  }
+ ],
+ "nets": {
+  "GND": [
+   [
+    "D1",
+    "3"
+   ],
+   [
+    "C1",
+    "2"
+   ],
+   [
+    "U1",
+    "5"
+   ],
+   [
+    "R4",
+    "2"
+   ],
+   [
+    "R6",
+    "1"
+   ],
+   [
+    "#FLG2",
+    "1"
+   ]
+  ],
+  "+3V3": [
+   [
+    "U1",
+    "8"
+   ],
+   [
+    "C1",
+    "1"
+   ],
+   [
+    "R3",
+    "1"
+   ],
+   [
+    "R1",
+    "1"
+   ]
+  ],
+  "RS485_F1F2_A_EXT": [
+   [
+    "F1",
+    "1"
+   ]
+  ],
+  "RS485_F1F2_B_EXT": [
+   [
+    "F2",
+    "1"
+   ]
+  ],
+  "RS485_F1F2_A": [
+   [
+    "F1",
+    "2"
+   ],
+   [
+    "R3",
+    "2"
+   ],
+   [
+    "R5",
+    "1"
+   ],
+   [
+    "U1",
+    "6"
+   ],
+   [
+    "D1",
+    "1"
+   ]
+  ],
+  "RS485_F1F2_B": [
+   [
+    "F2",
+    "2"
+   ],
+   [
+    "R4",
+    "1"
+   ],
+   [
+    "U1",
+    "7"
+   ],
+   [
+    "JP1",
+    "2"
+   ],
+   [
+    "D1",
+    "2"
+   ]
+  ],
+  "RS485_TX": [
+   [
+    "U1",
+    "4"
+   ]
+  ],
+  "RS485_RX": [
+   [
+    "U1",
+    "1"
+   ],
+   [
+    "R1",
+    "2"
+   ]
+  ],
+  "RS485_DE": [
+   [
+    "U1",
+    "2"
+   ],
+   [
+    "U1",
+    "3"
+   ],
+   [
+    "R6",
+    "2"
+   ]
+  ],
+  "RS485_F1F2_TERM": [
+   [
+    "R5",
+    "2"
+   ],
+   [
+    "JP1",
+    "1"
+   ]
+  ]
+ },
+ "no_connects": [],
+ "external_nets": [
+  "RS485_TX",
+  "RS485_RX",
+  "RS485_DE",
+  "RS485_F1F2_A_EXT",
+  "RS485_F1F2_B_EXT",
+  "+3V3"
+ ]
+}

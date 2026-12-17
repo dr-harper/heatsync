@@ -1,0 +1,157 @@
+---
+// Three-column Kanban board for the roadmap page. Pure SSR — no
+// island, no client JS. The `items` prop is an array of { lane, title,
+// blurb, link? } where lane is one of "now" / "next" / "later" /
+// "done". The board renders columns in that order with item cards
+// inside.
+//
+// Visually leans into the "alive project" feeling — Now column is
+// highlighted in accent cyan, Done is muted, Next + Later are
+// neutral. Item links open the underlying issue / PR / doc.
+
+interface Item {
+  lane: 'now' | 'next' | 'later' | 'done';
+  title: string;
+  blurb?: string;
+  link?: string;
+}
+
+interface Props { items: Item[]; }
+const { items } = Astro.props as Props;
+
+const LANES = [
+  { id: 'now',   label: 'Now',    sub: 'In flight this month'    },
+  { id: 'next',  label: 'Next',   sub: 'Picked, queued up'       },
+  { id: 'later', label: 'Later',  sub: 'On the list, no date'    },
+  { id: 'done',  label: 'Shipped', sub: 'Recent landings'        },
+] as const;
+
+const byLane = (lane: string) => items.filter((i) => i.lane === lane);
+---
+
+<div class="roadmap-board">
+ {LANES.map((lane) => {
+   const laneItems = byLane(lane.id);
+   if (laneItems.length === 0) return null;
+   return (
+     <div class={'roadmap-lane lane-' + lane.id}>
+       <header>
+         <h3>{lane.label}</h3>
+         <span class="roadmap-lane-sub">{lane.sub} · {laneItems.length}</span>
+       </header>
+       <ul>
+         {laneItems.map((item) => (
+           <li class="roadmap-item">
+             {item.link ? (
+               <a href={item.link} target={item.link.startsWith('http') ? '_blank' : '_self'} rel="noopener">
+                 <strong>{item.title}</strong>
+                 {item.blurb && <span>{item.blurb}</span>}
+               </a>
+             ) : (
+               <div>
+                 <strong>{item.title}</strong>
+                 {item.blurb && <span>{item.blurb}</span>}
+               </div>
+             )}
+           </li>
+         ))}
+       </ul>
+     </div>
+   );
+ })}
+</div>
+
+<style>
+ .roadmap-board {
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: 1.2rem;
+   margin-block: 1.5rem;
+ }
+ @media (min-width: 64rem) {
+   .roadmap-board {
+     grid-template-columns: repeat(2, 1fr);
+   }
+ }
+ @media (min-width: 90rem) {
+   .roadmap-board {
+     grid-template-columns: repeat(4, 1fr);
+   }
+ }
+ .roadmap-lane {
+   background: var(--sl-color-bg-nav);
+   border: 1px solid var(--sl-color-gray-5);
+   border-radius: 12px;
+   padding: 1rem;
+ }
+ .roadmap-lane.lane-now {
+   border-color: var(--sl-color-accent);
+   background: linear-gradient(180deg,
+     rgba(34,211,238,0.06) 0%,
+     var(--sl-color-bg-nav) 80%);
+ }
+ .roadmap-lane.lane-done {
+   opacity: 0.78;
+ }
+ .roadmap-lane header {
+   display: flex;
+   align-items: baseline;
+   justify-content: space-between;
+   gap: 0.5rem;
+   margin-bottom: 0.75rem;
+   padding-bottom: 0.5rem;
+   border-bottom: 1px solid var(--sl-color-gray-5);
+ }
+ .roadmap-lane header h3 {
+   margin: 0;
+   font-size: 1rem;
+   font-weight: 600;
+   color: var(--sl-color-white);
+ }
+ .roadmap-lane-sub {
+   color: var(--sl-color-gray-3);
+   font-size: 0.78rem;
+   font-variant-numeric: tabular-nums;
+ }
+ .roadmap-lane ul {
+   list-style: none;
+   padding: 0;
+   margin: 0;
+   display: flex;
+   flex-direction: column;
+   gap: 0.55rem;
+ }
+ .roadmap-item a,
+ .roadmap-item div {
+   display: block;
+   padding: 0.6rem 0.75rem;
+   background: rgba(255,255,255,0.025);
+   border: 1px solid var(--sl-color-gray-5);
+   border-radius: 8px;
+   text-decoration: none;
+   color: var(--sl-color-gray-2);
+   transition: background .15s, border-color .15s, transform .15s;
+ }
+ .roadmap-item a {
+   cursor: pointer;
+ }
+ .roadmap-item a:hover {
+   background: rgba(34,211,238,0.04);
+   border-color: var(--sl-color-accent);
+   transform: translateY(-1px);
+ }
+ .roadmap-item strong {
+   display: block;
+   color: var(--sl-color-white);
+   font-size: 0.92rem;
+   font-weight: 600;
+   line-height: 1.35;
+ }
+ .roadmap-item span {
+   display: block;
+   font-size: 0.78rem;
+   color: var(--sl-color-gray-3);
+   margin-top: 0.25rem;
+   line-height: 1.45;
+ }
+</style>

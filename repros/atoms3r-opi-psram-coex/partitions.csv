@@ -1,0 +1,41 @@
+# Custom partition table — M5 Atom S3 Lite (8 MB flash).
+#
+# Why this exists: Arduino-ESP32 ships a few presets but none of them give
+# dual-OTA slots that actually exploit the 8 MB chip. `min_spiffs` gives
+# 2× 1.875 MB slots — fine when we ported off the 4 MB Atom Lite, but
+# wastes 4 MB on the S3. `default_8MB` gives one 3 MB slot (no OTA).
+# Neither is what we want, so we ship this CSV at the sketch root and
+# arduino-esp32 picks it up automatically in preference to the named
+# scheme.
+#
+# Layout: identical to the standard layouts up to and including the
+# otadata partition, so NVS state (WiFi creds, HvacConfig, etc.) carries
+# over cleanly from any prior partitioning. The new bit is dual 3 MB
+# OTA slots, a 64 KB coredump region, and ~1.875 MB of SPIFFS at the
+# tail.
+#
+# The coredump partition was added 2026-06-05 alongside the diag/
+# observability work (src/diag/coredump.{h,cpp}). ESP-IDF writes a
+# full ELF backtrace of the panicking task to this region on any
+# unhandled crash (PANIC, TWDT, brownout, stack overflow). Survives
+# reboot — read it back via /api/coredump and decode with
+# `scripts/decode-coredump.sh`. 64 KB is the IDF-recommended size;
+# our heap-safe-mode + reset-reason logger already capture the
+# light context, the coredump fills in the "which function?"
+# qualitative gap.
+#
+# Existing devices that OTA up to a firmware with this partition will
+# NOT get the partition automatically (OTA writes the app slot only,
+# not the partition table). The IDF logs a warning at boot and
+# continues without dump capture — recovery requires a one-time USB
+# reflash to lay down the new layout. New devices ship correct.
+#
+# Total: 8 MB exactly.
+#
+# Name,     Type, SubType,  Offset,   Size,      Flags
+nvs,        data, nvs,      0x9000,   0x5000,
+otadata,    data, ota,      0xe000,   0x2000,
+app0,       app,  ota_0,    0x10000,  0x300000,
+app1,       app,  ota_1,    0x310000, 0x300000,
+coredump,   data, coredump, 0x610000, 0x10000,
+spiffs,     data, spiffs,   0x620000, 0x1E0000,
