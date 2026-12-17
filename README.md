@@ -31,6 +31,14 @@
 > [!NOTE]
 > **v0.8, a hobby project shared in the hope it's useful.** Tested on Samsung EHS Mono; more models as people install it. The fuller story — a live demo, an honest comparison against Homely/Havenwise/Samsung's own adapter, and the roadmap — lives at **[heatsync.dev](https://heatsync.dev)**.
 
+<p align="center">
+  <img src="https://heatsync.dev/screenshots/dashboard.png" width="23%" alt="Dashboard">
+  <img src="https://heatsync.dev/screenshots/heating.png" width="23%" alt="Heating controls">
+  <img src="https://heatsync.dev/screenshots/hot-water.png" width="23%" alt="Hot water">
+  <img src="https://heatsync.dev/screenshots/insights.png" width="23%" alt="Insights">
+</p>
+<p align="center"><sub>The device's own web UI, in demo mode. Try it live at <a href="https://heatsync.dev/demo/">heatsync.dev/demo</a>.</sub></p>
+
 ## What it does
 
 - 📱 **A dashboard** — room/outdoor temperature, hot water and heating controls, today's cost and carbon, a weather forecast and a weekly energy chart. Served by the device itself; nothing to install.

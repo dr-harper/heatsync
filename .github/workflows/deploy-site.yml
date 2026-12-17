@@ -93,6 +93,11 @@ jobs:
         working-directory: site
         run: npm run build
 
+      - name: Publish screenshots at stable URLs for the README
+        run: |
+          mkdir -p site/dist/screenshots
+          cp site/src/assets/screenshots/{dashboard,heating,hot-water,insights}.png site/dist/screenshots/
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
