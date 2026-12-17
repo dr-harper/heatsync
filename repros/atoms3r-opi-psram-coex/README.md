@@ -160,14 +160,11 @@ items.
 - `sdkconfig_overrides.md` — the specific sdkconfig knobs that select
   each mode
 
-## Maintainer notes (for HeatSync upstream-psram-watch)
+## Maintainer notes
 
 This MWE is the artefact to attach to any new issue filed against
-`espressif/arduino-esp32` or `espressif/esp-idf` while the parent
-project's
-[upstream-psram-watch](../../docs/architecture/upstream-psram-watch.md)
-runs weekly. If/when a fix lands upstream (any of the six watched
-signals moves), the unblocked path is:
+`espressif/arduino-esp32` or `espressif/esp-idf`. If a fix lands
+upstream, the unblocked path is:
 
 1. Re-run mode A reproducer on the new libs — does the assertion
    still fire?
